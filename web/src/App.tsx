@@ -21,7 +21,9 @@ import { WhatsAppPage } from './components/WhatsAppPage';
 import { IntegrationsPage } from './components/IntegrationsPage';
 import { TikTokPage } from './components/TikTokPage';
 import { MarketplaceTab } from './components/MarketplaceTab';
-import { TopBar } from './components/TopBar';
+import { AppShell } from './components/AppShell';
+import { DashboardHome } from './components/DashboardHome';
+import { LivePreviewPane } from './components/LivePreviewPane';
 import { WorkspaceManagerModal } from './components/WorkspaceManagerModal';
 import type {
   AppSnapshot,
@@ -329,6 +331,10 @@ const FB_URL_PATTERN = /^https?:\/\/(?:www\.|m\.|mbasic\.|fb\.)?(?:facebook\.com
 export default function App() {
   const [snapshot, setSnapshot] = useState<AppSnapshot | null>(null);
   const [activeTab, setActiveTabState] = useState<AppTab>(readInitialTab);
+  const [rtl, setRtl] = useState(true);
+  useEffect(() => {
+    document.documentElement.dir = rtl ? 'rtl' : 'ltr';
+  }, [rtl]);
   const setActiveTab = useCallback((tab: AppTab) => {
     setActiveTabState(tab);
     if (typeof window !== 'undefined') {
@@ -805,46 +811,46 @@ export default function App() {
   const instagramBadge = socialState.history.filter((h) => h.platform === 'instagram').length;
 
   return (
-    <div className="app-shell">
-      <TopBar
-        runtime={runtime}
-        darkTheme={store.darkTheme}
-        busyBrowser={busyBrowser}
-        activeTab={activeTab}
-        workspaces={snapshot.workspaces?.list || []}
-        activeWorkspaceId={snapshot.workspaces?.activeId || 'default'}
-        switchingWorkspace={switchingWorkspace}
-        onSwitchWorkspace={handleSwitchWorkspace}
-        onOpenWorkspaceManager={() => setWorkspaceModalOpen(true)}
-        groupsCount={store.targets.length}
-        friendsBadge={friendsBadge}
-        commentsBadge={commentsBadge}
-        tiktokBadge={tiktokBadge}
-        instagramBadge={instagramBadge}
-        omniBadge={(socialState.history || []).length}
-        analyticsCount={analyticsPosts.length}
-        onChangeTab={setActiveTab}
-        onToggleTheme={() => {
-          const next = !store.darkTheme;
-          patchLocalStore((s) => ({ ...s, darkTheme: next }));
-          scheduleCampaignSave({ darkTheme: next }, true);
-        }}
-        onLaunchBrowser={() => {
-          setBusyBrowser(true);
-          void handleAction(() => api.launchBrowser()).finally(() => setBusyBrowser(false));
-        }}
-        onCheckBrowser={() => {
-          setBusyBrowser(true);
-          void handleAction(() => api.checkBrowser()).finally(() => setBusyBrowser(false));
-        }}
-        onCloseBrowser={() => {
-          setBusyBrowser(true);
-          void handleAction(() => api.closeBrowser()).finally(() => setBusyBrowser(false));
-        }}
-        onUnlockBrowser={() => void handleUnlockBrowser()}
-        powerOn={powerOn}
-        onTogglePower={() => void handleTogglePower()}
-      />
+    <AppShell
+      runtime={runtime}
+      darkTheme={store.darkTheme}
+      rtl={rtl}
+      onToggleDir={() => setRtl((v) => !v)}
+      busyBrowser={busyBrowser}
+      activeTab={activeTab}
+      workspaces={snapshot.workspaces?.list || []}
+      activeWorkspaceId={snapshot.workspaces?.activeId || 'default'}
+      switchingWorkspace={switchingWorkspace}
+      onSwitchWorkspace={handleSwitchWorkspace}
+      onOpenWorkspaceManager={() => setWorkspaceModalOpen(true)}
+      groupsCount={store.targets.length}
+      friendsBadge={friendsBadge}
+      commentsBadge={commentsBadge}
+      tiktokBadge={tiktokBadge}
+      instagramBadge={instagramBadge}
+      omniBadge={(socialState.history || []).length}
+      analyticsCount={analyticsPosts.length}
+      onChangeTab={setActiveTab}
+      onToggleTheme={() => {
+        const next = !store.darkTheme;
+        patchLocalStore((s) => ({ ...s, darkTheme: next }));
+        scheduleCampaignSave({ darkTheme: next }, true);
+      }}
+      onLaunchBrowser={() => {
+        setBusyBrowser(true);
+        void handleAction(() => api.launchBrowser()).finally(() => setBusyBrowser(false));
+      }}
+      onCheckBrowser={() => {
+        setBusyBrowser(true);
+        void handleAction(() => api.checkBrowser()).finally(() => setBusyBrowser(false));
+      }}
+      onCloseBrowser={() => {
+        setBusyBrowser(true);
+        void handleAction(() => api.closeBrowser()).finally(() => setBusyBrowser(false));
+      }}
+      powerOn={powerOn}
+      onTogglePower={() => void handleTogglePower()}
+    >
 
       {!powerOn ? (
         <main
@@ -890,9 +896,25 @@ export default function App() {
         </div>
       )}
 
+      {activeTab === 'home' && (
+        <DashboardHome
+          runtime={runtime}
+          groupsCount={store.targets.length}
+          selectedGroupsCount={store.targets.filter((t) => t.selected).length}
+          scheduledPosts={snapshot.scheduledPosts || []}
+          socialHistory={socialState.history || []}
+          errorBanner={errorBanner}
+          onNavigate={setActiveTab}
+          onLaunchBrowser={() => {
+            setBusyBrowser(true);
+            void handleAction(() => api.launchBrowser()).finally(() => setBusyBrowser(false));
+          }}
+        />
+      )}
+
       {activeTab === 'studio' && (
-        <main className="workspace">
-          <div className="col-main">
+        <main className="composer-3pane">
+          <div className="composer-pane">
             <ContentComposer
               link={store.link}
               message={store.message}
@@ -944,7 +966,25 @@ export default function App() {
                 });
               }}
             />
+          </div>
 
+          <div className="composer-pane">
+            <LivePreviewPane
+              workspaceName={
+                (snapshot.workspaces?.list || []).find((w) => w.id === (snapshot.workspaces?.activeId || 'default'))
+                  ?.name || 'Studio Workspace'
+              }
+              message={store.message}
+              link={store.link}
+              linkError={linkError}
+              media={store.media}
+              firstCommentEnabled={store.firstCommentEnabled}
+              firstCommentText={store.firstCommentText}
+              saveStatus={saveStatus}
+            />
+          </div>
+
+          <div className="composer-pane">
             <GroupManager
               targets={store.targets}
               categories={store.categories || []}
@@ -1047,7 +1087,6 @@ export default function App() {
               onResumeCampaign={() => void handleAction(() => api.resumeCampaign())}
               onStopCampaign={() => void handleAction(() => api.stopCampaign())}
             />
-          </div>
 
           <ExecutionDeck
             mode={store.mode}
@@ -1100,6 +1139,7 @@ export default function App() {
             onSkipCurrent={() => void handleAction(() => api.skipCurrent())}
             onStopCampaign={() => void handleAction(() => api.stopCampaign())}
           />
+          </div>
         </main>
       )}
 
@@ -1824,7 +1864,7 @@ export default function App() {
       />
         </>
       )}
-    </div>
+    </AppShell>
   );
 }
 
