@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   BarChart3,
   Briefcase,
@@ -14,11 +15,13 @@ import {
   Power,
   RefreshCw,
   Send,
+  Settings,
   Share2,
   Sparkles,
   Store,
   Sun,
   Timer,
+  TrendingUp,
   Unlock,
   UserPlus,
   Webhook
@@ -79,20 +82,39 @@ export function TopBar({
   powerOn = true,
   onTogglePower
 }: TopBarProps) {
-  const isFacebookActive =
-    activeTab === 'studio' ||
-    activeTab === 'groups' ||
-    activeTab === 'friends' ||
-    activeTab === 'comments' ||
-    activeTab === 'messaging' ||
-    activeTab === 'growth' ||
-    activeTab === 'marketplace';
-  const isOmniActive = activeTab === 'omni';
-  const isInstagramActive =
-    activeTab === 'instagram' ||
-    activeTab === 'instagram_comments' ||
-    activeTab === 'instagram_outreach';
-  const isStudioActive = activeTab === 'studio' || activeTab === 'groups';
+  const [groupOverride, setGroupOverride] = useState<
+    'publishing' | 'engagement' | 'growth' | 'platforms' | 'settings' | null
+  >(null);
+
+  type NavGroupId = 'publishing' | 'engagement' | 'growth' | 'platforms' | 'settings';
+
+  const groupTabs: Record<NavGroupId, AppTab[]> = {
+    publishing: ['omni', 'studio', 'groups', 'marketplace', 'schedule', 'flow'],
+    engagement: ['comments', 'messaging', 'instagram_comments', 'instagram_outreach'],
+    growth: ['friends', 'growth', 'analytics', 'linkedin'],
+    platforms: ['studio', 'instagram', 'tiktok', 'linkedin', 'snapchat', 'whatsapp'],
+    settings: ['integrations']
+  };
+
+  const inferredGroup: NavGroupId = groupTabs.publishing.includes(activeTab)
+    ? 'publishing'
+    : groupTabs.engagement.includes(activeTab)
+      ? 'engagement'
+      : groupTabs.growth.includes(activeTab)
+        ? 'growth'
+        : groupTabs.settings.includes(activeTab)
+          ? 'settings'
+          : 'platforms';
+
+  const activeGroup: NavGroupId =
+    groupOverride && groupTabs[groupOverride].includes(activeTab) ? groupOverride : inferredGroup;
+
+  const selectGroup = (groupId: NavGroupId) => {
+    setGroupOverride(groupId);
+    if (!groupTabs[groupId].includes(activeTab)) {
+      onChangeTab(groupTabs[groupId][0]);
+    }
+  };
 
   const isBrowserConnected = runtime.browserOpen && runtime.loggedIn;
 
@@ -144,198 +166,58 @@ export function TopBar({
           )}
         </div>
 
-        {/* Center: Clean Modern Navigation Tabs */}
-        <nav
-          className="tk-a9f2b9"
-          aria-label="Main navigation"
-        >
-          {/* Facebook */}
+        {/* Center: Grouped Navigation (النشر، التفاعل، النمو، المنصات، الإعدادات) */}
+        <nav className="tk-a9f2b9" aria-label="Main navigation">
           <button
             type="button"
-            className={`tk-68c35a ${`top-tab ${isFacebookActive ? 'is-active' : ''}`}`}
-            onClick={() => onChangeTab('studio')}
-          >
-            <Facebook size={13.5} color={isFacebookActive ? '#fff' : '#1877f2'} />
-            <span>Facebook</span>
-            {groupsCount > 0 && (
-              <span
-                style={{
-                  fontSize: 10,
-                  padding: '1px 5px',
-                  borderRadius: 10,
-                  background: isFacebookActive ? 'rgba(255, 255, 255, 0.25)' : 'var(--bg-card)',
-                  color: isFacebookActive ? '#fff' : 'var(--text-secondary)'
-                }}
-              >
-                {groupsCount}
-              </span>
-            )}
-          </button>
-
-          {/* Instagram */}
-          <button
-            type="button"
-            className={`tk-f6656b ${`top-tab ${isInstagramActive ? 'is-active' : ''}`}`}
-            onClick={() => onChangeTab('instagram')}
-          >
-            <Instagram size={13.5} color={isInstagramActive ? '#fff' : '#e1306c'} />
-            <span>Instagram</span>
-            {instagramBadge > 0 && (
-              <span
-                style={{
-                  fontSize: 10,
-                  padding: '1px 5px',
-                  borderRadius: 10,
-                  background: isInstagramActive ? 'rgba(255, 255, 255, 0.25)' : 'var(--bg-card)',
-                  color: isInstagramActive ? '#fff' : 'var(--text-secondary)'
-                }}
-              >
-                {instagramBadge}
-              </span>
-            )}
-          </button>
-
-          {/* TikTok */}
-          <button
-            type="button"
-            className={`tk-f6656b ${`top-tab ${activeTab === 'tiktok' ? 'is-active' : ''}`}`}
-            onClick={() => onChangeTab('tiktok')}
-          >
-            <Clapperboard size={13.5} color={activeTab === 'tiktok' ? '#fff' : '#00f2fe'} />
-            <span>TikTok</span>
-            {tiktokBadge > 0 && (
-              <span
-                style={{
-                  fontSize: 10,
-                  padding: '1px 5px',
-                  borderRadius: 10,
-                  background: activeTab === 'tiktok' ? 'rgba(255, 255, 255, 0.25)' : 'var(--bg-card)',
-                  color: activeTab === 'tiktok' ? '#fff' : 'var(--text-secondary)'
-                }}
-              >
-                {tiktokBadge}
-              </span>
-            )}
-          </button>
-
-          {/* LinkedIn */}
-          <button
-            type="button"
-            className={`tk-f6656b ${`top-tab ${activeTab === 'linkedin' ? 'is-active' : ''}`}`}
-            onClick={() => onChangeTab('linkedin')}
-          >
-            <Briefcase size={13.5} color={activeTab === 'linkedin' ? '#fff' : '#0a66c2'} />
-            <span>LinkedIn</span>
-          </button>
-
-          {/* Snapchat */}
-          <button
-            type="button"
-            className={`tk-f6656b ${`top-tab ${activeTab === 'snapchat' ? 'is-active' : ''}`}`}
-            onClick={() => onChangeTab('snapchat')}
-          >
-            <Ghost size={13.5} color={activeTab === 'snapchat' ? '#fff' : '#eab308'} />
-            <span>Snapchat</span>
-          </button>
-
-          {/* WhatsApp */}
-          <button
-            type="button"
-            className={`tk-f6656b ${`top-tab ${activeTab === 'whatsapp' ? 'is-active' : ''}`}`}
-            onClick={() => onChangeTab('whatsapp')}
-          >
-            <MessageCircle size={13.5} color={activeTab === 'whatsapp' ? '#fff' : '#25D366'} />
-            <span>WhatsApp</span>
-          </button>
-
-          {/* External API / Integrations */}
-          <button
-            type="button"
-            className={`tk-f6656b ${`top-tab ${activeTab === 'integrations' ? 'is-active' : ''}`}`}
-            onClick={() => onChangeTab('integrations')}
-          >
-            <Webhook size={13.5} color={activeTab === 'integrations' ? '#fff' : '#6366f1'} />
-            <span>API / ربط خارجي</span>
-          </button>
-
-          {/* Insta + FB (Multi-Post) */}
-          <button
-            type="button"
-            className={`tk-f6656b ${`top-tab ${isOmniActive ? 'is-active' : ''}`}`}
-            onClick={() => onChangeTab('omni')}
+            className={`tk-68c35a top-tab ${activeGroup === 'publishing' ? 'is-active' : ''}`}
+            onClick={() => selectGroup('publishing')}
           >
             <Share2 size={13.5} />
-            <span>Insta + FB</span>
-            {omniBadge > 0 && (
-              <span
-                style={{
-                  fontSize: 10,
-                  padding: '1px 5px',
-                  borderRadius: 10,
-                  background: isOmniActive ? 'rgba(255, 255, 255, 0.25)' : 'var(--bg-card)',
-                  color: isOmniActive ? '#fff' : 'var(--text-secondary)'
-                }}
-              >
-                {omniBadge}
-              </span>
+            <span>النشر</span>
+            {(omniBadge > 0 || (runtime.pendingScheduleCount || 0) > 0) && (
+              <span className="top-nav-badge">{omniBadge + (runtime.pendingScheduleCount || 0)}</span>
             )}
           </button>
 
-
-          {/* Analytics */}
           <button
             type="button"
-            className={`tk-f6656b ${`top-tab ${activeTab === 'analytics' ? 'is-active' : ''}`}`}
-            onClick={() => onChangeTab('analytics')}
+            className={`tk-f6656b top-tab ${activeGroup === 'engagement' ? 'is-active' : ''}`}
+            onClick={() => selectGroup('engagement')}
           >
-            <BarChart3 size={13.5} />
-            <span>Analytics</span>
-            {analyticsCount > 0 && (
-              <span
-                style={{
-                  fontSize: 10,
-                  padding: '1px 5px',
-                  borderRadius: 10,
-                  background: activeTab === 'analytics' ? 'rgba(255, 255, 255, 0.25)' : 'var(--bg-card)',
-                  color: activeTab === 'analytics' ? '#fff' : 'var(--text-secondary)'
-                }}
-              >
-                {analyticsCount}
-              </span>
+            <MessageSquare size={13.5} />
+            <span>التفاعل</span>
+            {Number(commentsBadge) > 0 && <span className="top-nav-badge">{commentsBadge}</span>}
+          </button>
+
+          <button
+            type="button"
+            className={`tk-f6656b top-tab ${activeGroup === 'growth' ? 'is-active' : ''}`}
+            onClick={() => selectGroup('growth')}
+          >
+            <TrendingUp size={13.5} />
+            <span>النمو</span>
+            {(Number(friendsBadge) > 0 || analyticsCount > 0) && (
+              <span className="top-nav-badge">{Number(friendsBadge) || analyticsCount}</span>
             )}
           </button>
 
-          {/* Schedule & Agenda */}
           <button
             type="button"
-            className={`tk-f6656b ${`top-tab ${activeTab === 'schedule' ? 'is-active' : ''}`}`}
-            onClick={() => onChangeTab('schedule')}
+            className={`tk-f6656b top-tab ${activeGroup === 'platforms' ? 'is-active' : ''}`}
+            onClick={() => selectGroup('platforms')}
           >
-            <Calendar size={13.5} />
-            <span>الأجندة والمؤقت</span>
-            {(runtime.pendingScheduleCount || 0) > 0 && (
-              <span
-                style={{
-                  fontSize: 10,
-                  padding: '1px 5px',
-                  borderRadius: 10,
-                  background: activeTab === 'schedule' ? 'rgba(255, 255, 255, 0.25)' : '#8b5cf6',
-                  color: '#fff'
-                }}
-              >
-                {runtime.pendingScheduleCount}
-              </span>
-            )}
+            <LayoutGrid size={13.5} />
+            <span>المنصات</span>
           </button>
 
-          {/* Google Flow AI */}
           <button
             type="button"
-            className={`tk-f6656b ${`top-tab ${activeTab === 'flow' ? 'is-active' : ''}`}`}
-            onClick={() => onChangeTab('flow')}
+            className={`tk-f6656b top-tab ${activeGroup === 'settings' ? 'is-active' : ''}`}
+            onClick={() => selectGroup('settings')}
           >
-            <Sparkles size={13.5} />
-            <span>Flow</span>
+            <Settings size={13.5} />
+            <span>الإعدادات</span>
           </button>
         </nav>
 
@@ -477,87 +359,198 @@ export function TopBar({
         </div>
       </div>
 
-      {/* Sub-navigation for Facebook Tools (Groups, Friends Growth, Auto-Comments) */}
-      {isFacebookActive && (
-        <div
-          className="tk-0ffda8"
-        >
+      {/* Sub-navigation for the active category group */}
+      {activeGroup === 'publishing' && (
+        <div className="top-subnav-bar">
           <button
             type="button"
-            className={`tk-d34670 ${`btn btn-sm ${activeTab === 'studio' || activeTab === 'groups' ? 'btn-primary' : 'btn-ghost'}`}`}
+            className={`tk-d34670 btn btn-sm ${activeTab === 'omni' ? 'btn-primary' : 'btn-ghost'}`}
+            onClick={() => onChangeTab('omni')}
+          >
+            <Share2 size={13} />
+            <span>النشر الموحد (Insta + FB + All) ({omniBadge})</span>
+          </button>
+          <button
+            type="button"
+            className={`tk-d34670 btn btn-sm ${activeTab === 'studio' || activeTab === 'groups' ? 'btn-primary' : 'btn-ghost'}`}
             onClick={() => onChangeTab('studio')}
           >
             <LayoutGrid size={13} />
             <span>نشر المجموعات (Campaign Studio) ({groupsCount})</span>
           </button>
-
           <button
             type="button"
-            className={`tk-d34670 ${`btn btn-sm ${activeTab === 'marketplace' ? 'btn-primary' : 'btn-ghost'}`}`}
+            className={`tk-d34670 btn btn-sm ${activeTab === 'marketplace' ? 'btn-primary' : 'btn-ghost'}`}
             onClick={() => onChangeTab('marketplace')}
           >
             <Store size={13} />
             <span>ماركتبليس الجزائر (Marketplace 58)</span>
           </button>
-
           <button
             type="button"
-            className={`tk-d34670 ${`btn btn-sm ${activeTab === 'friends' ? 'btn-primary' : 'btn-ghost'}`}`}
-            onClick={() => onChangeTab('friends')}
+            className={`tk-d34670 btn btn-sm ${activeTab === 'schedule' ? 'btn-primary' : 'btn-ghost'}`}
+            onClick={() => onChangeTab('schedule')}
           >
-            <UserPlus size={13} />
-            <span>Add Friends Automation (إضافة الأصدقاء) ({friendsBadge})</span>
+            <Calendar size={13} />
+            <span>الأجندة والمؤقت ({runtime.pendingScheduleCount || 0})</span>
           </button>
-
           <button
             type="button"
-            className={`tk-d34670 ${`btn btn-sm ${activeTab === 'comments' ? 'btn-primary' : 'btn-ghost'}`}`}
-            onClick={() => onChangeTab('comments')}
+            className={`tk-d34670 btn btn-sm ${activeTab === 'flow' ? 'btn-primary' : 'btn-ghost'}`}
+            onClick={() => onChangeTab('flow')}
           >
-            <MessageSquare size={13} />
-            <span>Auto Comments Automation (التعليقات التلقائية) ({commentsBadge})</span>
-          </button>
-
-          <button
-            type="button"
-            className={`tk-d34670 ${`btn btn-sm ${activeTab === 'messaging' ? 'btn-primary' : 'btn-ghost'}`}`}
-            onClick={() => onChangeTab('messaging')}
-          >
-            <Send size={13} />
-            <span>قسم المراسلة وإضافة الأصدقاء</span>
+            <Sparkles size={13} />
+            <span>Flow AI</span>
           </button>
         </div>
       )}
 
-      {isInstagramActive && (
-        <div
-          className="fb-subnav tk-0ffda8"
-        >
+      {activeGroup === 'engagement' && (
+        <div className="top-subnav-bar">
           <button
             type="button"
-            className={`tk-d34670 ${`btn btn-sm ${activeTab === 'instagram' ? 'btn-primary' : 'btn-ghost'}`}`}
-            onClick={() => onChangeTab('instagram')}
+            className={`tk-d34670 btn btn-sm ${activeTab === 'comments' ? 'btn-primary' : 'btn-ghost'}`}
+            onClick={() => onChangeTab('comments')}
           >
-            <Instagram size={13} />
-            <span>نشر الريلز والمنشورات (Reels &amp; Posts)</span>
+            <MessageSquare size={13} />
+            <span>تعليقات فيسبوك + n8n ({commentsBadge})</span>
           </button>
-
           <button
             type="button"
-            className={`tk-d34670 ${`btn btn-sm ${activeTab === 'instagram_comments' ? 'btn-primary' : 'btn-ghost'}`}`}
+            className={`tk-d34670 btn btn-sm ${activeTab === 'messaging' ? 'btn-primary' : 'btn-ghost'}`}
+            onClick={() => onChangeTab('messaging')}
+          >
+            <Send size={13} />
+            <span>مراسلة فيسبوك وإضافة الأصدقاء</span>
+          </button>
+          <button
+            type="button"
+            className={`tk-d34670 btn btn-sm ${activeTab === 'instagram_comments' ? 'btn-primary' : 'btn-ghost'}`}
             onClick={() => onChangeTab('instagram_comments')}
           >
             <MessageSquare size={13} />
-            <span>التعليقات التلقائية + n8n (Auto Comments)</span>
+            <span>تعليقات إنستغرام + n8n</span>
           </button>
-
           <button
             type="button"
-            className={`tk-d34670 ${`btn btn-sm ${activeTab === 'instagram_outreach' ? 'btn-primary' : 'btn-ghost'}`}`}
+            className={`tk-d34670 btn btn-sm ${activeTab === 'instagram_outreach' ? 'btn-primary' : 'btn-ghost'}`}
             onClick={() => onChangeTab('instagram_outreach')}
           >
             <Send size={13} />
-            <span>قسم المراسلة والمتابعة (DM &amp; Follow)</span>
+            <span>مراسلة ومتابعة إنستغرام (DM &amp; Follow)</span>
+          </button>
+        </div>
+      )}
+
+      {activeGroup === 'growth' && (
+        <div className="top-subnav-bar">
+          <button
+            type="button"
+            className={`tk-d34670 btn btn-sm ${activeTab === 'friends' ? 'btn-primary' : 'btn-ghost'}`}
+            onClick={() => onChangeTab('friends')}
+          >
+            <UserPlus size={13} />
+            <span>إضافة أصدقاء فيسبوك ({friendsBadge})</span>
+          </button>
+          <button
+            type="button"
+            className={`tk-d34670 btn btn-sm ${activeTab === 'linkedin' ? 'btn-primary' : 'btn-ghost'}`}
+            onClick={() => onChangeTab('linkedin')}
+          >
+            <Briefcase size={13} />
+            <span>LinkedIn Connect &amp; Grow</span>
+          </button>
+          <button
+            type="button"
+            className={`tk-d34670 btn btn-sm ${activeTab === 'analytics' ? 'btn-primary' : 'btn-ghost'}`}
+            onClick={() => onChangeTab('analytics')}
+          >
+            <BarChart3 size={13} />
+            <span>التحليلات (Analytics) ({analyticsCount})</span>
+          </button>
+        </div>
+      )}
+
+      {activeGroup === 'platforms' && (
+        <div className="top-subnav-bar">
+          <button
+            type="button"
+            className={`tk-d34670 btn btn-sm ${activeTab === 'studio' || activeTab === 'groups' ? 'btn-primary' : 'btn-ghost'}`}
+            onClick={() => onChangeTab('studio')}
+          >
+            <Facebook size={13} />
+            <span>Facebook ({groupsCount})</span>
+          </button>
+          <button
+            type="button"
+            className={`tk-d34670 btn btn-sm ${activeTab === 'instagram' ? 'btn-primary' : 'btn-ghost'}`}
+            onClick={() => onChangeTab('instagram')}
+          >
+            <Instagram size={13} />
+            <span>Instagram ({instagramBadge})</span>
+          </button>
+          <button
+            type="button"
+            className={`tk-d34670 btn btn-sm ${activeTab === 'tiktok' ? 'btn-primary' : 'btn-ghost'}`}
+            onClick={() => onChangeTab('tiktok')}
+          >
+            <Clapperboard size={13} />
+            <span>TikTok ({tiktokBadge})</span>
+          </button>
+          <button
+            type="button"
+            className={`tk-d34670 btn btn-sm ${activeTab === 'linkedin' ? 'btn-primary' : 'btn-ghost'}`}
+            onClick={() => onChangeTab('linkedin')}
+          >
+            <Briefcase size={13} />
+            <span>LinkedIn</span>
+          </button>
+          <button
+            type="button"
+            className={`tk-d34670 btn btn-sm ${activeTab === 'snapchat' ? 'btn-primary' : 'btn-ghost'}`}
+            onClick={() => onChangeTab('snapchat')}
+          >
+            <Ghost size={13} />
+            <span>Snapchat</span>
+          </button>
+          <button
+            type="button"
+            className={`tk-d34670 btn btn-sm ${activeTab === 'whatsapp' ? 'btn-primary' : 'btn-ghost'}`}
+            onClick={() => onChangeTab('whatsapp')}
+          >
+            <MessageCircle size={13} />
+            <span>WhatsApp</span>
+          </button>
+        </div>
+      )}
+
+      {activeGroup === 'settings' && (
+        <div className="top-subnav-bar">
+          <button
+            type="button"
+            className={`tk-d34670 btn btn-sm ${activeTab === 'integrations' ? 'btn-primary' : 'btn-ghost'}`}
+            onClick={() => onChangeTab('integrations')}
+          >
+            <Webhook size={13} />
+            <span>API / ربط خارجي</span>
+          </button>
+          {onOpenWorkspaceManager && (
+            <button
+              type="button"
+              className="tk-d34670 btn btn-sm btn-ghost"
+              onClick={onOpenWorkspaceManager}
+            >
+              <LayoutGrid size={13} />
+              <span>إدارة مساحات العمل</span>
+            </button>
+          )}
+          <button
+            type="button"
+            className="tk-d34670 btn btn-sm btn-ghost"
+            onClick={onToggleTheme}
+          >
+            {darkTheme ? <Sun size={13} /> : <Moon size={13} />}
+            <span>{darkTheme ? 'الوضع النهاري' : 'الوضع الليلي'}</span>
           </button>
         </div>
       )}
