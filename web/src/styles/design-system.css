@@ -1,0 +1,368 @@
+/* ==========================================================================
+   FB Live Group Poster Studio — Component Primitives & Interactive States
+   Covers: Button, Input, Select, Tabs, Card, Table, Badge, Toast, Modal,
+           Side Panel, Empty State, Skeleton (hover / focus / disabled / loading)
+   RTL/LTR safe via CSS logical properties
+   ========================================================================== */
+
+/* 1. Button */
+.ds-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: 34px;
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: var(--leading-sm);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard),
+    transform var(--duration-instant) var(--ease-standard);
+}
+
+.ds-btn:hover:not(:disabled):not([aria-busy='true']) {
+  background: var(--bg-surface-hover);
+  border-color: var(--border-strong);
+}
+
+.ds-btn:active:not(:disabled) {
+  transform: translateY(0.5px);
+}
+
+.ds-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-color: var(--brand-primary);
+}
+
+.ds-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.ds-btn[aria-busy='true'],
+.ds-btn.is-loading {
+  cursor: wait;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.ds-btn-primary {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: var(--text-inverse);
+}
+
+.ds-btn-primary:hover:not(:disabled):not([aria-busy='true']) {
+  background: var(--brand-primary-hover);
+  border-color: var(--brand-primary-hover);
+}
+
+.ds-btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-secondary);
+}
+
+.ds-btn-ghost:hover:not(:disabled) {
+  background: var(--bg-surface-hover);
+  color: var(--text-primary);
+}
+
+.ds-btn-danger {
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+  color: var(--danger-text);
+}
+
+.ds-spinner {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-pill);
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  animation: ds-spin 650ms linear infinite;
+}
+
+/* 2. Input & 3. Select */
+.ds-input,
+.ds-select {
+  width: 100%;
+  height: 36px;
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard);
+}
+
+.ds-input::placeholder {
+  color: var(--text-muted);
+}
+
+.ds-input:hover:not(:disabled),
+.ds-select:hover:not(:disabled) {
+  border-color: var(--border-strong);
+}
+
+.ds-input:focus-visible,
+.ds-select:focus-visible {
+  outline: none;
+  border-color: var(--brand-primary);
+  box-shadow: var(--focus-ring);
+}
+
+.ds-input:disabled,
+.ds-select:disabled {
+  background: var(--bg-surface-subtle);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+.ds-input.is-error,
+.ds-select.is-error {
+  border-color: var(--danger-text);
+}
+
+/* 4. Tabs */
+.ds-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.ds-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 30px;
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.ds-tab:hover:not(:disabled) {
+  color: var(--text-primary);
+}
+
+.ds-tab:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.ds-tab:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ds-tab[aria-selected='true'],
+.ds-tab.is-active {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-xs);
+}
+
+/* 5. Card */
+.ds-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-sm);
+  transition:
+    border-color var(--duration-normal) var(--ease-standard),
+    box-shadow var(--duration-normal) var(--ease-standard);
+}
+
+.ds-card.is-interactive:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+/* 6. Table */
+.ds-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+}
+
+.ds-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  text-align: start;
+}
+
+.ds-table th {
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg-surface-subtle);
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: var(--text-xs);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ds-table td {
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.ds-table tbody tr {
+  transition: background-color var(--duration-instant) var(--ease-standard);
+}
+
+.ds-table tbody tr:hover {
+  background: var(--bg-surface-hover);
+}
+
+.ds-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* 7. Badge */
+.ds-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: 22px;
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-subtle);
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.ds-badge-brand { background: var(--brand-soft); border-color: var(--brand-border); color: var(--brand-primary); }
+.ds-badge-success { background: var(--success-bg); border-color: var(--success-border); color: var(--success-text); }
+.ds-badge-warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+.ds-badge-danger { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger-text); }
+
+/* 8. Toast */
+.ds-toast {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 280px;
+  max-width: 420px;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-md);
+  animation: ds-slide-in var(--duration-normal) var(--ease-emphasized);
+}
+
+/* 9. Modal & 10. Side Panel */
+.ds-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-overlay);
+  backdrop-filter: blur(4px);
+  animation: ds-fade-in var(--duration-fast) var(--ease-standard);
+}
+
+.ds-modal {
+  width: min(560px, 92vw);
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-lg);
+  animation: ds-scale-in var(--duration-normal) var(--ease-emphasized);
+}
+
+.ds-side-panel {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  inset-inline-end: 0;
+  width: min(440px, 92vw);
+  z-index: 101;
+  background: var(--bg-surface);
+  border-inline-start: 1px solid var(--border-subtle);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-lg);
+  overflow-y: auto;
+  animation: ds-panel-in var(--duration-slow) var(--ease-emphasized);
+}
+
+/* 11. Empty State */
+.ds-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--space-3);
+  padding: var(--space-10) var(--space-6);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface-subtle);
+  color: var(--text-secondary);
+}
+
+/* 12. Skeleton */
+.ds-skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-subtle);
+}
+
+.ds-skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, var(--bg-surface-hover), transparent);
+  animation: ds-shimmer 1.4s infinite;
+}
+
+@keyframes ds-spin { to { transform: rotate(360deg); } }
+@keyframes ds-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ds-scale-in { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: scale(1); } }
+@keyframes ds-slide-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes ds-panel-in { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes ds-shimmer { 100% { transform: translateX(100%); } }

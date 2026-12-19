@@ -1,79 +1,173 @@
+/* ==========================================================================
+   FB Live Group Poster Studio — Design System Tokens
+   Calm Desktop Productivity Aesthetic (Linear / Notion / Raycast)
+   Supports: Light / Dark ([data-theme="dark"]), RTL / LTR ([dir="rtl"|"ltr"])
+   ========================================================================== */
+
 :root {
-  --bg-canvas: #f0f2f5;
-  --bg-surface: #ffffff;
-  --bg-surface-subtle: #f7f8fa;
-  --bg-surface-hover: #eef1f6;
-  --bg-header: #ffffff;
+  color-scheme: light;
 
-  --border-subtle: #e2e5eb;
-  --border-strong: #cbd2dd;
+  /* 1. Neutral Scale (Cool Slate-Gray, Linear-inspired) */
+  --neutral-0: #ffffff;
+  --neutral-50: #f8f9fb;
+  --neutral-100: #f1f3f7;
+  --neutral-150: #e8ebf1;
+  --neutral-200: #dde1ea;
+  --neutral-300: #c6cddb;
+  --neutral-400: #9aa3b5;
+  --neutral-500: #6f788c;
+  --neutral-600: #51596b;
+  --neutral-700: #394050;
+  --neutral-800: #232834;
+  --neutral-900: #151821;
+  --neutral-950: #0c0e14;
 
-  --text-primary: #0b1220;
-  --text-secondary: #5a6475;
-  --text-muted: #7a8599;
-  --text-inverse: #ffffff;
+  /* 2. Brand Accent (Single Calm Indigo-Blue) */
+  --accent-50: #eef2ff;
+  --accent-100: #e0e7ff;
+  --accent-500: #4f46e5;
+  --accent-600: #4338ca;
+  --accent-700: #3730a3;
+  --accent-alpha-10: rgba(79, 70, 229, 0.1);
+  --accent-alpha-20: rgba(79, 70, 229, 0.2);
+  --accent-alpha-32: rgba(79, 70, 229, 0.32);
 
-  --brand-primary: #1877f2;
-  --brand-primary-hover: #0e63d6;
-  --brand-soft: rgba(24, 119, 242, 0.1);
-  --brand-border: rgba(24, 119, 242, 0.3);
+  /* 3. Semantic Surfaces & Text (Light Mode) */
+  --bg-canvas: var(--neutral-50);
+  --bg-surface: var(--neutral-0);
+  --bg-surface-subtle: var(--neutral-100);
+  --bg-surface-hover: var(--neutral-150);
+  --bg-header: rgba(255, 255, 255, 0.88);
+  --bg-overlay: rgba(12, 14, 20, 0.45);
 
-  --success-text: #0f7a47;
-  --success-bg: #eaf9f0;
-  --success-border: #bce8cf;
+  --border-subtle: var(--neutral-200);
+  --border-strong: var(--neutral-300);
 
-  --warn-text: #9a5800;
-  --warn-bg: #fff8e6;
-  --warn-border: #f7db94;
+  --text-primary: var(--neutral-900);
+  --text-secondary: var(--neutral-600);
+  --text-muted: var(--neutral-500);
+  --text-inverse: var(--neutral-0);
 
-  --danger-text: #c62828;
-  --danger-bg: #fef0f0;
-  --danger-border: #f5c2c2;
+  --brand-primary: var(--accent-500);
+  --brand-primary-hover: var(--accent-600);
+  --brand-soft: var(--accent-alpha-10);
+  --brand-border: var(--accent-alpha-32);
 
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  /* 4. Semantic Status */
+  --success-text: #0f7648;
+  --success-bg: #ecfdf5;
+  --success-border: #a7f3d0;
+
+  --warn-text: #9a5b00;
+  --warn-bg: #fffbeb;
+  --warn-border: #fde68a;
+
+  --danger-text: #be123c;
+  --danger-bg: #fff1f2;
+  --danger-border: #fecdd3;
+
+  /* 5. Typography (Inter + IBM Plex Sans Arabic) */
+  --font-sans: 'Inter', 'IBM Plex Sans Arabic', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace;
+
+  --text-xs: 11px;
+  --leading-xs: 16px;
+  --text-sm: 12.5px;
+  --leading-sm: 18px;
+  --text-base: 14px;
+  --leading-base: 20px;
+  --text-md: 15px;
+  --leading-md: 22px;
+  --text-lg: 18px;
+  --leading-lg: 26px;
+  --text-xl: 22px;
+  --leading-xl: 30px;
+  --text-2xl: 28px;
+  --leading-2xl: 36px;
+
+  /* 6. 4/8px Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* 7. Radii */
+  --radius-xs: 6px;
   --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
   --radius-pill: 9999px;
 
-  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace;
+  /* 8. Elevation (Subtle crisp hairline + soft ambient) */
+  --shadow-xs: 0 1px 1px rgba(12, 14, 20, 0.04);
+  --shadow-sm: 0 1px 3px rgba(12, 14, 20, 0.06), 0 1px 1px rgba(12, 14, 20, 0.04);
+  --shadow-md: 0 8px 24px -4px rgba(12, 14, 20, 0.1), 0 2px 6px -1px rgba(12, 14, 20, 0.05);
+  --shadow-lg: 0 20px 44px -8px rgba(12, 14, 20, 0.16), 0 4px 12px rgba(12, 14, 20, 0.06);
+  --focus-ring: 0 0 0 3px var(--accent-alpha-20);
+
+  /* 9. Motion Rules (120-200ms crisp desktop feel) */
+  --duration-instant: 120ms;
+  --duration-fast: 150ms;
+  --duration-normal: 180ms;
+  --duration-slow: 200ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 [data-theme='dark'] {
-  --bg-canvas: #18191a;
-  --bg-surface: #242526;
-  --bg-surface-subtle: #2c2d30;
-  --bg-surface-hover: #35373b;
-  --bg-header: #242526;
+  color-scheme: dark;
 
-  --border-subtle: #383a3f;
-  --border-strong: #4d5057;
+  --bg-canvas: #0f1117;
+  --bg-surface: #161922;
+  --bg-surface-subtle: #1d212d;
+  --bg-surface-hover: #252a38;
+  --bg-header: rgba(22, 25, 34, 0.88);
+  --bg-overlay: rgba(5, 7, 11, 0.7);
 
-  --text-primary: #e4e6eb;
-  --text-secondary: #b0b3b8;
-  --text-muted: #8a8d91;
+  --border-subtle: #272c3a;
+  --border-strong: #373e52;
+
+  --text-primary: #eceef4;
+  --text-secondary: #a4adc0;
+  --text-muted: #768097;
   --text-inverse: #ffffff;
 
-  --brand-primary: #2d88ff;
-  --brand-primary-hover: #4797ff;
-  --brand-soft: rgba(45, 136, 255, 0.16);
-  --brand-border: rgba(45, 136, 255, 0.4);
+  --brand-primary: #6366f1;
+  --brand-primary-hover: #818cf8;
+  --brand-soft: rgba(99, 102, 241, 0.16);
+  --brand-border: rgba(99, 102, 241, 0.4);
 
   --success-text: #6ee7b7;
   --success-bg: rgba(16, 185, 129, 0.14);
-  --success-border: rgba(16, 185, 129, 0.35);
+  --success-border: rgba(16, 185, 129, 0.34);
 
   --warn-text: #fcd34d;
   --warn-bg: rgba(245, 158, 11, 0.14);
-  --warn-border: rgba(245, 158, 11, 0.35);
+  --warn-border: rgba(245, 158, 11, 0.34);
 
-  --danger-text: #fca5a5;
-  --danger-bg: rgba(239, 68, 68, 0.16);
-  --danger-border: rgba(239, 68, 68, 0.38);
+  --danger-text: #fda4af;
+  --danger-bg: rgba(244, 63, 94, 0.15);
+  --danger-border: rgba(244, 63, 94, 0.36);
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.42);
+  --shadow-xs: 0 1px 1px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.36);
+  --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.48);
+  --shadow-lg: 0 24px 52px rgba(0, 0, 0, 0.62);
+  --focus-ring: 0 0 0 3px rgba(99, 102, 241, 0.28);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-instant: 1ms;
+    --duration-fast: 1ms;
+    --duration-normal: 1ms;
+    --duration-slow: 1ms;
+  }
+}

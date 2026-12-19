@@ -1,0 +1,94 @@
+{
+  "name": "FB Live Group Poster Studio Design System",
+  "version": "1.0.0",
+  "style": "Linear / Notion / Raycast Calm Desktop Productivity",
+  "collections": [
+    {
+      "name": "Primitives",
+      "modes": ["Default"],
+      "variables": {
+        "neutral/0": { "type": "COLOR", "value": "#FFFFFF" },
+        "neutral/50": { "type": "COLOR", "value": "#F8F9FB" },
+        "neutral/100": { "type": "COLOR", "value": "#F1F3F7" },
+        "neutral/150": { "type": "COLOR", "value": "#E8EBF1" },
+        "neutral/200": { "type": "COLOR", "value": "#DDE1EA" },
+        "neutral/300": { "type": "COLOR", "value": "#C6CDDB" },
+        "neutral/400": { "type": "COLOR", "value": "#9AA3B5" },
+        "neutral/500": { "type": "COLOR", "value": "#6F788C" },
+        "neutral/600": { "type": "COLOR", "value": "#51596B" },
+        "neutral/700": { "type": "COLOR", "value": "#394050" },
+        "neutral/800": { "type": "COLOR", "value": "#232834" },
+        "neutral/900": { "type": "COLOR", "value": "#151821" },
+        "neutral/950": { "type": "COLOR", "value": "#0C0E14" },
+        "accent/500": { "type": "COLOR", "value": "#4F46E5" },
+        "accent/600": { "type": "COLOR", "value": "#4338CA" },
+        "accent/dark-500": { "type": "COLOR", "value": "#6366F1" },
+        "accent/dark-400": { "type": "COLOR", "value": "#818CF8" }
+      }
+    },
+    {
+      "name": "Semantic Colors",
+      "modes": ["Light", "Dark"],
+      "variables": {
+        "bg/canvas": { "type": "COLOR", "valuesByMode": { "Light": "#F8F9FB", "Dark": "#0F1117" } },
+        "bg/surface": { "type": "COLOR", "valuesByMode": { "Light": "#FFFFFF", "Dark": "#161922" } },
+        "bg/surface-subtle": { "type": "COLOR", "valuesByMode": { "Light": "#F1F3F7", "Dark": "#1D212D" } },
+        "bg/surface-hover": { "type": "COLOR", "valuesByMode": { "Light": "#E8EBF1", "Dark": "#252A38" } },
+        "border/subtle": { "type": "COLOR", "valuesByMode": { "Light": "#DDE1EA", "Dark": "#272C3A" } },
+        "border/strong": { "type": "COLOR", "valuesByMode": { "Light": "#C6CDDB", "Dark": "#373E52" } },
+        "text/primary": { "type": "COLOR", "valuesByMode": { "Light": "#151821", "Dark": "#ECEEF4" } },
+        "text/secondary": { "type": "COLOR", "valuesByMode": { "Light": "#51596B", "Dark": "#A4ADC0" } },
+        "text/muted": { "type": "COLOR", "valuesByMode": { "Light": "#6F788C", "Dark": "#768097" } },
+        "brand/primary": { "type": "COLOR", "valuesByMode": { "Light": "#4F46E5", "Dark": "#6366F1" } },
+        "brand/primary-hover": { "type": "COLOR", "valuesByMode": { "Light": "#4338CA", "Dark": "#818CF8" } },
+        "status/success-text": { "type": "COLOR", "valuesByMode": { "Light": "#0F7648", "Dark": "#6EE7B7" } },
+        "status/success-bg": { "type": "COLOR", "valuesByMode": { "Light": "#ECFDF5", "Dark": "rgba(16,185,129,0.14)" } },
+        "status/warn-text": { "type": "COLOR", "valuesByMode": { "Light": "#9A5B00", "Dark": "#FCD34D" } },
+        "status/warn-bg": { "type": "COLOR", "valuesByMode": { "Light": "#FFFBEB", "Dark": "rgba(245,158,11,0.14)" } },
+        "status/danger-text": { "type": "COLOR", "valuesByMode": { "Light": "#BE123C", "Dark": "#FDA4AF" } },
+        "status/danger-bg": { "type": "COLOR", "valuesByMode": { "Light": "#FFF1F2", "Dark": "rgba(244,63,94,0.15)" } }
+      }
+    },
+    {
+      "name": "Spacing & Radii (4/8px Grid)",
+      "modes": ["Desktop"],
+      "variables": {
+        "space/1": { "type": "FLOAT", "value": 4 },
+        "space/2": { "type": "FLOAT", "value": 8 },
+        "space/3": { "type": "FLOAT", "value": 12 },
+        "space/4": { "type": "FLOAT", "value": 16 },
+        "space/5": { "type": "FLOAT", "value": 20 },
+        "space/6": { "type": "FLOAT", "value": 24 },
+        "space/8": { "type": "FLOAT", "value": 32 },
+        "space/10": { "type": "FLOAT", "value": 40 },
+        "space/12": { "type": "FLOAT", "value": 48 },
+        "space/16": { "type": "FLOAT", "value": 64 },
+        "radius/xs": { "type": "FLOAT", "value": 6 },
+        "radius/sm": { "type": "FLOAT", "value": 8 },
+        "radius/md": { "type": "FLOAT", "value": 10 },
+        "radius/lg": { "type": "FLOAT", "value": 14 },
+        "radius/xl": { "type": "FLOAT", "value": 18 },
+        "radius/pill": { "type": "FLOAT", "value": 9999 }
+      }
+    },
+    {
+      "name": "Typography & Motion",
+      "modes": ["Default"],
+      "variables": {
+        "font/sans": { "type": "STRING", "value": "Inter, IBM Plex Sans Arabic" },
+        "font/mono": { "type": "STRING", "value": "JetBrains Mono" },
+        "type/xs": { "type": "FLOAT", "value": 11 },
+        "type/sm": { "type": "FLOAT", "value": 12.5 },
+        "type/base": { "type": "FLOAT", "value": 14 },
+        "type/md": { "type": "FLOAT", "value": 15 },
+        "type/lg": { "type": "FLOAT", "value": 18 },
+        "type/xl": { "type": "FLOAT", "value": 22 },
+        "type/2xl": { "type": "FLOAT", "value": 28 },
+        "motion/instant-ms": { "type": "FLOAT", "value": 120 },
+        "motion/fast-ms": { "type": "FLOAT", "value": 150 },
+        "motion/normal-ms": { "type": "FLOAT", "value": 180 },
+        "motion/slow-ms": { "type": "FLOAT", "value": 200 }
+      }
+    }
+  ]
+}
