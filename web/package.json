@@ -1,0 +1,33 @@
+{
+  "name": "fb-live-group-poster-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --max-old-space-size=4096 server/index.mjs",
+    "dev:ui": "vite",
+    "build": "vite build",
+    "start": "node --max-old-space-size=4096 server/index.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --fileParallelism=false"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "lucide-react": "^0.511.0",
+    "multer": "^2.0.0",
+    "playwright-core": "^1.52.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.2",
+    "@types/multer": "^1.4.12",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.3"
+  }
+}
+

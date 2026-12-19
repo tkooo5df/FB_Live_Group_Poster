@@ -1,0 +1,79 @@
+:root {
+  --bg-canvas: #f0f2f5;
+  --bg-surface: #ffffff;
+  --bg-surface-subtle: #f7f8fa;
+  --bg-surface-hover: #eef1f6;
+  --bg-header: #ffffff;
+
+  --border-subtle: #e2e5eb;
+  --border-strong: #cbd2dd;
+
+  --text-primary: #0b1220;
+  --text-secondary: #5a6475;
+  --text-muted: #7a8599;
+  --text-inverse: #ffffff;
+
+  --brand-primary: #1877f2;
+  --brand-primary-hover: #0e63d6;
+  --brand-soft: rgba(24, 119, 242, 0.1);
+  --brand-border: rgba(24, 119, 242, 0.3);
+
+  --success-text: #0f7a47;
+  --success-bg: #eaf9f0;
+  --success-border: #bce8cf;
+
+  --warn-text: #9a5800;
+  --warn-bg: #fff8e6;
+  --warn-border: #f7db94;
+
+  --danger-text: #c62828;
+  --danger-bg: #fef0f0;
+  --danger-border: #f5c2c2;
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace;
+}
+
+[data-theme='dark'] {
+  --bg-canvas: #18191a;
+  --bg-surface: #242526;
+  --bg-surface-subtle: #2c2d30;
+  --bg-surface-hover: #35373b;
+  --bg-header: #242526;
+
+  --border-subtle: #383a3f;
+  --border-strong: #4d5057;
+
+  --text-primary: #e4e6eb;
+  --text-secondary: #b0b3b8;
+  --text-muted: #8a8d91;
+  --text-inverse: #ffffff;
+
+  --brand-primary: #2d88ff;
+  --brand-primary-hover: #4797ff;
+  --brand-soft: rgba(45, 136, 255, 0.16);
+  --brand-border: rgba(45, 136, 255, 0.4);
+
+  --success-text: #6ee7b7;
+  --success-bg: rgba(16, 185, 129, 0.14);
+  --success-border: rgba(16, 185, 129, 0.35);
+
+  --warn-text: #fcd34d;
+  --warn-bg: rgba(245, 158, 11, 0.14);
+  --warn-border: rgba(245, 158, 11, 0.35);
+
+  --danger-text: #fca5a5;
+  --danger-bg: rgba(239, 68, 68, 0.16);
+  --danger-border: rgba(239, 68, 68, 0.38);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.42);
+}
+

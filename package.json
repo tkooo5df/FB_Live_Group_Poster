@@ -1,0 +1,14 @@
+{
+  "name": "fb-live-group-poster",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix web run dev",
+    "start": "npm --prefix web run start",
+    "dev:ui": "npm --prefix web run dev:ui",
+    "build": "npm --prefix web run build",
+    "typecheck": "npm --prefix web run typecheck",
+    "test": "npm --prefix web test"
+  }
+}
+
