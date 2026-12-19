@@ -313,23 +313,11 @@ export function SchedulePage({
   };
 
   return (
-    <div className="flow-page-root" style={{ padding: '24px 20px', maxWidth: 1280, margin: '0 auto' }}>
+    <div className="flow-page-root tk-810db0">
       {/* Notifications */}
       {actionSuccess && (
         <div
-          style={{
-            padding: '12px 16px',
-            marginBottom: 16,
-            borderRadius: 12,
-            background: 'rgba(16, 185, 129, 0.15)',
-            border: '1px solid rgba(16, 185, 129, 0.4)',
-            color: '#10b981',
-            display: 'flex',
-            alignItems: 'center',
-            gap: 10,
-            fontSize: 14,
-            fontWeight: 600
-          }}
+          className="tk-85fe9e"
         >
           <CheckCircle2 size={18} />
           <span>{actionSuccess}</span>
@@ -337,19 +325,7 @@ export function SchedulePage({
       )}
       {actionError && (
         <div
-          style={{
-            padding: '12px 16px',
-            marginBottom: 16,
-            borderRadius: 12,
-            background: 'rgba(239, 68, 68, 0.15)',
-            border: '1px solid rgba(239, 68, 68, 0.4)',
-            color: '#ef4444',
-            display: 'flex',
-            alignItems: 'center',
-            gap: 10,
-            fontSize: 14,
-            fontWeight: 600
-          }}
+          className="tk-2501b0"
         >
           <AlertCircle size={18} />
           <span>{actionError}</span>
@@ -358,57 +334,33 @@ export function SchedulePage({
 
       {/* Page Header */}
       <div
-        style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: 16,
-          marginBottom: 24
-        }}
+        className="tk-2e9971"
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+        <div className="tk-07804b">
           <div
-            style={{
-              width: 48,
-              height: 48,
-              borderRadius: 14,
-              background: 'linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#fff',
-              boxShadow: '0 8px 20px rgba(99, 102, 241, 0.35)'
-            }}
+            className="tk-3eebcd"
           >
             <Calendar size={26} />
           </div>
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <h1 style={{ fontSize: 22, fontWeight: 800, margin: 0, color: 'var(--text-primary)' }}>
+            <div className="tk-15ae1b">
+              <h1 className="tk-1be936">
                 الأجندة والمؤقت الذكي
               </h1>
               <span
-                style={{
-                  fontSize: 12,
-                  padding: '2px 8px',
-                  borderRadius: 20,
-                  background: 'rgba(139, 92, 246, 0.15)',
-                  color: '#8b5cf6',
-                  fontWeight: 700
-                }}
+                className="tk-3d4068"
               >
                 Smart Agenda
               </span>
             </div>
-            <p style={{ margin: '4px 0 0', fontSize: 13, color: 'var(--text-secondary)' }}>
+            <p className="tk-e221c8">
               جدولة المنشورات وتحديد ساعات النشر التلقائي عبر المنصات مع مراقبة المواعيد الحية
             </p>
           </div>
         </div>
 
         {/* Master Control & Add Button */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+        <div className="tk-15ae1b">
           {/* Master Auto-Publish Switch */}
           <div
             onClick={handleToggleMasterScheduler}
@@ -434,11 +386,11 @@ export function SchedulePage({
                 boxShadow: scheduleEnabled ? '0 0 8px #10b981' : 'none'
               }}
             />
-            <div style={{ display: 'flex', flexDirection: 'column' }}>
+            <div className="tk-787001">
               <span style={{ fontSize: 12.5, fontWeight: 700, color: scheduleEnabled ? '#10b981' : 'var(--text-secondary)' }}>
                 {scheduleEnabled ? 'المجدول الآلي: شغال ومفعّل' : 'المجدول الآلي: متوقف مؤقتاً'}
               </span>
-              <span style={{ fontSize: 10, color: 'var(--text-secondary)' }}>
+              <span className="tk-3c5606">
                 {scheduleEnabled ? 'النشر يتم مباشرة عند اقتراب الموعد' : 'لن يتم النشر تلقائياً'}
               </span>
             </div>
@@ -446,20 +398,8 @@ export function SchedulePage({
 
           <button
             type="button"
-            className="btn btn-primary"
+            className="btn btn-primary tk-b3d304"
             onClick={() => setIsAddModalOpen(true)}
-            style={{
-              borderRadius: 24,
-              padding: '9px 18px',
-              fontSize: 13,
-              fontWeight: 700,
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 8,
-              background: 'linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%)',
-              border: 'none',
-              boxShadow: '0 4px 14px rgba(99, 102, 241, 0.4)'
-            }}
           >
             <Plus size={16} />
             <span>إضافة موعد جديد</span>
@@ -474,20 +414,9 @@ export function SchedulePage({
           const scheduledD = new Date(nextJob.scheduledAt);
           return (
             <div
-              style={{
-                marginBottom: 24,
-                padding: '20px 24px',
-                borderRadius: 18,
-                background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.12) 0%, rgba(139, 92, 246, 0.08) 100%)',
-                border: '1.5px solid rgba(99, 102, 241, 0.35)',
-                display: 'flex',
-                flexWrap: 'wrap',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: 20
-              }}
+              className="tk-61b287"
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+              <div className="tk-c0b3a6">
                 <div
                   style={{
                     width: 56,
@@ -506,7 +435,7 @@ export function SchedulePage({
                   <Timer size={28} />
                 </div>
                 <div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <div className="tk-a58096">
                     <span
                       style={{
                         fontSize: 11,
@@ -520,15 +449,15 @@ export function SchedulePage({
                     >
                       {cd.urgent ? '⚡ الموعد اقترب جداً' : '⏱️ المنشور القادم التالي'}
                     </span>
-                    <span style={{ fontSize: 13, color: 'var(--text-secondary)' }}>
+                    <span className="tk-3c2770">
                       {scheduledD.toLocaleDateString('ar-EG', { weekday: 'short', month: 'short', day: 'numeric' })} في تمام الساعة{' '}
                       <b>{scheduledD.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })}</b>
                     </span>
                   </div>
-                  <h3 style={{ margin: '6px 0 0', fontSize: 18, fontWeight: 800, color: 'var(--text-primary)' }}>
+                  <h3 className="tk-d217f2">
                     {nextJob.caption ? `"${nextJob.caption.slice(0, 70)}..."` : '(بدون كابشن)'}
                   </h3>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 8 }}>
+                  <div className="tk-f7d5f7">
                     {nextJob.destinations.map((d) => (
                       <span
                         key={d}
@@ -550,7 +479,7 @@ export function SchedulePage({
                       </span>
                     ))}
                     {nextJob.mediaNames?.[0] && (
-                      <span style={{ fontSize: 12, color: 'var(--text-secondary)', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                      <span className="tk-e47cfd">
                         <Film size={13} />
                         {nextJob.mediaNames[0]}
                       </span>
@@ -560,47 +489,26 @@ export function SchedulePage({
               </div>
 
               {/* Countdown Clocks & Quick Action */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-                <div style={{ display: 'flex', gap: 6 }}>
+              <div className="tk-07804b">
+                <div className="tk-6209be">
                   <div
-                    style={{
-                      background: 'var(--bg-card)',
-                      borderRadius: 10,
-                      padding: '8px 12px',
-                      textAlign: 'center',
-                      minWidth: 50,
-                      border: '1px solid var(--border-subtle)'
-                    }}
+                    className="tk-bd6ddc"
                   >
-                    <span style={{ fontSize: 20, fontWeight: 800, color: 'var(--text-primary)', display: 'block', lineHeight: 1 }}>
+                    <span className="tk-db3258">
                       {String(cd.hours).padStart(2, '0')}
                     </span>
-                    <span style={{ fontSize: 10, color: 'var(--text-secondary)' }}>ساعة</span>
+                    <span className="tk-3c5606">ساعة</span>
                   </div>
                   <div
-                    style={{
-                      background: 'var(--bg-card)',
-                      borderRadius: 10,
-                      padding: '8px 12px',
-                      textAlign: 'center',
-                      minWidth: 50,
-                      border: '1px solid var(--border-subtle)'
-                    }}
+                    className="tk-bd6ddc"
                   >
-                    <span style={{ fontSize: 20, fontWeight: 800, color: 'var(--text-primary)', display: 'block', lineHeight: 1 }}>
+                    <span className="tk-db3258">
                       {String(cd.minutes).padStart(2, '0')}
                     </span>
-                    <span style={{ fontSize: 10, color: 'var(--text-secondary)' }}>دقيقة</span>
+                    <span className="tk-3c5606">دقيقة</span>
                   </div>
                   <div
-                    style={{
-                      background: 'var(--bg-card)',
-                      borderRadius: 10,
-                      padding: '8px 12px',
-                      textAlign: 'center',
-                      minWidth: 50,
-                      border: '1px solid var(--border-subtle)'
-                    }}
+                    className="tk-bd6ddc"
                   >
                     <span
                       style={{
@@ -613,26 +521,14 @@ export function SchedulePage({
                     >
                       {String(cd.seconds).padStart(2, '0')}
                     </span>
-                    <span style={{ fontSize: 10, color: 'var(--text-secondary)' }}>ثانية</span>
+                    <span className="tk-3c5606">ثانية</span>
                   </div>
                 </div>
 
                 <button
                   type="button"
-                  className="btn btn-sm btn-primary"
+                  className="btn btn-sm btn-primary tk-6579f7"
                   onClick={() => handlePublishNow(nextJob.id)}
-                  style={{
-                    borderRadius: 20,
-                    padding: '8px 14px',
-                    fontSize: 12.5,
-                    fontWeight: 700,
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: 6,
-                    background: '#10b981',
-                    border: 'none',
-                    color: '#fff'
-                  }}
                   title="نشر المنشور فوراً الآن دون انتظار الموعد"
                 >
                   <Play size={13} fill="#fff" />
@@ -644,47 +540,27 @@ export function SchedulePage({
         })()
       ) : (
         <div
-          style={{
-            marginBottom: 24,
-            padding: '16px 20px',
-            borderRadius: 14,
-            background: 'var(--bg-surface-subtle)',
-            border: '1px solid var(--border-subtle)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: 16
-          }}
+          className="tk-dab7a1"
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div className="tk-cc7761">
             <div
-              style={{
-                width: 40,
-                height: 40,
-                borderRadius: 10,
-                background: 'rgba(139, 92, 246, 0.15)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: '#8b5cf6'
-              }}
+              className="tk-6ca417"
             >
               <Clock size={20} />
             </div>
             <div>
-              <span style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)' }}>
+              <span className="tk-62dfb0">
                 الأجندة جاهزة — لا توجد منشورات مجدولة قيد الانتظار حالياً
               </span>
-              <p style={{ margin: '2px 0 0', fontSize: 12, color: 'var(--text-secondary)' }}>
+              <p className="tk-fb7a2c">
                 أضف موعداً لنشر الفيديو في ساعة محددة أو استخدم بوت التلغرام لاختيار توقيت النشر.
               </p>
             </div>
           </div>
           <button
             type="button"
-            className="btn btn-sm btn-outline"
+            className="btn btn-sm btn-outline tk-bd2dc4"
             onClick={() => setIsAddModalOpen(true)}
-            style={{ borderRadius: 20, fontSize: 12.5 }}
           >
             <Plus size={14} />
             <span>جدولة منشور</span>
@@ -694,39 +570,23 @@ export function SchedulePage({
 
       {/* Main Grid: Calendar on Left/Top, Queue on Right */}
       <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'minmax(320px, 420px) 1fr',
-          gap: 24,
-          alignItems: 'start'
-        }}
+        className="tk-2f2f1a"
       >
         {/* Left Column: Visual Calendar (شكل الأجندة) */}
         <div
-          style={{
-            background: 'var(--bg-card)',
-            borderRadius: 18,
-            border: '1px solid var(--border-subtle)',
-            padding: 20,
-            boxShadow: 'var(--shadow-sm)'
-          }}
+          className="tk-b805de"
         >
           {/* Calendar Month Header */}
           <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              marginBottom: 16
-            }}
+            className="tk-68ec5a"
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <div className="tk-a58096">
               <Calendar size={18} color="var(--brand-primary)" />
-              <h2 style={{ fontSize: 16, fontWeight: 800, margin: 0, color: 'var(--text-primary)' }}>
+              <h2 className="tk-df2b17">
                 {monthName}
               </h2>
             </div>
-            <div style={{ display: 'flex', gap: 4 }}>
+            <div className="tk-8f4042">
               <button
                 type="button"
                 className="btn btn-icon btn-sm"
@@ -752,15 +612,7 @@ export function SchedulePage({
 
           {/* Weekday headers */}
           <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(7, 1fr)',
-              textAlign: 'center',
-              fontSize: 11,
-              fontWeight: 700,
-              color: 'var(--text-secondary)',
-              marginBottom: 8
-            }}
+            className="tk-3741e2"
           >
             <span>أحد</span>
             <span>اثنين</span>
@@ -773,15 +625,11 @@ export function SchedulePage({
 
           {/* Days Grid */}
           <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(7, 1fr)',
-              gap: 6
-            }}
+            className="tk-1f2c3a"
           >
             {calendarDays.map((cell, idx) => {
               if (cell.dayNum === null) {
-                return <div key={`empty-${idx}`} style={{ height: 42 }} />;
+                return <div key={`empty-${idx}`} className="tk-de56d5" />;
               }
               const isSelected = selectedDayKey === cell.dateKey;
               return (
@@ -826,7 +674,7 @@ export function SchedulePage({
                     {cell.dayNum}
                   </span>
                   {cell.postCount > 0 && (
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 3, marginTop: 2 }}>
+                    <div className="tk-f5604b">
                       <span
                         style={{
                           width: 6,
@@ -847,25 +695,15 @@ export function SchedulePage({
 
           {selectedDayKey && (
             <div
-              style={{
-                marginTop: 14,
-                padding: '8px 12px',
-                borderRadius: 8,
-                background: 'rgba(99, 102, 241, 0.08)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                fontSize: 12
-              }}
+              className="tk-a438e4"
             >
               <span>
                 تصفية حسب اليوم: <b>{selectedDayKey}</b>
               </span>
               <button
                 type="button"
-                className="btn btn-ghost btn-sm"
+                className="btn btn-ghost btn-sm tk-44d3d7"
                 onClick={() => setSelectedDayKey(null)}
-                style={{ padding: '2px 8px', fontSize: 11 }}
               >
                 عرض الكل
               </button>
@@ -875,36 +713,21 @@ export function SchedulePage({
 
         {/* Right Column: Scheduled Posts Queue & History */}
         <div
-          style={{
-            background: 'var(--bg-card)',
-            borderRadius: 18,
-            border: '1px solid var(--border-subtle)',
-            padding: 20,
-            boxShadow: 'var(--shadow-sm)'
-          }}
+          className="tk-b805de"
         >
           {/* Header & Filter Tabs */}
           <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: 12,
-              marginBottom: 18,
-              borderBottom: '1px solid var(--border-subtle)',
-              paddingBottom: 14
-            }}
+            className="tk-b406c3"
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <div className="tk-a58096">
               <Clock size={18} color="var(--brand-primary)" />
-              <h2 style={{ fontSize: 16, fontWeight: 800, margin: 0, color: 'var(--text-primary)' }}>
+              <h2 className="tk-df2b17">
                 قائمة المواعيد وجدول النشر
               </h2>
             </div>
 
             {/* Filter Pills */}
-            <div style={{ display: 'flex', gap: 6, background: 'var(--bg-surface-subtle)', padding: 3, borderRadius: 20 }}>
+            <div className="tk-8d5197">
               <button
                 type="button"
                 onClick={() => setActiveFilter('pending')}
@@ -959,26 +782,22 @@ export function SchedulePage({
           {/* List of Scheduled Posts */}
           {displayedJobs.length === 0 ? (
             <div
-              style={{
-                padding: '48px 20px',
-                textAlign: 'center',
-                color: 'var(--text-secondary)'
-              }}
+              className="tk-d3b544"
             >
-              <Calendar size={40} style={{ opacity: 0.35, marginBottom: 12 }} />
-              <p style={{ margin: 0, fontSize: 14, fontWeight: 600 }}>
+              <Calendar size={40} className="tk-5e6057" />
+              <p className="tk-eb0be5">
                 {activeFilter === 'pending'
                   ? 'لا توجد منشورات قادمة مجدولة حالياً.'
                   : activeFilter === 'completed'
                     ? 'لم يتم تسجيل أي عمليات نشر سابقة من الأجندة بعد.'
                     : 'القائمة فارغة.'}
               </p>
-              <p style={{ margin: '6px 0 0', fontSize: 12 }}>
+              <p className="tk-73f827">
                 اضغط على زر "إضافة موعد جديد" في الأعلى لجدولة منشورك القادم.
               </p>
             </div>
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <div className="tk-20f7f5">
               {displayedJobs.map((item) => {
                 const isPending = item.status === 'pending';
                 const isCompleted = item.status === 'completed';
@@ -1010,8 +829,8 @@ export function SchedulePage({
                       transition: 'all 0.15s ease'
                     }}
                   >
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                    <div className="tk-1379f9">
+                      <div className="tk-a58096">
                         <span
                           style={{
                             fontSize: 11,
@@ -1038,31 +857,23 @@ export function SchedulePage({
                                   ? 'ملغي'
                                   : 'قيد الانتظار'}
                         </span>
-                        <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-primary)' }}>
+                        <span className="tk-97a90b">
                           {dateText}
                         </span>
                         {item.source === 'telegram' && (
-                          <span style={{ fontSize: 10, padding: '1px 6px', borderRadius: 8, background: 'rgba(0, 136, 204, 0.15)', color: '#0088cc', fontWeight: 700 }}>
+                          <span className="tk-3dfa62">
                             بوت التلغرام
                           </span>
                         )}
                       </div>
 
                       {/* Action buttons */}
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                      <div className="tk-013fe7">
                         {isPending && (
                           <button
                             type="button"
-                            className="btn btn-sm"
+                            className="btn btn-sm tk-7789c9"
                             onClick={() => handlePublishNow(item.id)}
-                            style={{
-                              fontSize: 11.5,
-                              padding: '4px 10px',
-                              borderRadius: 14,
-                              background: 'rgba(16, 185, 129, 0.15)',
-                              color: '#10b981',
-                              border: '1px solid rgba(16, 185, 129, 0.3)'
-                            }}
                             title="نشر الآن فوراً"
                           >
                             <Play size={12} />
@@ -1071,9 +882,8 @@ export function SchedulePage({
                         )}
                         <button
                           type="button"
-                          className="btn btn-icon btn-sm"
+                          className="btn btn-icon btn-sm tk-b1efb0"
                           onClick={() => handleDeletePost(item.id)}
-                          style={{ color: '#ef4444' }}
                           title="حذف الموعد"
                         >
                           <Trash2 size={14} />
@@ -1082,13 +892,13 @@ export function SchedulePage({
                     </div>
 
                     {/* Caption Preview */}
-                    <div style={{ fontSize: 13, color: 'var(--text-primary)', lineHeight: 1.4 }}>
-                      {item.caption ? item.caption : <i style={{ color: 'var(--text-secondary)' }}>(بدون كابشن)</i>}
+                    <div className="tk-d3eb8c">
+                      {item.caption ? item.caption : <i className="tk-a94124">(بدون كابشن)</i>}
                     </div>
 
                     {/* Platforms & Media Footer */}
-                    <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 8, fontSize: 11 }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                    <div className="tk-551048">
+                      <div className="tk-013fe7">
                         {item.destinations.map((d) => (
                           <span
                             key={d}
@@ -1109,7 +919,7 @@ export function SchedulePage({
                           </span>
                         ))}
                         {item.mediaNames?.[0] && (
-                          <span style={{ color: 'var(--text-secondary)', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                          <span className="tk-cdb89c">
                             <Film size={12} />
                             {item.mediaNames[0]}
                           </span>
@@ -1121,14 +931,14 @@ export function SchedulePage({
                           href={item.postUrl}
                           target="_blank"
                           rel="noreferrer"
-                          style={{ display: 'inline-flex', alignItems: 'center', gap: 4, color: 'var(--brand-primary)', fontWeight: 600 }}
+                          className="tk-c5a181"
                         >
                           <span>عرض المنشور</span>
                           <ExternalLink size={11} />
                         </a>
                       )}
                       {item.error && (
-                        <span style={{ color: '#ef4444', fontWeight: 600 }}>
+                        <span className="tk-b7d80f">
                           خطأ: {item.error}
                         </span>
                       )}
@@ -1145,29 +955,19 @@ export function SchedulePage({
       {isAddModalOpen && (
         <div className="modal-backdrop" onClick={() => setIsAddModalOpen(false)}>
           <div
-            className="modal-card"
+            className="modal-card tk-1b33c8"
             onClick={(e) => e.stopPropagation()}
-            style={{ maxWidth: 560, padding: 24, borderRadius: 20 }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 18 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <div className="tk-073d72">
+              <div className="tk-15ae1b">
                 <div
-                  style={{
-                    width: 38,
-                    height: 38,
-                    borderRadius: 10,
-                    background: 'linear-gradient(135deg, #8b5cf6, #6366f1)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: '#fff'
-                  }}
+                  className="tk-93a115"
                 >
                   <Plus size={20} />
                 </div>
                 <div>
-                  <h3 style={{ margin: 0, fontSize: 17, fontWeight: 800 }}>جدولة منشور في الأجندة</h3>
-                  <span style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
+                  <h3 className="tk-4ac722">جدولة منشور في الأجندة</h3>
+                  <span className="tk-c266c2">
                     حدد تاريخ وساعة النشر والمنصات المستهدفة
                   </span>
                 </div>
@@ -1183,11 +983,11 @@ export function SchedulePage({
 
             <form onSubmit={handleCreateSchedule}>
               {/* Quick Presets */}
-              <div style={{ marginBottom: 16 }}>
-                <label style={{ fontSize: 12, fontWeight: 700, color: 'var(--text-secondary)', display: 'block', marginBottom: 8 }}>
+              <div className="tk-246fef">
+                <label className="tk-1c5ce2">
                   ⚡ مواعيد سريعة جاهزة:
                 </label>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                <div className="tk-07988e">
                   <button type="button" className="btn btn-sm btn-ghost" onClick={() => applyPreset(15)}>
                     +15 دقيقة
                   </button>
@@ -1213,41 +1013,39 @@ export function SchedulePage({
               </div>
 
               {/* Date & Time Input */}
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 16 }}>
+              <div className="tk-bdb917">
                 <div>
-                  <label style={{ fontSize: 12, fontWeight: 700, display: 'block', marginBottom: 6 }}>
+                  <label className="tk-de065b">
                     📅 تاريخ النشر:
                   </label>
                   <input
                     type="date"
-                    className="input"
+                    className="input tk-64c1cf"
                     value={newDate}
                     onChange={(e) => setNewDate(e.target.value)}
                     required
-                    style={{ width: '100%' }}
                   />
                 </div>
                 <div>
-                  <label style={{ fontSize: 12, fontWeight: 700, display: 'block', marginBottom: 6 }}>
+                  <label className="tk-de065b">
                     ⏰ ساعة النشر:
                   </label>
                   <input
                     type="time"
-                    className="input"
+                    className="input tk-64c1cf"
                     value={newTime}
                     onChange={(e) => setNewTime(e.target.value)}
                     required
-                    style={{ width: '100%' }}
                   />
                 </div>
               </div>
 
               {/* Target Platforms */}
-              <div style={{ marginBottom: 16 }}>
-                <label style={{ fontSize: 12, fontWeight: 700, display: 'block', marginBottom: 8 }}>
+              <div className="tk-246fef">
+                <label className="tk-9ee54d">
                   🌐 المنصات المستهدفة:
                 </label>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 8 }}>
+                <div className="tk-bc8769">
                   <label
                     style={{
                       display: 'flex',
@@ -1339,16 +1137,15 @@ export function SchedulePage({
               </div>
 
               {/* Media Selection */}
-              <div style={{ marginBottom: 16 }}>
-                <label style={{ fontSize: 12, fontWeight: 700, display: 'block', marginBottom: 6 }}>
+              <div className="tk-246fef">
+                <label className="tk-de065b">
                   🎬 ملف الفيديو المحدد من الاستوديو:
                 </label>
                 {mediaList.length > 0 ? (
                   <select
-                    className="select"
+                    className="select tk-64c1cf"
                     value={selectedMediaFile}
                     onChange={(e) => setSelectedMediaFile(e.target.value)}
-                    style={{ width: '100%' }}
                   >
                     {mediaList.map((m) => (
                       <option key={m.filename} value={m.filename}>
@@ -1357,29 +1154,28 @@ export function SchedulePage({
                     ))}
                   </select>
                 ) : (
-                  <div style={{ fontSize: 12, color: '#f59e0b', padding: '8px 12px', background: 'rgba(245, 158, 11, 0.1)', borderRadius: 8 }}>
+                  <div className="tk-ef60f8">
                     ⚠️ لا توجد فيديوهات مرفوعة في مساحة العمل الحالية. يمكنك رفع فيديو من تبويب Multi-Post أو عبر بوت التلغرام.
                   </div>
                 )}
               </div>
 
               {/* Caption */}
-              <div style={{ marginBottom: 20 }}>
-                <label style={{ fontSize: 12, fontWeight: 700, display: 'block', marginBottom: 6 }}>
+              <div className="tk-19fd7a">
+                <label className="tk-de065b">
                   ✍️ الكابشن المرفق مع المنشور:
                 </label>
                 <textarea
-                  className="textarea"
+                  className="textarea tk-1cf39c"
                   rows={3}
                   value={newCaption}
                   onChange={(e) => setNewCaption(e.target.value)}
                   placeholder="اكتب كابشن المنشور والهاشتاغات هنا..."
-                  style={{ width: '100%', resize: 'vertical' }}
                 />
               </div>
 
               {/* Submit Buttons */}
-              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10 }}>
+              <div className="tk-679e96">
                 <button
                   type="button"
                   className="btn btn-ghost"
@@ -1390,15 +1186,8 @@ export function SchedulePage({
                 </button>
                 <button
                   type="submit"
-                  className="btn btn-primary"
+                  className="btn btn-primary tk-a110b7"
                   disabled={isSubmitting}
-                  style={{
-                    borderRadius: 20,
-                    padding: '8px 20px',
-                    background: 'linear-gradient(135deg, #8b5cf6, #6366f1)',
-                    border: 'none',
-                    fontWeight: 700
-                  }}
                 >
                   {isSubmitting ? 'جاري الحفظ…' : 'تأكيد الجدولة'}
                 </button>

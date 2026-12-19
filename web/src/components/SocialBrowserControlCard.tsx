@@ -156,8 +156,8 @@ export function SocialBrowserControlCard({
 
         {loginDrawerOpen && (
           <form className="social-login-panel" onSubmit={handleSubmit}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-              <strong style={{ fontSize: 13.5 }}>
+            <div className="tk-fffb6e">
+              <strong className="tk-e98a3d">
                 Enter {platform === 'tiktok' ? 'TikTok' : 'Instagram'} Username &amp; Password in Chrome
               </strong>
               <button
@@ -171,7 +171,7 @@ export function SocialBrowserControlCard({
               </button>
             </div>
 
-            <p className="field-hint" style={{ margin: 0 }}>
+            <p className="field-hint tk-0c1fb0">
               Typed directly into the shared Chrome browser window. Passwords are never saved to disk or logs — cookies remain stored locally in Chrome.
             </p>
 
@@ -238,7 +238,7 @@ export function SocialBrowserControlCard({
         )}
 
         {platformInspection && (
-          <div className="banner banner-info" style={{ fontSize: 12.5 }}>
+          <div className="banner banner-info tk-24d4e8">
             <div className="banner-title">
               <ShieldCheck size={15} />
               <span>
@@ -255,7 +255,7 @@ export function SocialBrowserControlCard({
               {platformInspection.dom?.controls?.length ?? 0} button/toggle control(s).
             </div>
             {platformInspection.dom?.controls && platformInspection.dom.controls.length > 0 && (
-              <div style={{ marginTop: 6, maxHeight: 140, overflowY: 'auto', fontSize: 11.5 }}>
+              <div className="tk-b46dab">
                 {platformInspection.dom.controls.slice(0, 18).map((c, idx) => (
                   <div key={`${c.tag}-${idx}`}>
                     <code>{c.tag}</code>

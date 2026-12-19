@@ -74,7 +74,7 @@ export function TikTokPage({
           <div className="stats-row comments-stats-row">
             <div className="stat-box">
               <div className="stat-label">TikTok Account</div>
-              <div className="stat-value" style={{ fontSize: 18 }}>
+              <div className="stat-value tk-9ad26a">
                 {isLoggedIn === true ? 'Connected' : isLoggedIn === false ? 'Login Needed' : 'Not Checked'}
               </div>
               <div className="field-hint">Shared Chrome session</div>
@@ -86,7 +86,7 @@ export function TikTokPage({
             </div>
             <div className="stat-box">
               <div className="stat-label">Privacy</div>
-              <div className="stat-value" style={{ fontSize: 16 }}>
+              <div className="stat-value tk-c14ee8">
                 {settings.tiktokPrivacy === 'PUBLIC_TO_EVERYONE'
                   ? 'Everyone'
                   : settings.tiktokPrivacy === 'MUTUAL_FOLLOW_FRIENDS'
@@ -151,7 +151,7 @@ export function TikTokPage({
                   type="file"
                   accept="video/*,image/*"
                   multiple
-                  style={{ display: 'none' }}
+                  className="tk-8251cb"
                   onChange={(e) => {
                     if (e.target.files?.length) onUploadMedia(e.target.files);
                     e.target.value = '';
@@ -252,7 +252,7 @@ export function TikTokPage({
               <div className="friends-settings-grid">
                 <div className="field-group">
                   <label className="field-label" htmlFor="tt-privacy">
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                    <span className="tk-49c26b">
                       <Clapperboard size={13} />
                       Who can watch
                     </span>
@@ -273,7 +273,7 @@ export function TikTokPage({
 
                 <div className="field-group">
                   <label className="field-label" htmlFor="tt-schedule-time">
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                    <span className="tk-49c26b">
                       <CalendarClock size={13} />
                       Daily Publish Time
                     </span>
@@ -332,26 +332,26 @@ export function TikTokPage({
                 </label>
               </div>
 
-              <div className="card-header" style={{ borderTop: '1px solid var(--border-subtle)', marginTop: 16, paddingTop: 16, paddingLeft: 0, paddingRight: 0 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <div className="card-header tk-9f7296">
+                <div className="tk-a58096">
                   <MessageSquare size={16} />
                   <div>
-                    <h3 className="card-title" style={{ fontSize: 14 }}>First Comment (التعليق الأول)</h3>
+                    <h3 className="card-title tk-92985e">First Comment (التعليق الأول)</h3>
                     <p className="card-desc">Automatically post the first comment immediately after publishing on TikTok.</p>
                   </div>
                 </div>
-                <label className="checkbox-row" style={{ margin: 0, cursor: 'pointer' }}>
+                <label className="checkbox-row tk-02aa7d">
                   <input
                     type="checkbox"
                     checked={Boolean(settings.firstCommentEnabled)}
                     onChange={(e) => onUpdateSettings({ firstCommentEnabled: e.target.checked }, true)}
                   />
-                  <span style={{ fontSize: 12.5, fontWeight: 700 }}>Enable</span>
+                  <span className="tk-258fca">Enable</span>
                 </label>
               </div>
 
               {settings.firstCommentEnabled && (
-                <div className="field-group" style={{ marginTop: 10 }}>
+                <div className="field-group tk-66b0f0">
                   <textarea
                     className="textarea"
                     rows={3}

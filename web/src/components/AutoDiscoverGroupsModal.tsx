@@ -52,10 +52,10 @@ export function AutoDiscoverGroupsModal({ open, onClose, onSubmit }: AutoDiscove
 
   return (
     <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label="Auto-Discover & Join Facebook Groups">
-      <div className="modal-card" style={{ maxWidth: 540 }}>
+      <div className="modal-card tk-d58991">
         <div className="card-header">
           <div>
-            <h3 className="card-title" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <h3 className="card-title tk-a58096">
               <Compass size={18} />
               <span>استكشاف وانضمام تلقائي للمجموعات (Auto-Discover &amp; Join)</span>
             </h3>
@@ -72,21 +72,19 @@ export function AutoDiscoverGroupsModal({ open, onClose, onSubmit }: AutoDiscove
           {/* Source Selection Tabs */}
           <div className="field">
             <label className="field-label">طريقة الاستكشاف (Discovery Source)</label>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginTop: 4 }}>
+            <div className="tk-b731f5">
               <button
                 type="button"
-                className={`btn btn-sm ${mode === 'keyword' ? 'btn-primary' : ''}`}
+                className={`tk-832375 ${`btn btn-sm ${mode === 'keyword' ? 'btn-primary' : ''}`}`}
                 onClick={() => setMode('keyword')}
-                style={{ justifyContent: 'center', padding: '10px 12px' }}
               >
                 <Search size={14} />
                 <span>بحث بكلمة مفتاحية (Keyword)</span>
               </button>
               <button
                 type="button"
-                className={`btn btn-sm ${mode === 'discover' ? 'btn-primary' : ''}`}
+                className={`tk-832375 ${`btn btn-sm ${mode === 'discover' ? 'btn-primary' : ''}`}`}
                 onClick={() => setMode('discover')}
-                style={{ justifyContent: 'center', padding: '10px 12px' }}
               >
                 <Compass size={14} />
                 <span>استكشاف فيسبوك (Discover)</span>
@@ -116,23 +114,15 @@ export function AutoDiscoverGroupsModal({ open, onClose, onSubmit }: AutoDiscove
 
           {mode === 'discover' && (
             <div
-              style={{
-                padding: '10px 12px',
-                borderRadius: 6,
-                background: 'var(--surface-sunken)',
-                border: '1px solid var(--border)',
-                marginBottom: 14,
-                fontSize: 12.5,
-                lineHeight: 1.5
-              }}
+              className="tk-a61c8d"
             >
               سيقوم المتصفح بفتح صفحة <strong>facebook.com/groups/discover</strong> لاستخراج المجموعات المقترحة لحسابك، قراءة عدد أعضائها، والانضمام إليها تلقائياً.
             </div>
           )}
 
           {/* Settings Grid */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 14 }}>
-            <div className="field" style={{ margin: 0 }}>
+          <div className="tk-6886ad">
+            <div className="field tk-0c1fb0">
               <label className="field-label" htmlFor="max-groups-select">
                 الحد الأقصى للمجموعات (Max Groups)
               </label>
@@ -150,7 +140,7 @@ export function AutoDiscoverGroupsModal({ open, onClose, onSubmit }: AutoDiscove
               </select>
             </div>
 
-            <div className="field" style={{ margin: 0 }}>
+            <div className="field tk-0c1fb0">
               <label className="field-label" htmlFor="join-delay-select">
                 المهلة بين كل انضمام (Pacing Delay)
               </label>
@@ -169,8 +159,8 @@ export function AutoDiscoverGroupsModal({ open, onClose, onSubmit }: AutoDiscove
           </div>
 
           {/* Checkboxes */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 14 }}>
-            <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, cursor: 'pointer' }}>
+          <div className="tk-630c9b">
+            <label className="tk-0d4a12">
               <input
                 type="checkbox"
                 checked={autoJoin}
@@ -179,7 +169,7 @@ export function AutoDiscoverGroupsModal({ open, onClose, onSubmit }: AutoDiscove
               <span>الانضمام التلقائي للمجموعات غير المنضم إليها (Auto-Click Join)</span>
             </label>
 
-            <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, cursor: 'pointer' }}>
+            <label className="tk-0d4a12">
               <input
                 type="checkbox"
                 checked={autoSelect}
@@ -189,9 +179,9 @@ export function AutoDiscoverGroupsModal({ open, onClose, onSubmit }: AutoDiscove
             </label>
           </div>
 
-          {error && <span className="field-error" style={{ marginBottom: 12, display: 'block' }}>{error}</span>}
+          {error && <span className="field-error tk-c303ca">{error}</span>}
 
-          <div className="toolbar" style={{ justifyContent: 'flex-end', marginTop: 16 }}>
+          <div className="toolbar tk-864e0d">
             <button type="button" className="btn" onClick={onClose} disabled={submitting}>
               إلغاء
             </button>

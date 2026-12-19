@@ -148,7 +148,7 @@ export function ExecutionDeck({
                 className={`mode-option ${mode === 'auto_post' ? 'is-active' : ''}`}
                 onClick={() => onChangeMode('auto_post')}
               >
-                <Zap size={18} style={{ flexShrink: 0, marginTop: 2 }} />
+                <Zap size={18} className="tk-2c7452" />
                 <div>
                   <div className="mode-option-title">Auto-Post (Full Automation)</div>
                   <div className="mode-option-desc">
@@ -163,7 +163,7 @@ export function ExecutionDeck({
                 className={`mode-option ${mode === 'manual_review' ? 'is-active' : ''}`}
                 onClick={() => onChangeMode('manual_review')}
               >
-                <ShieldCheck size={18} style={{ flexShrink: 0, marginTop: 2 }} />
+                <ShieldCheck size={18} className="tk-2c7452" />
                 <div>
                   <div className="mode-option-title">Safe Manual Review</div>
                   <div className="mode-option-desc">
@@ -178,7 +178,7 @@ export function ExecutionDeck({
                 className={`mode-option ${mode === 'dry_run' ? 'is-active' : ''}`}
                 onClick={() => onChangeMode('dry_run')}
               >
-                <Terminal size={18} style={{ flexShrink: 0, marginTop: 2 }} />
+                <Terminal size={18} className="tk-2c7452" />
                 <div>
                   <div className="mode-option-title">Dry-Run Simulation</div>
                   <div className="mode-option-desc">
@@ -228,8 +228,8 @@ export function ExecutionDeck({
           </div>
 
           {/* Smart Growth & Anti-Ban Features */}
-          <div style={{ background: 'var(--surface-sunken)', padding: 12, borderRadius: 8, border: '1px solid var(--border-subtle)', display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 12 }}>
-            <div style={{ fontSize: 13, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 6, color: 'var(--text-strong)' }}>
+          <div className="tk-863458">
+            <div className="tk-65b1c1">
               <ShieldCheck size={16} color="var(--primary)" />
               <span>ميزات زيادة الرواج ومحاكاة السلوك البشري</span>
             </div>
@@ -271,9 +271,9 @@ export function ExecutionDeck({
           {!isActive ? (
             <>
               <div className="banner banner-info">
-                <div style={{ fontSize: 12.5, fontWeight: 700 }}>Preflight Checklist</div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 5, fontSize: 12.5 }}>
-                  <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                <div className="tk-258fca">Preflight Checklist</div>
+                <div className="tk-de63cc">
+                  <span className="tk-013fe7">
                     {hasContent ? (
                       <CheckCircle2 size={14} color="var(--success-text)" />
                     ) : (
@@ -285,7 +285,7 @@ export function ExecutionDeck({
                         : 'Add a live link, post text, or media'}
                     </span>
                   </span>
-                  <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                  <span className="tk-013fe7">
                     {selectedCount > 0 ? (
                       <CheckCircle2 size={14} color="var(--success-text)" />
                     ) : (
@@ -303,7 +303,7 @@ export function ExecutionDeck({
               {activeSession && (
                 <div className="banner banner-warn">
                   <div className="toolbar">
-                    <div style={{ fontSize: 12.5, fontWeight: 700 }}>
+                    <div className="tk-258fca">
                       Saved Session Checkpoint
                     </div>
                     <button
@@ -316,7 +316,7 @@ export function ExecutionDeck({
                       <span>Reset Session</span>
                     </button>
                   </div>
-                  <div style={{ fontSize: 12 }}>
+                  <div className="tk-030edf">
                     {completedInSession} already posted/pending — continuing skips completed groups automatically ({remainingInSession} left).
                   </div>
                 </div>
@@ -324,11 +324,11 @@ export function ExecutionDeck({
 
               {runtime.safetyAlert && (
                 <div className="banner banner-danger">
-                  <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, fontWeight: 700 }}>
+                  <span className="tk-c896fc">
                     <AlertTriangle size={15} />
                     <span>Auto-Stopped: Facebook Safety Warning</span>
                   </span>
-                  <span style={{ fontSize: 12 }}>{runtime.safetyAlert}</span>
+                  <span className="tk-030edf">{runtime.safetyAlert}</span>
                 </div>
               )}
 
@@ -349,7 +349,7 @@ export function ExecutionDeck({
               </button>
             </>
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <div className="tk-20f7f5">
               <div className="field">
                 <div className="field-label-row">
                   <span className="field-label">
@@ -371,7 +371,7 @@ export function ExecutionDeck({
                   <div className="progress-fill" style={{ width: `${progressPct}%` }} />
                 </div>
                 {runtime.currentTargetLabel && runtime.status !== 'importing' && (
-                  <span className="field-meta" style={{ fontWeight: 600 }}>
+                  <span className="field-meta tk-e0cfe6">
                     Active: {runtime.currentTargetLabel}
                   </span>
                 )}
@@ -399,10 +399,10 @@ export function ExecutionDeck({
 
               {runtime.status === 'waiting_manual' && (
                 <div className="banner banner-warn">
-                  <div style={{ fontWeight: 700, fontSize: 13 }}>
+                  <div className="tk-422c89">
                     Review & Click Post in Facebook Window
                   </div>
-                  <div style={{ fontSize: 12.5 }}>
+                  <div className="tk-24d4e8">
                     The composer is filled for <strong>{runtime.currentTargetLabel}</strong>. Click
                     Post in Facebook, then continue below.
                   </div>
@@ -431,8 +431,7 @@ export function ExecutionDeck({
                 {isCampaignRunning && (
                   <button
                     type="button"
-                    className="btn"
-                    style={{ flex: 1 }}
+                    className="btn tk-52dcac"
                     onClick={onPauseCampaign}
                   >
                     <Pause size={14} />
@@ -442,8 +441,7 @@ export function ExecutionDeck({
                 {isCampaignPaused && (
                   <button
                     type="button"
-                    className="btn btn-primary"
-                    style={{ flex: 1 }}
+                    className="btn btn-primary tk-52dcac"
                     onClick={onResumeCampaign}
                   >
                     <Play size={14} />
@@ -452,8 +450,7 @@ export function ExecutionDeck({
                 )}
                 <button
                   type="button"
-                  className="btn btn-danger"
-                  style={{ flex: 1 }}
+                  className="btn btn-danger tk-52dcac"
                   onClick={onStopCampaign}
                 >
                   <Square size={14} />
@@ -488,19 +485,19 @@ export function ExecutionDeck({
         <div className="card-body">
           <div className="metrics-grid">
             <div className="metric-box">
-              <div className="metric-value" style={{ color: 'var(--success-text)' }}>
+              <div className="metric-value tk-e1fdc7">
                 {runtime.summary.posted}
               </div>
               <div className="metric-label">Published</div>
             </div>
             <div className="metric-box">
-              <div className="metric-value" style={{ color: 'var(--brand-primary)' }}>
+              <div className="metric-value tk-de7050">
                 {runtime.summary.pendingApproval || 0}
               </div>
               <div className="metric-label">Pending Approval</div>
             </div>
             <div className="metric-box">
-              <div className="metric-value" style={{ color: 'var(--danger-text)' }}>
+              <div className="metric-value tk-b1efb0">
                 {runtime.summary.skipped}
               </div>
               <div className="metric-label">Skipped</div>
@@ -513,8 +510,8 @@ export function ExecutionDeck({
 
           <div className="log-feed" aria-live="polite">
             {runtime.logs.length === 0 ? (
-              <div className="empty-state" style={{ padding: '18px 12px' }}>
-                <span style={{ fontSize: 12.5 }}>
+              <div className="empty-state tk-459f1b">
+                <span className="tk-24d4e8">
                   No activity yet. Import groups or run a simulation to see live logs.
                 </span>
               </div>

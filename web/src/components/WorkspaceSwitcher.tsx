@@ -42,7 +42,7 @@ export function WorkspaceSwitcher({
   }, [open]);
 
   return (
-    <div style={{ position: 'relative' }} ref={dropdownRef}>
+    <div className="tk-1d5e50" ref={dropdownRef}>
       <button
         type="button"
         disabled={switching}
@@ -75,43 +75,23 @@ export function WorkspaceSwitcher({
             boxShadow: `0 0 6px ${activeWs.color || '#2563eb'}`
           }}
         />
-        <span style={{ maxWidth: 140, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+        <span className="tk-60c0f3">
           {switching ? 'جاري التبديل…' : activeWs.name}
         </span>
-        <ChevronDown size={14} style={{ color: 'var(--text-secondary)' }} />
+        <ChevronDown size={14} className="tk-a94124" />
       </button>
 
       {open && (
         <div
-          style={{
-            position: 'absolute',
-            top: 'calc(100% + 6px)',
-            left: 0,
-            zIndex: 10000,
-            minWidth: 230,
-            background: 'var(--bg-card)',
-            border: '1px solid var(--border-subtle)',
-            borderRadius: 'var(--radius-md)',
-            boxShadow: '0 12px 30px rgba(0, 0, 0, 0.45)',
-            padding: '6px 0',
-            display: 'flex',
-            flexDirection: 'column'
-          }}
+          className="tk-47f872"
         >
           <div
-            style={{
-              padding: '6px 12px 4px',
-              fontSize: 11,
-              fontWeight: 700,
-              textTransform: 'uppercase',
-              letterSpacing: '0.04em',
-              color: 'var(--text-muted)'
-            }}
+            className="tk-c11a78"
           >
             Workspaces / Brands
           </div>
 
-          <div style={{ maxHeight: 220, overflowY: 'auto', display: 'flex', flexDirection: 'column' }}>
+          <div className="tk-db12b1">
             {workspaces.map((ws) => {
               const isActive = ws.id === activeWorkspaceId;
               return (
@@ -145,7 +125,7 @@ export function WorkspaceSwitcher({
                     if (!isActive) e.currentTarget.style.background = 'transparent';
                   }}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
+                  <div className="tk-d396b9">
                     <span
                       style={{
                         width: 8,
@@ -156,23 +136,18 @@ export function WorkspaceSwitcher({
                       }}
                     />
                     <span
-                      style={{
-                        overflow: 'hidden',
-                        textOverflow: 'ellipsis',
-                        whiteSpace: 'nowrap',
-                        maxWidth: 160
-                      }}
+                      className="tk-1264ae"
                     >
                       {ws.name}
                     </span>
                   </div>
-                  {isActive && <Check size={14} style={{ color: 'var(--brand-primary)' }} />}
+                  {isActive && <Check size={14} className="tk-de7050" />}
                 </button>
               );
             })}
           </div>
 
-          <div style={{ height: 1, background: 'var(--border-subtle)', margin: '4px 0' }} />
+          <div className="tk-2c52e5" />
 
           <button
             type="button"
@@ -180,19 +155,7 @@ export function WorkspaceSwitcher({
               setOpen(false);
               onOpenManageModal();
             }}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 8,
-              padding: '7px 12px',
-              border: 'none',
-              background: 'transparent',
-              color: 'var(--brand-primary)',
-              fontSize: 12,
-              fontWeight: 600,
-              cursor: 'pointer',
-              textAlign: 'left'
-            }}
+            className="tk-9d0424"
             onMouseEnter={(e) => (e.currentTarget.style.background = 'var(--bg-surface-subtle)')}
             onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
           >
@@ -206,18 +169,7 @@ export function WorkspaceSwitcher({
               setOpen(false);
               onOpenManageModal();
             }}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 8,
-              padding: '7px 12px',
-              border: 'none',
-              background: 'transparent',
-              color: 'var(--text-secondary)',
-              fontSize: 12,
-              cursor: 'pointer',
-              textAlign: 'left'
-            }}
+            className="tk-692b17"
             onMouseEnter={(e) => (e.currentTarget.style.background = 'var(--bg-surface-subtle)')}
             onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
           >

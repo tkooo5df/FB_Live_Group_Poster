@@ -249,19 +249,19 @@ export function AnalyticsTab({
               <div className="metric-label">Tracked Days</div>
             </div>
             <div className="metric-box">
-              <div className="metric-value" style={{ color: 'var(--brand-primary)' }}>
+              <div className="metric-value tk-de7050">
                 {totalGroupsPublished.toLocaleString()}
               </div>
               <div className="metric-label">Groups Posted ({avgGroupsPerDay}/day)</div>
             </div>
             <div className="metric-box">
-              <div className="metric-value" style={{ color: 'var(--success-text)' }}>
+              <div className="metric-value tk-e1fdc7">
                 {totalCommentsSent.toLocaleString()}
               </div>
               <div className="metric-label">Comments Sent ({avgCommentsPerDay}/day)</div>
             </div>
             <div className="metric-box">
-              <div className="metric-value" style={{ color: 'var(--brand-primary)' }}>
+              <div className="metric-value tk-de7050">
                 {totalFriendsGained >= 0 ? `+${totalFriendsGained.toLocaleString()}` : totalFriendsGained.toLocaleString()}
               </div>
               <div className="metric-label">Friends Added ({avgFriendsPerDay}/day)</div>
@@ -276,8 +276,8 @@ export function AnalyticsTab({
           {dailyAnalyticsRows.length === 0 ? (
             <div className="empty-state">
               <Activity size={26} />
-              <div style={{ fontSize: 14, fontWeight: 600 }}>No daily activity recorded yet</div>
-              <span style={{ fontSize: 12.5 }}>
+              <div className="tk-2efcea">No daily activity recorded yet</div>
+              <span className="tk-24d4e8">
                 Run group posting campaigns, send comments, or auto-add friends to view daily performance logs.
               </span>
             </div>
@@ -298,19 +298,18 @@ export function AnalyticsTab({
                 <tbody>
                   {dailyAnalyticsRows.map((row) => (
                     <tr key={row.date}>
-                      <td className="mono-cell" style={{ fontWeight: 600 }}>
+                      <td className="mono-cell tk-e0cfe6">
                         {row.date}
                       </td>
                       <td>
-                        <span className="badge" style={{ fontWeight: 700 }}>
+                        <span className="badge tk-fdec1e">
                           <Users size={12} />
                           <span>{row.groupsPosted} groups</span>
                         </span>
                       </td>
                       <td>
                         <span
-                          className={`badge ${row.commentsSent > 0 ? 'badge-posted' : ''}`}
-                          style={{ fontWeight: 600 }}
+                          className={`tk-e0cfe6 ${`badge ${row.commentsSent > 0 ? 'badge-posted' : ''}`}`}
                         >
                           <MessageSquare size={12} />
                           <span>
@@ -320,8 +319,7 @@ export function AnalyticsTab({
                       </td>
                       <td>
                         <span
-                          className={`badge ${row.friendsAdded > 0 ? 'badge-posted' : ''}`}
-                          style={{ fontWeight: 600 }}
+                          className={`tk-e0cfe6 ${`badge ${row.friendsAdded > 0 ? 'badge-posted' : ''}`}`}
                         >
                           <UserCheck size={12} />
                           <span>
@@ -338,17 +336,17 @@ export function AnalyticsTab({
                       </td>
                       <td>
                         {row.score >= 50 ? (
-                          <span className="badge badge-posted" style={{ fontWeight: 700 }}>
+                          <span className="badge badge-posted tk-fdec1e">
                             <Flame size={12} />
                             <span>High Impact</span>
                           </span>
                         ) : row.score >= 15 ? (
-                          <span className="badge badge-pending" style={{ fontWeight: 600 }}>
+                          <span className="badge badge-pending tk-e0cfe6">
                             <Activity size={12} />
                             <span>Moderate</span>
                           </span>
                         ) : (
-                          <span className="badge" style={{ color: 'var(--text-muted)' }}>
+                          <span className="badge tk-a2b316">
                             <span>Standard</span>
                           </span>
                         )}
@@ -409,13 +407,13 @@ export function AnalyticsTab({
               <div className="metric-label">Tracked Posts</div>
             </div>
             <div className="metric-box">
-              <div className="metric-value" style={{ color: 'var(--brand-primary)' }}>
+              <div className="metric-value tk-de7050">
                 {totalLikes.toLocaleString()}
               </div>
               <div className="metric-label">Likes / Reactions</div>
             </div>
             <div className="metric-box">
-              <div className="metric-value" style={{ color: 'var(--success-text)' }}>
+              <div className="metric-value tk-e1fdc7">
                 {totalComments.toLocaleString()}
               </div>
               <div className="metric-label">Comments</div>
@@ -434,7 +432,7 @@ export function AnalyticsTab({
 
           <div className="banner banner-info">
             <div className="toolbar">
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12.5 }}>
+              <span className="tk-d5317f">
                 <Clock size={14} />
                 <span>
                   Last hourly check: <strong>{formatTime(runtime.lastAnalyticsAt)}</strong> · Next scheduled check:{' '}
@@ -447,8 +445,8 @@ export function AnalyticsTab({
           {sortedPostsByEngagement.length === 0 ? (
             <div className="empty-state">
               <BarChart3 size={28} />
-              <div style={{ fontSize: 14, fontWeight: 600 }}>No published posts tracked yet</div>
-              <span style={{ fontSize: 12.5 }}>
+              <div className="tk-2efcea">No published posts tracked yet</div>
+              <span className="tk-24d4e8">
                 Run a campaign and every published post URL will be saved here automatically for hourly engagement tracking.
               </span>
             </div>
@@ -464,8 +462,8 @@ export function AnalyticsTab({
                   return (
                     <article key={post.id} className="analytics-card">
                       <div className="analytics-card-head">
-                        <div style={{ minWidth: 0 }}>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                        <div className="tk-330f39">
+                          <div className="tk-96dc8f">
                             <span
                               className="rank-pill"
                               style={{
@@ -489,8 +487,7 @@ export function AnalyticsTab({
 
                         <div className="toolbar-group">
                           <span
-                            className="badge badge-posted"
-                            style={{ fontWeight: 700 }}
+                            className="badge badge-posted tk-fdec1e"
                             title="Engagement Score = Likes + (2 x Comments) + (3 x Shares)"
                           >
                             <Flame size={12} />
@@ -503,8 +500,7 @@ export function AnalyticsTab({
 
                           <button
                             type="button"
-                            className="btn btn-icon"
-                            style={{ width: 28, height: 28 }}
+                            className="btn btn-icon tk-02b282"
                             title="Copy post link"
                             onClick={() => void handleCopy(post.id, post.postUrl)}
                           >
@@ -525,8 +521,7 @@ export function AnalyticsTab({
 
                           <button
                             type="button"
-                            className="btn btn-icon"
-                            style={{ width: 28, height: 28 }}
+                            className="btn btn-icon tk-02b282"
                             title="Remove from analytics"
                             onClick={() => onDeletePost(post.id)}
                           >
@@ -585,17 +580,9 @@ export function AnalyticsTab({
 
               {/* PAGINATION CONTROLS (NUMBERED BUTTONS AT THE BOTTOM) */}
               <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  flexWrap: 'wrap',
-                  gap: 12,
-                  padding: '14px 4px 4px',
-                  borderTop: '1px solid var(--border-subtle)'
-                }}
+                className="tk-c70285"
               >
-                <div style={{ fontSize: 13, color: 'var(--text-secondary)' }}>
+                <div className="tk-3c2770">
                   Showing{' '}
                   <strong>
                     {startPostIndex + 1}–{Math.min(startPostIndex + POSTS_PER_PAGE, sortedPostsByEngagement.length)}
@@ -603,7 +590,7 @@ export function AnalyticsTab({
                   of <strong>{sortedPostsByEngagement.length}</strong> posts (5 per page · Ranked by engagement)
                 </div>
 
-                <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                <div className="tk-57e084">
                   <button
                     type="button"
                     className="btn btn-sm"
@@ -673,7 +660,7 @@ export function AnalyticsTab({
         <div className="card-body">
           <div className="metrics-grid metrics-grid-5">
             <div className="metric-box">
-              <div className="metric-value" style={{ color: 'var(--brand-primary)' }}>
+              <div className="metric-value tk-de7050">
                 {friendSummary.currentFriendsCount !== null
                   ? friendSummary.currentFriendsCount.toLocaleString()
                   : 'Not synced'}
@@ -709,7 +696,7 @@ export function AnalyticsTab({
               <div className="metric-label">Total Increase</div>
             </div>
             <div className="metric-box">
-              <div className="metric-value" style={{ color: 'var(--success-text)' }}>
+              <div className="metric-value tk-e1fdc7">
                 {friendSummary.overallAcceptancePct !== null
                   ? `${friendSummary.overallAcceptancePct}%`
                   : 'N/A'}

@@ -527,47 +527,28 @@ export function CommentsTab({
     <div className="tab-page" dir="rtl">
       {/* Top Hero Header & KPI Row */}
       <section
-        className="card"
-        style={{
-          background:
-            'linear-gradient(135deg, rgba(24,119,242,0.10) 0%, rgba(15,23,42,0.03) 55%, rgba(16,185,129,0.08) 100%)',
-          borderColor: 'rgba(24,119,242,0.22)'
-        }}
+        className="card tk-ed6d3a"
       >
-        <div className="card-body" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+        <div className="card-body tk-49bce7">
           <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: 12
-            }}
+            className="tk-178421"
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+            <div className="tk-cc7761">
               <div
-                style={{
-                  width: 42,
-                  height: 42,
-                  borderRadius: 12,
-                  background: 'rgba(24,119,242,0.14)',
-                  color: '#2563eb',
-                  display: 'grid',
-                  placeItems: 'center'
-                }}
+                className="tk-b92fbf"
               >
                 <MessageSquare size={20} />
               </div>
               <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <h1 style={{ margin: 0, fontSize: 18, fontWeight: 800 }}>
+                <div className="tk-a58096">
+                  <h1 className="tk-d505fd">
                     استوديو أتمتة تعليقات فيسبوك
                   </h1>
                   <span className={`status-badge ${isCommenting ? 'is-running' : 'is-neutral'}`}>
                     {effectiveCommentsStatus}
                   </span>
                 </div>
-                <p style={{ margin: '2px 0 0', fontSize: 12, opacity: 0.78 }}>
+                <p className="tk-d56457">
                   تحكم كامل بالتعليق التلقائي في المجموعات والصفحات والمنشورات الرئيسية + مصمم مسارات بأسلوب n8n + تحليلات مفصلة
                 </p>
               </div>
@@ -575,14 +556,7 @@ export function CommentsTab({
 
             {/* Sub-View Switcher */}
             <div
-              style={{
-                display: 'inline-flex',
-                padding: 4,
-                borderRadius: 12,
-                background: 'var(--bg-subtle, rgba(15,23,42,0.06))',
-                border: '1px solid var(--border)',
-                gap: 4
-              }}
+              className="tk-359b4a"
             >
               <button
                 type="button"
@@ -613,11 +587,7 @@ export function CommentsTab({
 
           {/* 5 KPI Cards */}
           <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(175px, 1fr))',
-              gap: 10
-            }}
+            className="tk-5c4c2a"
           >
             <div className="stat-box">
               <div className="stat-label">تعليقات اليوم</div>
@@ -625,13 +595,7 @@ export function CommentsTab({
                 {metrics.sentToday} <span className="field-hint">/ {metrics.dailyLimit}</span>
               </div>
               <div
-                style={{
-                  marginTop: 6,
-                  height: 5,
-                  borderRadius: 99,
-                  background: 'rgba(148,163,184,0.2)',
-                  overflow: 'hidden'
-                }}
+                className="tk-3363e9"
               >
                 <div
                   style={{
@@ -647,7 +611,7 @@ export function CommentsTab({
               <div className="stat-label">الإجمالي ونسبة النجاح</div>
               <div className="stat-value">
                 {metrics.totalSent.toLocaleString()}{' '}
-                <span style={{ fontSize: 12, color: '#10b981', fontWeight: 700 }}>({successRate}%)</span>
+                <span className="tk-044475">({successRate}%)</span>
               </div>
               <div className="field-hint">
                 {metrics.totalLikes.toLocaleString()} إعجاب · {metrics.totalSkipped.toLocaleString()} تخطي
@@ -666,7 +630,7 @@ export function CommentsTab({
 
             <div className="stat-box">
               <div className="stat-label">الجدولة والمدة</div>
-              <div className="stat-value" style={{ fontSize: 15 }}>
+              <div className="stat-value tk-ecd182">
                 {!settings.scheduleEnabled
                   ? 'يدوي'
                   : scheduleMode === 'interval'
@@ -697,7 +661,7 @@ export function CommentsTab({
       {/* VIEW 1: n8n-STYLE VISUAL WORKFLOW BUILDER                           */}
       {/* =================================================================== */}
       {subView === 'workflow' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+        <div className="tk-49bce7">
           <section className="card">
             <div className="card-header">
               <div className="card-title-group">
@@ -711,7 +675,7 @@ export function CommentsTab({
                   </p>
                 </div>
               </div>
-              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              <div className="tk-2af484">
                 <button
                   type="button"
                   className="btn btn-secondary btn-sm"
@@ -748,29 +712,23 @@ export function CommentsTab({
               </div>
             </div>
 
-            <div className="card-body" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+            <div className="card-body tk-49bce7">
               {/* Presets Strip */}
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
-                <span style={{ fontSize: 12, fontWeight: 700, opacity: 0.75 }}>قوالب جاهزة:</span>
+              <div className="tk-96dc8f">
+                <span className="tk-de7b9f">قوالب جاهزة:</span>
                 {WORKFLOW_PRESETS.map((preset) => {
                   const isCurrent = settings.workflow?.presetId === preset.id;
                   return (
                     <button
                       key={preset.id}
                       type="button"
-                      className={`btn btn-sm ${isCurrent ? 'btn-primary' : 'btn-ghost'}`}
-                      style={{ border: '1px solid var(--border)' }}
+                      className={`tk-7604e5 ${`btn btn-sm ${isCurrent ? 'btn-primary' : 'btn-ghost'}`}`}
                       onClick={() => handleApplyPreset(preset)}
                     >
                       <Sparkles size={13} />
                       <span>{preset.name}</span>
                       <span
-                        style={{
-                          fontSize: 10,
-                          padding: '1px 6px',
-                          borderRadius: 99,
-                          background: 'rgba(255,255,255,0.14)'
-                        }}
+                        className="tk-ab1d41"
                       >
                         {preset.badge}
                       </span>
@@ -788,35 +746,19 @@ export function CommentsTab({
 
               {/* Split Canvas + Node Inspector */}
               <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'minmax(0, 1.7fr) minmax(300px, 1fr)',
-                  gap: 14,
-                  alignItems: 'stretch'
-                }}
+                className="tk-711fcf"
               >
                 {/* Interactive n8n Dotted Canvas */}
                 <div
                   dir="ltr"
-                  style={{
-                    position: 'relative',
-                    minHeight: 330,
-                    overflowX: 'auto',
-                    borderRadius: 14,
-                    border: '1px solid rgba(148,163,184,0.28)',
-                    backgroundColor: '#0b1120',
-                    backgroundImage:
-                      'radial-gradient(rgba(148,163,184,0.22) 1px, transparent 1px)',
-                    backgroundSize: '18px 18px',
-                    padding: 16
-                  }}
+                  className="tk-be764a"
                 >
-                  <div style={{ position: 'relative', width: 1160, height: 285 }}>
+                  <div className="tk-9ec5a5">
                     {/* SVG Bezier Wires */}
                     <svg
                       width={1160}
                       height={285}
-                      style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}
+                      className="tk-3920e6"
                     >
                       {workflowNodes.slice(0, -1).map((node, i) => {
                         const next = workflowNodes[i + 1];
@@ -878,13 +820,7 @@ export function CommentsTab({
                           }}
                         >
                           <div
-                            style={{
-                              display: 'flex',
-                              alignItems: 'center',
-                              justifyContent: 'space-between',
-                              gap: 6,
-                              marginBottom: 6
-                            }}
+                            className="tk-2dd27c"
                           >
                             <span
                               style={{
@@ -913,7 +849,7 @@ export function CommentsTab({
                               />
                             )}
                           </div>
-                          <div style={{ fontSize: 11, color: '#cbd5e1', lineHeight: 1.45 }}>
+                          <div className="tk-cca47a">
                             {nodeSummaryText(node)}
                           </div>
                         </div>
@@ -924,20 +860,19 @@ export function CommentsTab({
 
                 {/* Right-side Node Inspector */}
                 <div
-                  className="card"
-                  style={{ margin: 0, border: '1px solid var(--border)', background: 'var(--bg-card)' }}
+                  className="card tk-d66c02"
                 >
                   <div className="card-header">
                     <div className="card-title-group">
                       <Settings2 size={16} />
                       <div>
-                        <h3 className="card-title" style={{ fontSize: 14 }}>
+                        <h3 className="card-title tk-92985e">
                           إعدادات العقدة: {selectedNode.title}
                         </h3>
                       </div>
                     </div>
                   </div>
-                  <div className="card-body" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                  <div className="card-body tk-20f7f5">
                     {selectedNode.type === 'trigger' && (
                       <>
                         <label className={`toggle-card ${settings.scheduleEnabled ? 'is-active' : ''}`}>
@@ -958,7 +893,7 @@ export function CommentsTab({
                             }
                           />
                           <div>
-                            <div style={{ fontSize: 13, fontWeight: 700 }}>تفعيل الجدولة التلقائية</div>
+                            <div className="tk-422c89">تفعيل الجدولة التلقائية</div>
                             <div className="field-hint">تشغيل تلقائي حسب الوقت وعدد الأيام</div>
                           </div>
                         </label>
@@ -1082,7 +1017,7 @@ export function CommentsTab({
                               }
                             />
                             <div>
-                              <div style={{ fontSize: 12, fontWeight: 700 }}>
+                              <div className="tk-5494f7">
                                 استخدام المجموعات المحددة ({selectedUrlGroups.length})
                               </div>
                             </div>
@@ -1115,7 +1050,7 @@ export function CommentsTab({
                               onUpdateSettings({ skipSponsored: e.target.checked }, true)
                             }
                           />
-                          <div style={{ fontSize: 12, fontWeight: 700 }}>تخطي الإعلانات والممول</div>
+                          <div className="tk-5494f7">تخطي الإعلانات والممول</div>
                         </label>
                         <label className={`toggle-card ${settings.skipCommentedBefore ? 'is-active' : ''}`}>
                           <input
@@ -1125,7 +1060,7 @@ export function CommentsTab({
                               onUpdateSettings({ skipCommentedBefore: e.target.checked }, true)
                             }
                           />
-                          <div style={{ fontSize: 12, fontWeight: 700 }}>منع تكرار التعليق على نفس المنشور</div>
+                          <div className="tk-5494f7">منع تكرار التعليق على نفس المنشور</div>
                         </label>
                         <div className="field-group">
                           <label className="field-label">كلمات مفتاحية مطلوبة (اختياري)</label>
@@ -1160,7 +1095,7 @@ export function CommentsTab({
                               onUpdateSettings({ likeBeforeComment: e.target.checked }, true)
                             }
                           />
-                          <div style={{ fontSize: 12, fontWeight: 700 }}>إعجاب تلقائي قبل التعليق</div>
+                          <div className="tk-5494f7">إعجاب تلقائي قبل التعليق</div>
                         </label>
                         <div className="friends-settings-grid">
                           <div className="field-group">
@@ -1257,13 +1192,9 @@ export function CommentsTab({
       {/* VIEW 2: ANALYTICS & HISTORY DASHBOARD                               */}
       {/* =================================================================== */}
       {subView === 'analytics' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+        <div className="tk-49bce7">
           <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-              gap: 14
-            }}
+            className="tk-acbfc8"
           >
             {/* 14-Day Activity Chart */}
             <section className="card">
@@ -1334,22 +1265,17 @@ export function CommentsTab({
                   </div>
                 </div>
               </div>
-              <div className="card-body" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <div className="card-body tk-b43398">
                 {sourceBreakdown.map((item) => (
-                  <div key={item.id} style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, fontWeight: 700 }}>
+                  <div key={item.id} className="tk-ac060f">
+                    <div className="tk-b1ac5f">
                       <span>{item.title}</span>
                       <span>
                         {item.count} ({item.pct}%)
                       </span>
                     </div>
                     <div
-                      style={{
-                        height: 8,
-                        borderRadius: 99,
-                        background: 'rgba(148,163,184,0.18)',
-                        overflow: 'hidden'
-                      }}
+                      className="tk-8ecd70"
                     >
                       <div
                         style={{
@@ -1378,7 +1304,7 @@ export function CommentsTab({
                   <p className="card-desc">آخر 40 تعليق تم إرساله أو تخطيه مع الروابط والحالة.</p>
                 </div>
               </div>
-              <div className="header-actions" style={{ display: 'flex', gap: 8 }}>
+              <div className="header-actions tk-ac734d">
                 <a className="btn btn-secondary btn-sm" href="/api/comments/csv" download>
                   <Download size={14} />
                   <span>تصدير CSV</span>
@@ -1396,7 +1322,7 @@ export function CommentsTab({
             </div>
             <div className="card-body">
               {sortedDailyStats.length > 0 && (
-                <div className="table-wrap" style={{ marginBottom: 14 }}>
+                <div className="table-wrap tk-22a617">
                   <table className="data-table">
                     <thead>
                       <tr>
@@ -1440,11 +1366,11 @@ export function CommentsTab({
                       {recentHistory.map((item) => (
                         <tr key={item.id}>
                           <td>
-                            <div style={{ fontWeight: 700 }}>{item.targetLabel}</div>
+                            <div className="tk-fdec1e">{item.targetLabel}</div>
                             <div className="field-hint">{item.sourceMode}</div>
                           </td>
-                          <td style={{ maxWidth: 320 }}>
-                            <div style={{ whiteSpace: 'pre-wrap', fontSize: 12 }}>{item.commentText}</div>
+                          <td className="tk-90c41c">
+                            <div className="tk-bb3f85">{item.commentText}</div>
                           </td>
                           <td>
                             <span
@@ -1556,7 +1482,7 @@ export function CommentsTab({
                       }
                     />
                     <div>
-                      <div style={{ fontSize: 13, fontWeight: 700 }}>
+                      <div className="tk-422c89">
                         استخدام المجموعات المحددة من قائمة المجموعات ({selectedUrlGroups.length} محددة)
                       </div>
                       <div className="field-hint">
@@ -1576,7 +1502,7 @@ export function CommentsTab({
                       }
                     />
                     <div>
-                      <div style={{ fontSize: 13, fontWeight: 700 }}>
+                      <div className="tk-422c89">
                         تضمين خلاصة الأصدقاء الرئيسية
                       </div>
                       <div className="field-hint">
@@ -1689,7 +1615,7 @@ export function CommentsTab({
                         value={tpl}
                         onChange={(e) => handleUpdateTemplate(idx, e.target.value)}
                       />
-                      <div className="field-hint" style={{ marginTop: 4 }}>
+                      <div className="field-hint tk-073259">
                         معاينة: {previewTemplate(tpl, 'مجموعة السياحة', settings.commentLink)}
                       </div>
                     </div>
@@ -1782,8 +1708,8 @@ export function CommentsTab({
                     }
                   />
                   <div>
-                    <div style={{ fontSize: 13, fontWeight: 700 }}>
-                      <CalendarClock size={14} style={{ display: 'inline', marginLeft: 6 }} />
+                    <div className="tk-422c89">
+                      <CalendarClock size={14} className="tk-71b2a6" />
                       تفعيل الأتمتة المجدولة التلقائية
                     </div>
                     <div className="field-hint">
@@ -1832,7 +1758,7 @@ export function CommentsTab({
                   ) : (
                     <div className="field-group">
                       <label className="field-label">وقت التشغيل</label>
-                      <div style={{ display: 'flex', gap: 6 }} dir="ltr">
+                      <div className="tk-6209be" dir="ltr">
                         <select
                           className="input"
                           value={schedHour}
@@ -2017,8 +1943,8 @@ export function CommentsTab({
                       }
                     />
                     <div>
-                      <div style={{ fontSize: 13, fontWeight: 700 }}>
-                        <Heart size={13} style={{ display: 'inline', marginLeft: 5 }} />
+                      <div className="tk-422c89">
+                        <Heart size={13} className="tk-531728" />
                         إعجاب قبل التعليق
                       </div>
                     </div>
@@ -2032,7 +1958,7 @@ export function CommentsTab({
                       }
                     />
                     <div>
-                      <div style={{ fontSize: 13, fontWeight: 700 }}>منع تكرار التعليق</div>
+                      <div className="tk-422c89">منع تكرار التعليق</div>
                     </div>
                   </label>
                   <label className={`toggle-card ${settings.skipSponsored ? 'is-active' : ''}`}>
@@ -2044,7 +1970,7 @@ export function CommentsTab({
                       }
                     />
                     <div>
-                      <div style={{ fontSize: 13, fontWeight: 700 }}>تخطي الممول والإعلانات</div>
+                      <div className="tk-422c89">تخطي الممول والإعلانات</div>
                     </div>
                   </label>
                 </div>

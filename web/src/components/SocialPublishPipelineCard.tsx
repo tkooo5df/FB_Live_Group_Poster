@@ -97,7 +97,7 @@ export function SocialPublishPipelineCard({
             })}
           </div>
 
-          <div className="action-row" style={{ marginTop: 12 }}>
+          <div className="action-row tk-171a67">
             {!isPublishing && !isPaused ? (
               <>
                 <button
@@ -161,14 +161,14 @@ export function SocialPublishPipelineCard({
           ) : (
             <div className="friends-history-list">
               {filteredHistory.slice(0, 20).map((item) => (
-                <div key={item.id} className="friends-history-row" style={{ justifyContent: 'space-between' }}>
-                  <div style={{ minWidth: 0 }}>
-                    <div style={{ fontSize: 12.5, fontWeight: 600 }}>
+                <div key={item.id} className="friends-history-row tk-97dd2c">
+                  <div className="tk-330f39">
+                    <div className="tk-8b9e34">
                       {item.mediaNames.join(', ') || 'Media'}
                     </div>
                     <div className="field-hint">{item.note}</div>
                   </div>
-                  <div style={{ textAlign: 'right', flexShrink: 0 }}>
+                  <div className="tk-d3d997">
                     <span
                       className={`status-badge ${
                         item.status === 'published'
@@ -180,7 +180,7 @@ export function SocialPublishPipelineCard({
                     >
                       {item.status}
                     </span>
-                    <div className="field-hint" style={{ marginTop: 4 }}>
+                    <div className="field-hint tk-073259">
                       {formatDateTime(item.publishedAt)}
                     </div>
                   </div>

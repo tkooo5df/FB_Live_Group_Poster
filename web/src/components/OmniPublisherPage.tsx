@@ -210,7 +210,7 @@ export function OmniPublisherPage({
           <div className="stats-row comments-stats-row">
             <div className="stat-box">
               <div className="stat-label">Active Video</div>
-              <div className="stat-value" style={{ fontSize: 16 }}>
+              <div className="stat-value tk-c14ee8">
                 {currentVideo ? currentVideo.originalName.slice(0, 18) : 'No Video'}
               </div>
               <div className="field-hint">
@@ -234,7 +234,7 @@ export function OmniPublisherPage({
 
             <div className="stat-box">
               <div className="stat-label">Shared Chrome Session</div>
-              <div className="stat-value" style={{ fontSize: 16 }}>
+              <div className="stat-value tk-c14ee8">
                 {runtime.browserOpen ? 'Connected' : 'Offline'}
               </div>
               <div className="field-hint">
@@ -266,7 +266,7 @@ export function OmniPublisherPage({
                 </p>
               </div>
               {currentVideo && (
-                <div style={{ display: 'flex', gap: 6 }}>
+                <div className="tk-6209be">
                   <button
                     type="button"
                     className="btn btn-sm"
@@ -304,7 +304,7 @@ export function OmniPublisherPage({
                 ref={fileInputRef}
                 type="file"
                 accept="video/mp4,video/quicktime,video/webm,video/x-m4v,video/*"
-                style={{ display: 'none' }}
+                className="tk-8251cb"
                 onChange={(e) => {
                   if (e.target.files && e.target.files.length > 0) {
                     onUploadMedia(e.target.files);
@@ -343,7 +343,7 @@ export function OmniPublisherPage({
                 </div>
               ) : (
                 <div
-                  className="upload-dropzone"
+                  className="upload-dropzone tk-62113f"
                   onClick={() => fileInputRef.current?.click()}
                   onDragOver={(e) => {
                     e.preventDefault();
@@ -356,13 +356,12 @@ export function OmniPublisherPage({
                       onUploadMedia(e.dataTransfer.files);
                     }
                   }}
-                  style={{ cursor: 'pointer' }}
                 >
-                  <Video size={36} style={{ color: 'var(--brand-primary)', marginBottom: 8 }} />
-                  <div style={{ fontWeight: 600, fontSize: 15, marginBottom: 4 }}>
+                  <Video size={36} className="tk-2c99fa" />
+                  <div className="tk-7f1b76">
                     Drop your video here or click to browse
                   </div>
-                  <div className="field-hint" style={{ textAlign: 'center' }}>
+                  <div className="field-hint tk-e2e1e0">
                     Supports MP4, MOV, WEBM (9:16 vertical or 16:9 standard). Up to 500 MB.
                   </div>
                 </div>
@@ -389,13 +388,13 @@ export function OmniPublisherPage({
                 {/* TikTok Destination Card */}
                 <div className={`omni-channel-card ${destinations.tiktok ? 'is-selected' : ''}`}>
                   <div className="omni-channel-head">
-                    <label className="checkbox-row" style={{ margin: 0, cursor: 'pointer' }}>
+                    <label className="checkbox-row tk-02aa7d">
                       <input
                         type="checkbox"
                         checked={Boolean(destinations.tiktok)}
                         onChange={() => handleToggleDestination('tiktok')}
                       />
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700 }}>
+                      <div className="tk-076f74">
                         <Clapperboard size={16} />
                         <span>TikTok</span>
                       </div>
@@ -466,13 +465,13 @@ export function OmniPublisherPage({
                 {/* Instagram Destination Card */}
                 <div className={`omni-channel-card ${destinations.instagram ? 'is-selected' : ''}`}>
                   <div className="omni-channel-head">
-                    <label className="checkbox-row" style={{ margin: 0, cursor: 'pointer' }}>
+                    <label className="checkbox-row tk-02aa7d">
                       <input
                         type="checkbox"
                         checked={Boolean(destinations.instagram)}
                         onChange={() => handleToggleDestination('instagram')}
                       />
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700 }}>
+                      <div className="tk-076f74">
                         <Instagram size={16} />
                         <span>Instagram</span>
                       </div>
@@ -551,7 +550,7 @@ export function OmniPublisherPage({
                             onUpdateSettings({ instagramShareToFacebook: e.target.checked }, true)
                           }
                         />
-                        <span className="field-hint" style={{ fontWeight: 600, color: 'var(--brand-primary)' }}>
+                        <span className="field-hint tk-0ef15c">
                           Share to Facebook (مشاركة أيضاً على فيسبوك)
                         </span>
                       </label>
@@ -562,13 +561,13 @@ export function OmniPublisherPage({
                 {/* Facebook Destination Card */}
                 <div className={`omni-channel-card ${destinations.facebook ? 'is-selected' : ''}`}>
                   <div className="omni-channel-head">
-                    <label className="checkbox-row" style={{ margin: 0, cursor: 'pointer' }}>
+                    <label className="checkbox-row tk-02aa7d">
                       <input
                         type="checkbox"
                         checked={Boolean(destinations.facebook)}
                         onChange={() => handleToggleDestination('facebook')}
                       />
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700 }}>
+                      <div className="tk-076f74">
                         <LayoutGrid size={16} />
                         <span>Facebook Profile</span>
                       </div>
@@ -605,16 +604,16 @@ export function OmniPublisherPage({
                   style={{ borderColor: destinations.insta_fb ? 'var(--brand-primary)' : undefined }}
                 >
                   <div className="omni-channel-head">
-                    <label className="checkbox-row" style={{ margin: 0, cursor: 'pointer' }}>
+                    <label className="checkbox-row tk-02aa7d">
                       <input
                         type="checkbox"
                         checked={Boolean(destinations.insta_fb)}
                         onChange={() => handleToggleDestination('insta_fb')}
                       />
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700 }}>
-                        <Instagram size={16} style={{ color: '#e1306c' }} />
+                      <div className="tk-076f74">
+                        <Instagram size={16} className="tk-a90c28" />
                         <span>+</span>
-                        <LayoutGrid size={16} style={{ color: '#1877f2' }} />
+                        <LayoutGrid size={16} className="tk-de7050" />
                         <span>INSTA + FB</span>
                       </div>
                     </label>
@@ -625,7 +624,7 @@ export function OmniPublisherPage({
                   </div>
 
                   <div className="omni-channel-body">
-                    <div className="field-hint" style={{ fontSize: 13, lineHeight: 1.5 }}>
+                    <div className="field-hint tk-e993a3">
                       <b>نشر متزامن ذكي:</b> ينشر الفيديو عبر إنستغرام مع النقر التلقائي على خيار <b>المشاركة أيضاً على فيسبوك (Share to Facebook)</b> لنشر المقطع في المنصتين بنقرة واحدة.
                     </div>
                   </div>
@@ -637,14 +636,14 @@ export function OmniPublisherPage({
                   style={{ borderColor: destinations.linkedin ? '#0a66c2' : undefined }}
                 >
                   <div className="omni-channel-head">
-                    <label className="checkbox-row" style={{ margin: 0, cursor: 'pointer' }}>
+                    <label className="checkbox-row tk-02aa7d">
                       <input
                         type="checkbox"
                         checked={Boolean(destinations.linkedin)}
                         onChange={() => handleToggleDestination('linkedin')}
                       />
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700 }}>
-                        <Briefcase size={16} style={{ color: '#0a66c2' }} />
+                      <div className="tk-076f74">
+                        <Briefcase size={16} className="tk-297967" />
                         <span>LinkedIn</span>
                       </div>
                     </label>
@@ -655,7 +654,7 @@ export function OmniPublisherPage({
                   </div>
 
                   <div className="omni-channel-body">
-                    <div className="field-hint" style={{ fontSize: 13, lineHeight: 1.5 }}>
+                    <div className="field-hint tk-e993a3">
                       ينشر الفيديو أو الصورة مع الوصف الموحد وأول تعليق تلقائي على حسابك في <b>LinkedIn</b> ضمن نفس عملية النشر بنقرة واحدة.
                     </div>
                   </div>
@@ -674,7 +673,7 @@ export function OmniPublisherPage({
                 </p>
               </div>
 
-              <label className="checkbox-row" style={{ margin: 0, cursor: 'pointer' }}>
+              <label className="checkbox-row tk-02aa7d">
                 <input
                   type="checkbox"
                   checked={Boolean(settings.omniCustomCaptionsEnabled)}
@@ -682,7 +681,7 @@ export function OmniPublisherPage({
                     onUpdateSettings({ omniCustomCaptionsEnabled: e.target.checked }, true)
                   }
                 />
-                <span style={{ fontSize: 12.5, fontWeight: 600 }}>Custom captions per platform</span>
+                <span className="tk-8b9e34">Custom captions per platform</span>
               </label>
             </div>
 
@@ -701,7 +700,7 @@ export function OmniPublisherPage({
                   </div>
 
                   <div className="field-group">
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <div className="tk-1abcca">
                       <label className="field-label">Master Hashtags</label>
                       <span className="field-hint">Auto-appended to caption</span>
                     </div>
@@ -713,7 +712,7 @@ export function OmniPublisherPage({
                       onChange={(e) => onUpdateSettings({ omniHashtags: e.target.value })}
                     />
 
-                    <div className="hashtag-chips-row" style={{ marginTop: 8 }}>
+                    <div className="hashtag-chips-row tk-15d9cd">
                       {HASHTAG_PRESETS.map((tag) => (
                         <button
                           key={tag}
@@ -758,7 +757,7 @@ export function OmniPublisherPage({
                   </div>
 
                   {activeCustomTab === 'tiktok' && (
-                    <div className="field-group" style={{ marginTop: 12 }}>
+                    <div className="field-group tk-171a67">
                       <label className="field-label">TikTok Custom Caption & Tags</label>
                       <textarea
                         className="textarea"
@@ -771,7 +770,7 @@ export function OmniPublisherPage({
                   )}
 
                   {activeCustomTab === 'instagram' && (
-                    <div className="field-group" style={{ marginTop: 12 }}>
+                    <div className="field-group tk-171a67">
                       <label className="field-label">Instagram Custom Caption & Tags</label>
                       <textarea
                         className="textarea"
@@ -784,7 +783,7 @@ export function OmniPublisherPage({
                   )}
 
                   {activeCustomTab === 'facebook' && (
-                    <div className="field-group" style={{ marginTop: 12 }}>
+                    <div className="field-group tk-171a67">
                       <label className="field-label">Facebook Custom Caption & Link</label>
                       <textarea
                         className="textarea"
@@ -803,7 +802,7 @@ export function OmniPublisherPage({
           {/* Card 4: First Comment Studio */}
           <section className="card">
             <div className="card-header">
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <div className="tk-a58096">
                 <MessageSquare size={17} />
                 <div>
                   <h2 className="card-title">4. First Comment (التعليق الأول)</h2>
@@ -813,7 +812,7 @@ export function OmniPublisherPage({
                 </div>
               </div>
 
-              <label className="checkbox-row" style={{ margin: 0, cursor: 'pointer' }}>
+              <label className="checkbox-row tk-02aa7d">
                 <input
                   type="checkbox"
                   checked={Boolean(settings.firstCommentEnabled)}
@@ -821,18 +820,17 @@ export function OmniPublisherPage({
                     onUpdateSettings({ firstCommentEnabled: e.target.checked }, true)
                   }
                 />
-                <span style={{ fontSize: 13, fontWeight: 700 }}>Enable First Comment</span>
+                <span className="tk-422c89">Enable First Comment</span>
               </label>
             </div>
 
             {settings.firstCommentEnabled && (
               <div className="card-body">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, flexWrap: 'wrap', gap: 8 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <label className="field-label" style={{ margin: 0 }}>Delay After Post:</label>
+                <div className="tk-8314e2">
+                  <div className="tk-a58096">
+                    <label className="field-label tk-0c1fb0">Delay After Post:</label>
                     <select
-                      className="input"
-                      style={{ width: 'auto', padding: '4px 8px', fontSize: 12 }}
+                      className="input tk-6df618"
                       value={settings.firstCommentDelaySeconds || 4}
                       onChange={(e) =>
                         onUpdateSettings({ firstCommentDelaySeconds: Number(e.target.value) }, true)
@@ -846,7 +844,7 @@ export function OmniPublisherPage({
                     </select>
                   </div>
 
-                  <label className="checkbox-row" style={{ margin: 0, cursor: 'pointer' }}>
+                  <label className="checkbox-row tk-02aa7d">
                     <input
                       type="checkbox"
                       checked={Boolean(settings.firstCommentCustomEnabled)}
@@ -854,7 +852,7 @@ export function OmniPublisherPage({
                         onUpdateSettings({ firstCommentCustomEnabled: e.target.checked }, true)
                       }
                     />
-                    <span style={{ fontSize: 12, fontWeight: 600 }}>Custom comment per platform</span>
+                    <span className="tk-87fbe2">Custom comment per platform</span>
                   </label>
                 </div>
 
@@ -902,7 +900,7 @@ export function OmniPublisherPage({
                     </div>
 
                     {activeFirstCommentTab === 'tiktok' && (
-                      <div className="field-group" style={{ marginTop: 12 }}>
+                      <div className="field-group tk-171a67">
                         <label className="field-label">TikTok First Comment</label>
                         <textarea
                           className="textarea"
@@ -915,7 +913,7 @@ export function OmniPublisherPage({
                     )}
 
                     {activeFirstCommentTab === 'instagram' && (
-                      <div className="field-group" style={{ marginTop: 12 }}>
+                      <div className="field-group tk-171a67">
                         <label className="field-label">Instagram First Comment</label>
                         <textarea
                           className="textarea"
@@ -928,7 +926,7 @@ export function OmniPublisherPage({
                     )}
 
                     {activeFirstCommentTab === 'facebook' && (
-                      <div className="field-group" style={{ marginTop: 12 }}>
+                      <div className="field-group tk-171a67">
                         <label className="field-label">Facebook First Comment</label>
                         <textarea
                           className="textarea"
@@ -992,13 +990,13 @@ export function OmniPublisherPage({
 
               {/* Status & Target Info */}
               {isPublishing && (
-                <div className="omni-running-banner" style={{ marginTop: 14 }}>
+                <div className="omni-running-banner tk-cbdb4d">
                   <span className="status-dot pulse" />
-                  <span style={{ fontWeight: 600 }}>
+                  <span className="tk-e0cfe6">
                     {runtime.currentTargetLabel || runtime.socialRun?.step || 'Processing publish…'}
                   </span>
                   {runtime.countdownSeconds > 0 && (
-                    <span className="field-hint" style={{ marginLeft: 'auto' }}>
+                    <span className="field-hint tk-73ab3d">
                       Safety delay: {runtime.countdownSeconds}s
                     </span>
                   )}
@@ -1006,7 +1004,7 @@ export function OmniPublisherPage({
               )}
 
               {/* Action Buttons */}
-              <div className="action-row" style={{ marginTop: 14 }}>
+              <div className="action-row tk-cbdb4d">
                 {isPublishing ? (
                   <>
                     <button
@@ -1053,10 +1051,9 @@ export function OmniPublisherPage({
                   <>
                     <button
                       type="button"
-                      className="btn btn-primary"
+                      className="btn btn-primary tk-aa2946"
                       disabled={!currentVideo || selectedChannelsCount === 0 || busyOther}
                       onClick={() => onStartPublish(false, getTargetDestinationsArray())}
-                      style={{ minWidth: 200 }}
                     >
                       <Send size={15} />
                       <span>
@@ -1109,7 +1106,7 @@ export function OmniPublisherPage({
                   <span>Open Browser</span>
                 </button>
               ) : (
-                <div style={{ display: 'flex', gap: 6 }}>
+                <div className="tk-6209be">
                   <button
                     type="button"
                     className="btn btn-sm"
@@ -1135,11 +1132,11 @@ export function OmniPublisherPage({
             <div className="card-body">
               <div className="omni-auth-list">
                 <div className="omni-auth-item">
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <div className="tk-a58096">
                     <Clapperboard size={15} />
-                    <span style={{ fontWeight: 600 }}>TikTok</span>
+                    <span className="tk-e0cfe6">TikTok</span>
                   </div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                  <div className="tk-013fe7">
                     <span
                       className={`status-badge ${
                         isTikTokLoggedIn === true
@@ -1158,8 +1155,7 @@ export function OmniPublisherPage({
                     {isTikTokLoggedIn !== true && (
                       <button
                         type="button"
-                        className="btn btn-sm"
-                        style={{ padding: '2px 8px', fontSize: 11 }}
+                        className="btn btn-sm tk-44d3d7"
                         onClick={() => onOpenLogin('tiktok')}
                       >
                         Sign In
@@ -1169,11 +1165,11 @@ export function OmniPublisherPage({
                 </div>
 
                 <div className="omni-auth-item">
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <div className="tk-a58096">
                     <Instagram size={15} />
-                    <span style={{ fontWeight: 600 }}>Instagram</span>
+                    <span className="tk-e0cfe6">Instagram</span>
                   </div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                  <div className="tk-013fe7">
                     <span
                       className={`status-badge ${
                         isInstagramLoggedIn === true
@@ -1192,8 +1188,7 @@ export function OmniPublisherPage({
                     {isInstagramLoggedIn !== true && (
                       <button
                         type="button"
-                        className="btn btn-sm"
-                        style={{ padding: '2px 8px', fontSize: 11 }}
+                        className="btn btn-sm tk-44d3d7"
                         onClick={() => onOpenLogin('instagram')}
                       >
                         Sign In
@@ -1203,11 +1198,11 @@ export function OmniPublisherPage({
                 </div>
 
                 <div className="omni-auth-item">
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <div className="tk-a58096">
                     <LayoutGrid size={15} />
-                    <span style={{ fontWeight: 600 }}>Facebook</span>
+                    <span className="tk-e0cfe6">Facebook</span>
                   </div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                  <div className="tk-013fe7">
                     <span
                       className={`status-badge ${
                         isFacebookLoggedIn ? 'is-posted' : 'is-danger'
@@ -1225,7 +1220,7 @@ export function OmniPublisherPage({
           <section className="card">
             <div className="card-header">
               <div>
-                <h3 className="card-title" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                <h3 className="card-title tk-013fe7">
                   <Bot size={16} />
                   <span>Telegram Publisher Bot</span>
                 </h3>
@@ -1237,27 +1232,27 @@ export function OmniPublisherPage({
             </div>
 
             <div className="card-body">
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span className="field-label" style={{ margin: 0 }}>Bot Account:</span>
+              <div className="tk-b43398">
+                <div className="tk-1abcca">
+                  <span className="field-label tk-0c1fb0">Bot Account:</span>
                   <a
                     href="https://t.me/AUTOPioOST_bot"
                     target="_blank"
                     rel="noreferrer"
-                    style={{ fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 4 }}
+                    className="tk-ebee12"
                   >
                     <span>@AUTOPioOST_bot</span>
                     <ExternalLink size={12} />
                   </a>
                 </div>
 
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span className="field-label" style={{ margin: 0 }}>Target Chat ID:</span>
-                  <code style={{ fontSize: 12 }}>{settings.telegramChatId || '-1004376102638'}</code>
+                <div className="tk-1abcca">
+                  <span className="field-label tk-0c1fb0">Target Chat ID:</span>
+                  <code className="tk-030edf">{settings.telegramChatId || '-1004376102638'}</code>
                 </div>
 
-                <div style={{ padding: '8px 10px', background: 'var(--surface-sunken)', borderRadius: 6, fontSize: 12, lineHeight: 1.5 }}>
-                  <div style={{ fontWeight: 600, marginBottom: 4 }}>Workflow Steps:</div>
+                <div className="tk-f848c5">
+                  <div className="tk-15928e">Workflow Steps:</div>
                   <div>1. Send MP4 video to @AUTOPioOST_bot</div>
                   <div>2. Select channels (TikTok, Instagram, Facebook)</div>
                   <div>3. Enter Caption &amp; First Comment</div>
@@ -1266,23 +1261,16 @@ export function OmniPublisherPage({
 
                 {telegramStatusMsg && (
                   <div
-                    style={{
-                      padding: '6px 10px',
-                      borderRadius: 4,
-                      fontSize: 12,
-                      background: 'var(--surface-sunken)',
-                      borderLeft: '3px solid var(--primary)'
-                    }}
+                    className="tk-191251"
                   >
                     {telegramStatusMsg}
                   </div>
                 )}
 
-                <div style={{ display: 'flex', gap: 8, marginTop: 4 }}>
+                <div className="tk-90382a">
                   <button
                     type="button"
-                    className="btn btn-sm"
-                    style={{ flex: 1 }}
+                    className="btn btn-sm tk-52dcac"
                     onClick={handleTestTelegram}
                     disabled={telegramTesting}
                   >
@@ -1293,8 +1281,7 @@ export function OmniPublisherPage({
                     href="https://t.me/AUTOPioOST_bot"
                     target="_blank"
                     rel="noreferrer"
-                    className="btn btn-sm"
-                    style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}
+                    className="btn btn-sm tk-0219c5"
                   >
                     <ExternalLink size={13} />
                     <span>Open Bot</span>
@@ -1317,9 +1304,9 @@ export function OmniPublisherPage({
             </div>
 
             <div className="card-body">
-              <div className="log-console" style={{ maxHeight: 240, overflowY: 'auto' }}>
+              <div className="log-console tk-9bd3c0">
                 {runtime.logs.length === 0 ? (
-                  <div className="field-hint" style={{ padding: '16px 8px', textAlign: 'center' }}>
+                  <div className="field-hint tk-89f555">
                     No execution events recorded yet.
                   </div>
                 ) : (
@@ -1360,11 +1347,11 @@ export function OmniPublisherPage({
 
             <div className="card-body">
               {(social.history || []).length === 0 ? (
-                <div className="field-hint" style={{ padding: '16px 8px', textAlign: 'center' }}>
+                <div className="field-hint tk-89f555">
                   No published posts yet.
                 </div>
               ) : (
-                <div className="history-list" style={{ maxHeight: 260, overflowY: 'auto' }}>
+                <div className="history-list tk-a6c9d7">
                   {(social.history || []).slice(0, 20).map((h) => (
                     <div key={h.id} className="history-item">
                       <div className="history-item-head">

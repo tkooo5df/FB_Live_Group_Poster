@@ -757,8 +757,8 @@ export default function App() {
 
   if (!snapshot) {
     return (
-      <div className="app-shell" style={{ alignItems: 'center', justifyContent: 'center' }}>
-        <div style={{ fontSize: 14, color: 'var(--text-secondary)' }}>
+      <div className="app-shell tk-c3abe9">
+        <div className="tk-e67784">
           Loading FB Live Group Poster Web Studio…
         </div>
       </div>
@@ -848,47 +848,22 @@ export default function App() {
 
       {!powerOn ? (
         <main
-          style={{
-            flex: 1,
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            minHeight: '72vh',
-            padding: 32,
-            textAlign: 'center',
-            gap: 18
-          }}
+          className="tk-a00a50"
         >
           <button
             type="button"
             disabled={busyPower}
             onClick={() => void handleTogglePower()}
-            style={{
-              width: 150,
-              height: 150,
-              borderRadius: '50%',
-              border: '4px solid rgba(239, 68, 68, 0.35)',
-              background: 'linear-gradient(145deg, #1f2937, #111827)',
-              color: '#f87171',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: 10,
-              cursor: 'pointer',
-              boxShadow: '0 16px 40px rgba(0,0,0,0.25)',
-              transition: 'transform 0.15s ease'
-            }}
+            className="tk-555aba"
           >
             <Power size={44} />
-            <span style={{ fontSize: 18, fontWeight: 800, letterSpacing: 1 }}>OFF</span>
+            <span className="tk-b71a43">OFF</span>
           </button>
           <div>
-            <h2 style={{ margin: '0 0 6px', fontSize: 20, fontWeight: 700 }}>
+            <h2 className="tk-f0c2b2">
               البرنامج متوقف مؤقتاً (وضع الاستعداد)
             </h2>
-            <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: 14 }}>
+            <p className="tk-b7ab92">
               تم إيقاف جميع المهام التلقائية. اضغط على زر <strong>OFF</strong> في الوسط لإعادة تشغيل البرنامج فوراً.
             </p>
           </div>
@@ -897,9 +872,9 @@ export default function App() {
         <>
 
       {errorBanner && (
-        <div style={{ maxWidth: 1380, width: '100%', margin: '14px auto 0', padding: '0 24px' }}>
-          <div className="banner banner-warn" style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-            <span style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, fontWeight: 600 }}>
+        <div className="tk-b8343d">
+          <div className="banner banner-warn tk-83d4c8">
+            <span className="tk-fabb9c">
               <AlertCircle size={16} />
               <span>{errorBanner}</span>
             </span>

@@ -129,12 +129,12 @@ curl -H "Authorization: Bearer ${sampleToken}" "${baseUrl}/api/external/v1/statu
     selectedSnippet === 'python' ? pythonSnippet : selectedSnippet === 'node' ? nodeSnippet : curlSnippet;
 
   return (
-    <main className="workspace" style={{ maxWidth: 1380, margin: '0 auto', padding: '20px 24px' }}>
-      <div className="col-main" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+    <main className="workspace tk-91e647">
+      <div className="col-main tk-31b022">
         <section className="card">
           <div className="card-header">
             <div className="card-title-group">
-              <span className="step-badge" style={{ background: '#6366f1', color: '#fff' }}>
+              <span className="step-badge tk-d1e421">
                 <Webhook size={15} />
               </span>
               <div>
@@ -151,13 +151,13 @@ curl -H "Authorization: Bearer ${sampleToken}" "${baseUrl}/api/external/v1/statu
           </div>
 
           {errorMsg && (
-            <div className="banner banner-danger" style={{ marginBottom: 12 }}>
+            <div className="banner banner-danger tk-02d219">
               {errorMsg}
             </div>
           )}
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.2fr auto', gap: 10, alignItems: 'end' }}>
-            <div className="field-group" style={{ margin: 0 }}>
+          <div className="tk-858b8a">
+            <div className="field-group tk-0c1fb0">
               <label className="field-label">المشروع المرتبط (Workspace)</label>
               <select
                 className="input"
@@ -171,7 +171,7 @@ curl -H "Authorization: Bearer ${sampleToken}" "${baseUrl}/api/external/v1/statu
                 ))}
               </select>
             </div>
-            <div className="field-group" style={{ margin: 0 }}>
+            <div className="field-group tk-0c1fb0">
               <label className="field-label">اسم الوكيل / المشروع الخارجي</label>
               <input
                 type="text"
@@ -192,8 +192,8 @@ curl -H "Authorization: Bearer ${sampleToken}" "${baseUrl}/api/external/v1/statu
             </button>
           </div>
 
-          <div className="field-group" style={{ marginTop: 10, marginBottom: 0 }}>
-            <label className="field-label" style={{ fontSize: 11.5 }}>Webhook URL (اختياري)</label>
+          <div className="field-group tk-ae641d">
+            <label className="field-label tk-792340">Webhook URL (اختياري)</label>
             <input
               type="text"
               className="input"
@@ -219,34 +219,24 @@ curl -H "Authorization: Bearer ${sampleToken}" "${baseUrl}/api/external/v1/statu
           </div>
 
           {(data?.keys || []).length === 0 ? (
-            <div className="empty-state" style={{ padding: 24 }}>
+            <div className="empty-state tk-52a355">
               <ShieldCheck size={24} />
               <span>لا توجد مفاتيح ربط بعد — اختر المشروع واضغط &quot;توليد مفتاح ربط API Key&quot;.</span>
             </div>
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <div className="tk-6597c4">
               {data!.keys.map((k) => {
                 const wsName = data?.workspaces.find((w) => w.id === k.workspaceId)?.name || k.workspaceId;
                 return (
                   <div
                     key={k.id}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      gap: 10,
-                      flexWrap: 'wrap',
-                      padding: '10px 12px',
-                      borderRadius: 10,
-                      background: 'var(--bg-surface-subtle)',
-                      border: '1px solid var(--border-subtle)'
-                    }}
+                    className="tk-7b51e1"
                   >
-                    <div style={{ minWidth: 200 }}>
-                      <div style={{ fontWeight: 700, fontSize: 13 }}>
+                    <div className="tk-aa2946">
+                      <div className="tk-422c89">
                         {k.label} <span className="badge">{wsName}</span>
                       </div>
-                      <div style={{ fontFamily: 'monospace', fontSize: 12, color: 'var(--text-secondary)', marginTop: 3 }}>
+                      <div className="tk-ece3b7">
                         {k.apiKey}
                       </div>
                     </div>
@@ -278,7 +268,7 @@ curl -H "Authorization: Bearer ${sampleToken}" "${baseUrl}/api/external/v1/statu
         <section className="card">
           <div className="card-header">
             <div className="card-title-group">
-              <span className="step-badge" style={{ background: '#0ea5e9', color: '#fff' }}>
+              <span className="step-badge tk-42d62f">
                 <Code2 size={14} />
               </span>
               <div>
@@ -309,18 +299,7 @@ curl -H "Authorization: Bearer ${sampleToken}" "${baseUrl}/api/external/v1/statu
           </div>
 
           <pre
-            style={{
-              margin: 0,
-              padding: 14,
-              borderRadius: 10,
-              background: '#0b0f19',
-              color: '#a7f3d0',
-              fontFamily: 'monospace',
-              fontSize: 12,
-              overflowX: 'auto',
-              direction: 'ltr',
-              textAlign: 'left'
-            }}
+            className="tk-d24f11"
           >
             {activeSnippetText}
           </pre>
@@ -328,12 +307,12 @@ curl -H "Authorization: Bearer ${sampleToken}" "${baseUrl}/api/external/v1/statu
       </div>
 
       {/* Side Column: Endpoints Reference & Audit Log */}
-      <div className="col-side" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+      <div className="col-side tk-31b022">
         <section className="card">
           <div className="card-header">
             <h3 className="card-title">نقاط النهاية (Endpoints)</h3>
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: 12, direction: 'ltr', fontFamily: 'monospace' }}>
+          <div className="tk-d71ec0">
             <div><strong>POST</strong> /api/external/v1/groups/post</div>
             <div><strong>POST</strong> /api/external/v1/social/publish</div>
             <div><strong>POST</strong> /api/external/v1/comments/start</div>
@@ -348,7 +327,7 @@ curl -H "Authorization: Bearer ${sampleToken}" "${baseUrl}/api/external/v1/statu
             <div><strong>GET</strong> /api/external/v1/workspaces</div>
             <div><strong>POST</strong> /api/external/v1/stop</div>
             <div><strong>POST</strong> /api/external/v1/fblive/call</div>
-            <hr style={{ border: 'none', borderTop: '1px solid var(--border)', margin: '4px 0' }} />
+            <hr className="tk-d796e8" />
             <div><strong>GET</strong> /api/external/v1/browser/tabs</div>
             <div><strong>POST</strong> /api/external/v1/browser/tab</div>
             <div><strong>POST</strong> /api/external/v1/browser/navigate</div>
@@ -358,30 +337,24 @@ curl -H "Authorization: Bearer ${sampleToken}" "${baseUrl}/api/external/v1/statu
           </div>
         </section>
 
-        <section className="card" style={{ flex: 1 }}>
+        <section className="card tk-52dcac">
           <div className="card-header">
             <h3 className="card-title">سجل طلبات الوكلاء الخارجيين</h3>
             <span className="badge">{data?.auditLogs.length ?? 0}</span>
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 6, maxHeight: 380, overflowY: 'auto' }}>
+          <div className="tk-af039f">
             {(data?.auditLogs || []).length === 0 ? (
               <div className="field-hint">لا توجد طلبات واردة بعد.</div>
             ) : (
               data!.auditLogs.map((log) => (
                 <div
                   key={log.id}
-                  style={{
-                    padding: '8px 10px',
-                    borderRadius: 8,
-                    background: 'var(--bg-surface-subtle)',
-                    border: '1px solid var(--border-subtle)',
-                    fontSize: 12
-                  }}
+                  className="tk-4c89e7"
                 >
-                  <div style={{ fontWeight: 700 }}>
+                  <div className="tk-fdec1e">
                     {log.label} · <span className="badge">{log.workspaceId}</span>
                   </div>
-                  <div style={{ fontFamily: 'monospace', fontSize: 11.5, marginTop: 2 }}>
+                  <div className="tk-5dc16d">
                     {log.endpoint} {log.detail ? `(${log.detail})` : ''}
                   </div>
                 </div>

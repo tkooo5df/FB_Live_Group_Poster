@@ -396,7 +396,7 @@ export function SnapchatPage() {
       <div className="snap-cmd-banner">
         <div className="snap-cmd-prompt">
           <span>root@snap-ops:~/modules/snapchat#</span>
-          <span style={{ color: '#eafff0' }}>./snap_autopilot --target={platform} --live</span>
+          <span className="tk-614e1b">./snap_autopilot --target={platform} --live</span>
           <span className="snap-cmd-cursor" />
         </div>
         <div className="snap-cmd-badges">
@@ -413,8 +413,8 @@ export function SnapchatPage() {
       </div>
 
       <section className="card">
-        <div className="card-body" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+        <div className="card-body tk-20f7f5">
+          <div className="tk-fffb6e">
             <div className="toolbar-group">
               <button
                 type="button"
@@ -475,8 +475,8 @@ export function SnapchatPage() {
           </div>
 
           {!isIos && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+            <div className="tk-6597c4">
+              <div className="tk-96dc8f">
                 <button
                   type="button"
                   className="btn btn-sm"
@@ -496,16 +496,14 @@ export function SnapchatPage() {
                 </button>
                 <input
                   type="text"
-                  className="input"
-                  style={{ flex: 1, minWidth: 190 }}
+                  className="input tk-0967b9"
                   placeholder="ADB_WIFI IP:PORT (e.g. 192.168.1.4:38473)"
                   value={adbWifiAddr}
                   onChange={(e) => setAdbWifiAddr(e.target.value)}
                 />
                 <input
                   type="text"
-                  className="input"
-                  style={{ width: 140 }}
+                  className="input tk-b40e4a"
                   placeholder="PAIR_CODE (opt)"
                   value={adbPairCode}
                   onChange={(e) => setAdbPairCode(e.target.value)}
@@ -529,28 +527,21 @@ export function SnapchatPage() {
               </div>
 
               {wifiDevices.length > 0 && (
-                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
-                  <span className="field-hint" style={{ fontSize: 11 }}>
+                <div className="tk-96dc8f">
+                  <span className="field-hint tk-2c42ad">
                     DISCOVERED_WIRELESS_ADB:
                   </span>
                   {wifiDevices.map((dev) => (
                     <div
                       key={`${dev.type}:${dev.address}`}
-                      className="snap-cmd-chip"
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: 8,
-                        padding: '4px 8px'
-                      }}
+                      className="snap-cmd-chip tk-bd8c91"
                     >
                       <span>
                         {dev.type === 'pairing' ? '[PAIR]' : '[TLS]'} {dev.address}
                       </span>
                       <button
                         type="button"
-                        className={`btn btn-sm ${dev.type === 'connect' ? 'btn-primary' : ''}`}
-                        style={{ padding: '2px 8px', fontSize: 11 }}
+                        className={`tk-44d3d7 ${`btn btn-sm ${dev.type === 'connect' ? 'btn-primary' : ''}`}`}
                         disabled={busyAction}
                         onClick={() => {
                           setAdbWifiAddr(dev.address);
@@ -578,7 +569,7 @@ export function SnapchatPage() {
           <div className="stats-row comments-stats-row">
             <div className="stat-box">
               <div className="stat-label">{isIos ? 'iPhone Device' : 'Android Phone'}</div>
-              <div className="stat-value" style={{ fontSize: 18 }}>
+              <div className="stat-value tk-9ad26a">
                 {loadingStatus ? 'Checking…' : activeOnline ? 'Online' : 'Offline'}
               </div>
               <div className="field-hint">
@@ -594,7 +585,7 @@ export function SnapchatPage() {
 
             <div className="stat-box">
               <div className="stat-label">Snapchat App</div>
-              <div className="stat-value" style={{ fontSize: 18 }}>
+              <div className="stat-value tk-9ad26a">
                 {(isIos ? iosStatus?.snapchatInstalled : status?.snapchatInstalled) ? 'Installed' : 'Not Installed'}
               </div>
               <div className="field-hint">
@@ -608,7 +599,7 @@ export function SnapchatPage() {
 
             <div className="stat-box">
               <div className="stat-label">{isIos ? 'WDA Control & Stream' : 'Live Video Mirror'}</div>
-              <div className="stat-value" style={{ fontSize: 18 }}>
+              <div className="stat-value tk-9ad26a">
                 {isIos
                   ? iosStatus?.wdaRunning
                     ? 'WDA Ready'
@@ -626,7 +617,7 @@ export function SnapchatPage() {
 
             <div className="stat-box">
               <div className="stat-label">Display</div>
-              <div className="stat-value" style={{ fontSize: 18 }}>
+              <div className="stat-value tk-9ad26a">
                 {`${activeW}×${activeH}`}
               </div>
               <div className="field-hint">
@@ -644,8 +635,7 @@ export function SnapchatPage() {
             <div className="card-header">
               <div className="card-title-group">
                 <span
-                  className="step-badge"
-                  style={{ background: '#eab308', color: '#111827' }}
+                  className="step-badge tk-d4cc95"
                 >
                   <Ghost size={14} />
                 </span>
@@ -683,24 +673,23 @@ export function SnapchatPage() {
               )}
             </div>
 
-            <div className="card-body" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <div className="card-body tk-20f7f5">
               {(errorMessage || actionMessage) && (
                 <div
-                  className={`banner ${errorMessage ? 'banner-warn' : 'banner-info'}`}
-                  style={{ padding: '8px 12px', fontSize: 12.5 }}
+                  className={`tk-c11c45 ${`banner ${errorMessage ? 'banner-warn' : 'banner-info'}`}`}
                 >
                   {errorMessage || actionMessage}
                 </div>
               )}
 
               {!isIos && viewMode === 'device_hub' ? (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                <div className="tk-b43398">
                   <div className="browser-toolbar">
                     <div className="browser-url-pill">
-                      <Monitor size={13} style={{ flexShrink: 0 }} />
+                      <Monitor size={13} className="tk-f8b697" />
                       <span>{deviceHubUrl} — Click Mirror next to target device to start stream</span>
                     </div>
-                    <div className="toolbar-group" style={{ flexShrink: 0 }}>
+                    <div className="toolbar-group tk-f8b697">
                       {!status?.deviceHubOnline && (
                         <button
                           type="button"
@@ -730,8 +719,7 @@ export function SnapchatPage() {
                         href={deviceHubUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="btn btn-sm"
-                        style={{ textDecoration: 'none' }}
+                        className="btn btn-sm tk-bcb6e4"
                       >
                         <ExternalLink size={13} />
                         <span>DETACH</span>
@@ -741,30 +729,24 @@ export function SnapchatPage() {
 
                   {status?.deviceHubOnline ? (
                     <div
-                      style={{
-                        borderRadius: 'var(--radius-md)',
-                        border: '1px solid var(--border-subtle)',
-                        overflow: 'hidden',
-                        background: '#0b0f19',
-                        height: 680
-                      }}
+                      className="tk-b5570a"
                     >
                       <iframe
                         key={iframeKey}
                         src={deviceHubUrl}
                         title="Android Device Hub Live Mirror"
-                        style={{ width: '100%', height: '100%', border: 'none' }}
+                        className="tk-e13a49"
                         allow="clipboard-read; clipboard-write"
                       />
                     </div>
                   ) : (
-                    <div className="empty-state" style={{ padding: '42px 20px' }}>
+                    <div className="empty-state tk-78127d">
                       <Monitor size={28} />
-                      <div style={{ fontSize: 14, fontWeight: 700 }}>DEVICE_HUB_OFFLINE</div>
-                      <span style={{ fontSize: 12.5 }}>
+                      <div className="tk-584247">DEVICE_HUB_OFFLINE</div>
+                      <span className="tk-24d4e8">
                         Click &quot;START_HUB&quot; or switch to &quot;ADB_INTERACTIVE&quot;.
                       </span>
-                      <div className="toolbar-group" style={{ marginTop: 8 }}>
+                      <div className="toolbar-group tk-15d9cd">
                         <button
                           type="button"
                           className="btn btn-sm btn-primary"
@@ -791,10 +773,10 @@ export function SnapchatPage() {
                   )}
                 </div>
               ) : (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                <div className="tk-b43398">
                   <div className="browser-toolbar">
                     <div className="browser-url-pill">
-                      <Smartphone size={13} style={{ flexShrink: 0 }} />
+                      <Smartphone size={13} className="tk-f8b697" />
                       <span>
                         {activeOnline
                           ? `${activeSerial} — Click or swipe viewport to inject touch`
@@ -804,7 +786,7 @@ export function SnapchatPage() {
                       </span>
                     </div>
                     {activeOnline && (
-                      <div className="toolbar-group" style={{ flexShrink: 0 }}>
+                      <div className="toolbar-group tk-f8b697">
                         <button
                           type="button"
                           className="btn btn-sm"
@@ -826,20 +808,12 @@ export function SnapchatPage() {
                   </div>
 
                   <div
-                    className="browser-viewport-box"
-                    style={{
-                      display: 'flex',
-                      justifyContent: 'center',
-                      alignItems: 'center',
-                      padding: 14,
-                      background: '#0b0f19',
-                      minHeight: 540
-                    }}
+                    className="browser-viewport-box tk-24eb1b"
                   >
                     {!activeOnline ? (
-                      <div className="empty-state" style={{ color: '#e5e7eb' }}>
+                      <div className="empty-state tk-75b4a0">
                         <Smartphone size={28} />
-                        <div style={{ fontSize: 14, fontWeight: 700 }}>
+                        <div className="tk-584247">
                           {isIos ? 'NO_IPHONE_USB_LINK' : 'NO_ANDROID_TARGET_LINKED'}
                         </div>
                         {!isIos && (
@@ -865,19 +839,10 @@ export function SnapchatPage() {
                         draggable={false}
                         onPointerDown={handleScreenPointerDown}
                         onPointerUp={(e) => void handleScreenPointerUp(e)}
-                        style={{
-                          maxHeight: 620,
-                          width: 'auto',
-                          maxWidth: '100%',
-                          borderRadius: 20,
-                          border: '3px solid #334155',
-                          cursor: 'pointer',
-                          userSelect: 'none',
-                          touchAction: 'none'
-                        }}
+                        className="tk-35532e"
                       />
                     ) : (
-                      <div className="empty-state" style={{ color: '#e5e7eb' }}>
+                      <div className="empty-state tk-75b4a0">
                         <RefreshCw size={22} />
                         <span>CAPTURING_FRAMEBUFFER…</span>
                       </div>
@@ -888,13 +853,7 @@ export function SnapchatPage() {
 
               {/* Hardware Keys & Quick Swipes */}
               <div
-                style={{
-                  display: 'flex',
-                  flexWrap: 'wrap',
-                  gap: 6,
-                  paddingTop: 4,
-                  borderTop: '1px solid var(--border-subtle)'
-                }}
+                className="tk-0033e1"
               >
                 <button
                   type="button"
@@ -1041,7 +1000,7 @@ export function SnapchatPage() {
           <section className="card">
             <div className="card-header">
               <div className="card-title-group">
-                <span className="step-badge" style={{ background: '#dc2626', color: '#fff' }}>
+                <span className="step-badge tk-1968bb">
                   <UserMinus size={14} />
                 </span>
                 <div>
@@ -1063,27 +1022,27 @@ export function SnapchatPage() {
               </span>
             </div>
 
-            <div className="card-body" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-              <div className="stats-row" style={{ gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 8 }}>
-                <div className="stat-box" style={{ padding: '8px 10px' }}>
+            <div className="card-body tk-20f7f5">
+              <div className="stats-row tk-3d1ce9">
+                <div className="stat-box tk-c0c45e">
                   <div className="stat-label">PURGED (SESSION)</div>
-                  <div className="stat-value" style={{ fontSize: 20, color: '#ff2a4b' }}>
+                  <div className="stat-value tk-d30b28">
                     {cleanupState?.runtime.removedCount ?? 0}
                   </div>
                   <div className="field-hint">
                     TOTAL_LOG: {cleanupState?.totalRemovedCount ?? cleanupState?.removedHistory.length ?? 0}
                   </div>
                 </div>
-                <div className="stat-box" style={{ padding: '8px 10px' }}>
+                <div className="stat-box tk-c0c45e">
                   <div className="stat-label">SCANNED</div>
-                  <div className="stat-value" style={{ fontSize: 20, color: '#00ff66' }}>
+                  <div className="stat-value tk-37da21">
                     {cleanupState?.runtime.inspectedCount ?? 0}
                   </div>
                   <div className="field-hint">CURRENT_RUN</div>
                 </div>
-                <div className="stat-box" style={{ padding: '8px 10px' }}>
+                <div className="stat-box tk-c0c45e">
                   <div className="stat-label">SKIPPED</div>
-                  <div className="stat-value" style={{ fontSize: 20, color: '#ffb000' }}>
+                  <div className="stat-value tk-33072b">
                     {cleanupState?.runtime.skippedCount ?? 0}
                   </div>
                   <div className="field-hint">MUTUAL_FRIENDS</div>
@@ -1091,20 +1050,20 @@ export function SnapchatPage() {
               </div>
 
               {cleanupState?.runtime.currentTarget && (
-                <div className="banner banner-info" style={{ padding: '6px 10px', fontSize: 12 }}>
+                <div className="banner banner-info tk-1c68aa">
                   ACTIVE_TARGET: <strong>{cleanupState.runtime.currentTarget}</strong>
                 </div>
               )}
 
               {cleanupState?.runtime.lastError && (
-                <div className="banner banner-danger" style={{ padding: '6px 10px', fontSize: 12 }}>
+                <div className="banner banner-danger tk-1c68aa">
                   ERR: {cleanupState.runtime.lastError}
                 </div>
               )}
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 8 }}>
+              <div className="tk-3cd995">
                 <div className="field-group">
-                  <label className="field-label" style={{ fontSize: 11.5 }}>
+                  <label className="field-label tk-792340">
                     MAX_REMOVE (0 = UNLIMITED)
                   </label>
                   <input
@@ -1122,7 +1081,7 @@ export function SnapchatPage() {
                   />
                 </div>
                 <div className="field-group">
-                  <label className="field-label" style={{ fontSize: 11.5 }}>
+                  <label className="field-label tk-792340">
                     DELAY_SEC
                   </label>
                   <input
@@ -1140,7 +1099,7 @@ export function SnapchatPage() {
                   />
                 </div>
                 <div className="field-group">
-                  <label className="field-label" style={{ fontSize: 11.5 }}>
+                  <label className="field-label tk-792340">
                     MAX_SCROLLS
                   </label>
                   <input
@@ -1159,7 +1118,7 @@ export function SnapchatPage() {
                 </div>
               </div>
 
-              <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12.5, cursor: 'pointer' }}>
+              <label className="tk-386932">
                 <input
                   type="checkbox"
                   disabled={cleanupRunning}
@@ -1169,12 +1128,11 @@ export function SnapchatPage() {
                 <span>DRY_RUN_MODE (Capture usernames without removing)</span>
               </label>
 
-              <div className="toolbar-group" style={{ flexWrap: 'wrap' }}>
+              <div className="toolbar-group tk-44580d">
                 {!cleanupRunning ? (
                   <button
                     type="button"
-                    className="btn btn-primary"
-                    style={{ flex: 1, justifyContent: 'center' }}
+                    className="btn btn-primary tk-6f4e36"
                     disabled={!activeCanInteract || busyCleanup}
                     onClick={() => void handleStartCleanup()}
                   >
@@ -1186,8 +1144,7 @@ export function SnapchatPage() {
                     {cleanupState?.runtime.status === 'paused' ? (
                       <button
                         type="button"
-                        className="btn btn-primary"
-                        style={{ flex: 1, justifyContent: 'center' }}
+                        className="btn btn-primary tk-6f4e36"
                         onClick={() =>
                           void api.resumeSnapchatCleanup().then(setCleanupState)
                         }
@@ -1198,8 +1155,7 @@ export function SnapchatPage() {
                     ) : (
                       <button
                         type="button"
-                        className="btn"
-                        style={{ flex: 1, justifyContent: 'center' }}
+                        className="btn tk-6f4e36"
                         onClick={() =>
                           void api.pauseSnapchatCleanup().then(setCleanupState)
                         }
@@ -1210,8 +1166,7 @@ export function SnapchatPage() {
                     )}
                     <button
                       type="button"
-                      className="btn btn-danger"
-                      style={{ flex: 1, justifyContent: 'center' }}
+                      className="btn btn-danger tk-6f4e36"
                       onClick={() =>
                         void api.stopSnapchatCleanup().then(setCleanupState)
                       }
@@ -1232,7 +1187,7 @@ export function SnapchatPage() {
           <section className="card">
             <div className="card-header">
               <div className="card-title-group">
-                <span className="step-badge" style={{ background: '#7c3aed', color: '#fff' }}>
+                <span className="step-badge tk-07dced">
                   <CircleDot size={14} />
                 </span>
                 <div>
@@ -1250,13 +1205,12 @@ export function SnapchatPage() {
               )}
             </div>
 
-            <div className="card-body" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <div className="card-body tk-b43398">
               <div className="toolbar-group">
                 {!recorderState?.recording ? (
                   <button
                     type="button"
-                    className="btn btn-primary"
-                    style={{ flex: 1, justifyContent: 'center' }}
+                    className="btn btn-primary tk-6f4e36"
                     disabled={!activeCanInteract || busyRecorder}
                     onClick={() => {
                       setBusyRecorder(true);
@@ -1273,8 +1227,7 @@ export function SnapchatPage() {
                 ) : (
                   <button
                     type="button"
-                    className="btn btn-danger"
-                    style={{ flex: 1, justifyContent: 'center' }}
+                    className="btn btn-danger tk-6f4e36"
                     onClick={() => {
                       void api.stopRecorder().then(setRecorderState);
                     }}
@@ -1295,7 +1248,7 @@ export function SnapchatPage() {
               </div>
 
               {recorderState?.recording && (
-                <div className="banner banner-info" style={{ padding: '6px 10px', fontSize: 12 }}>
+                <div className="banner banner-info tk-1c68aa">
                   SENSOR_ARMED ({recorderState.touchDeviceName || 'Web UI'}): Tap on phone or viewport to capture coordinates.
                 </div>
               )}
@@ -1307,18 +1260,9 @@ export function SnapchatPage() {
                   cleanupState.learnedPoints.addedBtn ||
                   cleanupState.learnedPoints.yesBtn) && (
                   <div
-                    style={{
-                      padding: '8px 10px',
-                      borderRadius: 8,
-                      border: '1px solid var(--border-subtle)',
-                      background: 'var(--bg-surface-subtle)',
-                      fontSize: 11.5,
-                      display: 'flex',
-                      flexDirection: 'column',
-                      gap: 4
-                    }}
+                    className="tk-483d7f"
                   >
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <div className="tk-1abcca">
                       <strong>LEARNED_ANCHOR_COORDS:</strong>
                       <button
                         type="button"
@@ -1328,7 +1272,7 @@ export function SnapchatPage() {
                         CLEAR
                       </button>
                     </div>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                    <div className="tk-07988e">
                       {cleanupState.learnedPoints.avatarTapX !== null && (
                         <span className="badge">AVATAR_X: {cleanupState.learnedPoints.avatarTapX}</span>
                       )}
@@ -1353,42 +1297,32 @@ export function SnapchatPage() {
 
               {/* Captured Steps List */}
               {recorderState && recorderState.steps.length > 0 && (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 6, maxHeight: 240, overflowY: 'auto' }}>
+                <div className="tk-3a1362">
                   {recorderState.steps.map((step, idx) => (
                     <div
                       key={step.id}
-                      style={{
-                        padding: '6px 8px',
-                        borderRadius: 8,
-                        border: '1px solid var(--border-subtle)',
-                        background: 'var(--bg-surface-subtle)',
-                        fontSize: 11.5,
-                        display: 'flex',
-                        flexDirection: 'column',
-                        gap: 4
-                      }}
+                      className="tk-fe4d03"
                     >
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
-                        <span style={{ fontWeight: 600 }}>
+                      <div className="tk-c83cf1">
+                        <span className="tk-e0cfe6">
                           #{idx + 1} · {step.label}
                         </span>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-                          <span className="badge" style={{ fontSize: 10 }}>
+                        <div className="tk-c0cee8">
+                          <span className="badge tk-4b122d">
                             {step.source === 'phone_touch' ? 'HW_TOUCH' : 'WEB_UI'}
                           </span>
                           <button
                             type="button"
-                            className="btn btn-sm btn-ghost"
+                            className="btn btn-sm btn-ghost tk-5338cc"
                             onClick={() => void api.removeRecorderStep(step.id).then(setRecorderState)}
-                            style={{ padding: '2px 5px' }}
                           >
                             ×
                           </button>
                         </div>
                       </div>
                       {step.type === 'tap' && step.x !== undefined && step.y !== undefined && (
-                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
-                          <span style={{ color: 'var(--text-secondary)', fontSize: 10.5 }}>BIND_TARGET:</span>
+                        <div className="tk-bcb78b">
+                          <span className="tk-d0e259">BIND_TARGET:</span>
                           {(
                             [
                               ['avatarTapX', 'AVATAR'],
@@ -1400,8 +1334,7 @@ export function SnapchatPage() {
                             <button
                               key={role}
                               type="button"
-                              className="btn btn-sm"
-                              style={{ fontSize: 10, padding: '2px 6px' }}
+                              className="btn btn-sm tk-940203"
                               onClick={() =>
                                 void api
                                   .teachSnapchatPoint({ role, x: step.x!, y: step.y! })
@@ -1423,7 +1356,7 @@ export function SnapchatPage() {
 
               {/* Save Workflow Bar */}
               {recorderState && recorderState.steps.length > 0 && (
-                <div style={{ display: 'flex', gap: 6 }}>
+                <div className="tk-6209be">
                   <input
                     type="text"
                     className="input"
@@ -1453,17 +1386,16 @@ export function SnapchatPage() {
 
               {/* Saved Workflows List */}
               {recorderState && recorderState.workflows.length > 0 && (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 6, borderTop: '1px solid var(--border-subtle)', paddingTop: 8 }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <strong style={{ fontSize: 12 }}>SAVED_MACROS ({recorderState.workflows.length})</strong>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 11.5 }}>
+                <div className="tk-0d67d8">
+                  <div className="tk-1abcca">
+                    <strong className="tk-030edf">SAVED_MACROS ({recorderState.workflows.length})</strong>
+                    <div className="tk-23a922">
                       <span>LOOPS:</span>
                       <input
                         type="number"
                         min={1}
                         max={200}
-                        className="input"
-                        style={{ width: 58, padding: '2px 6px', fontSize: 12 }}
+                        className="input tk-ed6e52"
                         value={repeatCount}
                         onChange={(e) => setRepeatCount(Math.max(1, Number(e.target.value) || 1))}
                       />
@@ -1475,28 +1407,18 @@ export function SnapchatPage() {
                     return (
                       <div
                         key={wf.id}
-                        style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'space-between',
-                          gap: 8,
-                          padding: '6px 8px',
-                          borderRadius: 8,
-                          border: '1px solid var(--border-subtle)',
-                          background: 'var(--bg-surface-subtle)',
-                          fontSize: 12
-                        }}
+                        className="tk-fabbec"
                       >
-                        <div style={{ minWidth: 0 }}>
-                          <div style={{ fontWeight: 600 }}>{wf.name}</div>
-                          <div style={{ fontSize: 11, color: 'var(--text-secondary)' }}>
+                        <div className="tk-330f39">
+                          <div className="tk-e0cfe6">{wf.name}</div>
+                          <div className="tk-13a476">
                             {wf.steps.length} steps
                             {isThisReplaying
                               ? ` · LOOP ${recorderState.replay.currentLoop}/${recorderState.replay.totalLoops}`
                               : ''}
                           </div>
                         </div>
-                        <div className="toolbar-group" style={{ flexShrink: 0 }}>
+                        <div className="toolbar-group tk-f8b697">
                           {isThisReplaying ? (
                             <button
                               type="button"
@@ -1550,11 +1472,10 @@ export function SnapchatPage() {
                 <p className="card-desc">Launch Snapchat &amp; hardware key injections</p>
               </div>
             </div>
-            <div className="card-body" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <div className="card-body tk-b43398">
               <button
                 type="button"
-                className="btn btn-primary"
-                style={{ justifyContent: 'center', background: '#eab308', borderColor: '#ca8a04', color: '#111827', fontWeight: 700 }}
+                className="btn btn-primary tk-86cdb6"
                 disabled={!activeOnline || busyAction}
                 onClick={() =>
                   void runPhoneAction('Opening Snapchat…', () =>
@@ -1569,8 +1490,7 @@ export function SnapchatPage() {
               {!isIos && (
                 <button
                   type="button"
-                  className="btn"
-                  style={{ justifyContent: 'center' }}
+                  className="btn tk-79811f"
                   disabled={!status?.online || busyAction}
                   onClick={() =>
                     void runPhoneAction('Opening Snapchat in Play Store…', () =>
@@ -1586,8 +1506,7 @@ export function SnapchatPage() {
               {!isIos && !status?.online && (
                 <button
                   type="button"
-                  className="btn btn-primary"
-                  style={{ justifyContent: 'center' }}
+                  className="btn btn-primary tk-79811f"
                   disabled={busyAction}
                   onClick={() =>
                     void runPhoneAction('Starting Android Emulator…', () =>
@@ -1603,8 +1522,7 @@ export function SnapchatPage() {
               {!isIos && !status?.deviceHubOnline && (
                 <button
                   type="button"
-                  className="btn"
-                  style={{ justifyContent: 'center' }}
+                  className="btn tk-79811f"
                   disabled={busyAction}
                   onClick={() =>
                     void runPhoneAction('Starting Device Hub…', () => api.startDeviceHub())
@@ -1618,8 +1536,7 @@ export function SnapchatPage() {
               {isIos && iosStatus?.online && !iosStatus.wdaRunning && (
                 <button
                   type="button"
-                  className="btn btn-primary"
-                  style={{ justifyContent: 'center' }}
+                  className="btn btn-primary tk-79811f"
                   disabled={busyAction}
                   onClick={() =>
                     void runPhoneAction('WDA daemon started on iPhone', () => api.startIosWda(activeSerial))
@@ -1632,8 +1549,7 @@ export function SnapchatPage() {
               {isIos && iosStatus?.online && iosStatus.wdaRunning && (
                 <button
                   type="button"
-                  className="btn btn-danger"
-                  style={{ justifyContent: 'center' }}
+                  className="btn btn-danger tk-79811f"
                   disabled={busyAction}
                   onClick={() =>
                     void runPhoneAction('WDA daemon stopped', () =>
@@ -1648,8 +1564,7 @@ export function SnapchatPage() {
 
               <button
                 type="button"
-                className="btn btn-ghost"
-                style={{ justifyContent: 'center' }}
+                className="btn btn-ghost tk-79811f"
                 onClick={() => void refreshStatus()}
               >
                 <RefreshCw size={14} />
@@ -1679,42 +1594,31 @@ export function SnapchatPage() {
 
             <div className="card-body">
               {layoutElements.length === 0 ? (
-                <div className="empty-state" style={{ padding: '20px 12px' }}>
+                <div className="empty-state tk-28d513">
                   <Smartphone size={20} />
-                  <span style={{ fontSize: 12.5 }}>
+                  <span className="tk-24d4e8">
                     Click &quot;SCAN_DOM&quot; to dump visible accessibility nodes &amp; tap targets.
                   </span>
                 </div>
               ) : (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 6, maxHeight: 420, overflowY: 'auto' }}>
+                <div className="tk-69fa3e">
                   {layoutElements.map((el, idx) => {
                     const label = el.text || el.contentDesc || el.resourceId.split('/').pop() || `Element #${idx + 1}`;
                     const clickable = el.interactions.includes('CLICKABLE');
                     return (
                       <div
                         key={`${el.bounds}-${idx}`}
-                        style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'space-between',
-                          gap: 8,
-                          padding: '6px 10px',
-                          borderRadius: 8,
-                          border: '1px solid var(--border-subtle)',
-                          background: 'var(--bg-surface-subtle)',
-                          fontSize: 12
-                        }}
+                        className="tk-a556ed"
                       >
-                        <div style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                          <div style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{label}</div>
-                          <div style={{ fontSize: 11, color: 'var(--text-secondary)' }}>
+                        <div className="tk-1df604">
+                          <div className="tk-0e8de0">{label}</div>
+                          <div className="tk-13a476">
                             ({el.x}, {el.y}) {el.interactions.join(', ')}
                           </div>
                         </div>
                         <button
                           type="button"
-                          className={`btn btn-sm ${clickable ? 'btn-primary' : ''}`}
-                          style={{ flexShrink: 0 }}
+                          className={`tk-f8b697 ${`btn btn-sm ${clickable ? 'btn-primary' : ''}`}`}
                           disabled={busyAction}
                           onClick={() =>
                             void runPhoneAction(`Tap "${label}"`, () =>
@@ -1738,14 +1642,7 @@ export function SnapchatPage() {
 
       {/* Removed Accounts History & Live Logs */}
       <div
-        style={{
-          maxWidth: 1380,
-          width: '100%',
-          margin: '0 auto',
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))',
-          gap: 20
-        }}
+        className="tk-aac868"
       >
         <section className="card">
           <div className="card-header">
@@ -1785,43 +1682,33 @@ export function SnapchatPage() {
           </div>
           <div className="card-body">
             {!cleanupState?.removedHistory.length ? (
-              <div className="empty-state" style={{ padding: '26px 12px' }}>
+              <div className="empty-state tk-65f2ca">
                 <UserMinus size={22} />
-                <span style={{ fontSize: 12.5 }}>
+                <span className="tk-24d4e8">
                   NO_PURGED_RECORDS — Purged handles will stream here in real time.
                 </span>
               </div>
             ) : (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 6, maxHeight: 360, overflowY: 'auto' }}>
+              <div className="tk-64859e">
                 {cleanupState.removedHistory.map((item) => (
                   <div
                     key={item.id}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      gap: 10,
-                      padding: '8px 10px',
-                      borderRadius: 8,
-                      border: '1px solid var(--border-subtle)',
-                      background: 'var(--bg-surface-subtle)',
-                      fontSize: 12.5
-                    }}
+                    className="tk-ef9934"
                   >
-                    <div style={{ minWidth: 0 }}>
-                      <div style={{ fontWeight: 700, color: 'var(--text-primary)' }}>
+                    <div className="tk-330f39">
+                      <div className="tk-020080">
                         {item.name}
                         {item.dryRun && (
-                          <span className="badge" style={{ marginInlineStart: 6, fontSize: 10 }}>
+                          <span className="badge tk-ecd9bc">
                             DRY_RUN
                           </span>
                         )}
                       </div>
-                      <div style={{ fontSize: 11.5, color: 'var(--text-secondary)' }}>
+                      <div className="tk-0882df">
                         {item.username ? `@${item.username}` : 'NO_HANDLE'} · {item.serial}
                       </div>
                     </div>
-                    <div style={{ fontSize: 11, color: 'var(--text-secondary)', flexShrink: 0 }}>
+                    <div className="tk-08d204">
                       {new Date(item.removedAt).toLocaleTimeString()}
                     </div>
                   </div>
@@ -1842,8 +1729,7 @@ export function SnapchatPage() {
                 <button
                   key={lvl}
                   type="button"
-                  className={`btn btn-sm ${logFilter === lvl ? 'btn-primary' : ''}`}
-                  style={{ padding: '2px 8px', fontSize: 10.5 }}
+                  className={`tk-b6c33f ${`btn btn-sm ${logFilter === lvl ? 'btn-primary' : ''}`}`}
                   onClick={() => setLogFilter(lvl)}
                 >
                   {lvl === 'all' ? 'ALL' : lvl === 'success' ? 'OK' : lvl === 'warn' ? 'WARN' : 'CRIT'}
@@ -1851,8 +1737,7 @@ export function SnapchatPage() {
               ))}
               <button
                 type="button"
-                className="btn btn-sm"
-                style={{ padding: '2px 8px', fontSize: 10.5 }}
+                className="btn btn-sm tk-b6c33f"
                 disabled={!cleanupState?.runtime.logs.length}
                 onClick={() => {
                   const text = (cleanupState?.runtime.logs || [])
@@ -1871,37 +1756,17 @@ export function SnapchatPage() {
           <div className="card-body">
             {!cleanupState?.runtime.logs.length ? (
               <div
-                style={{
-                  padding: '22px 14px',
-                  borderRadius: 6,
-                  background: '#020503',
-                  border: '1px solid rgba(0, 255, 102, 0.25)',
-                  color: '#00ff66',
-                  fontSize: 12
-                }}
+                className="tk-6920b1"
               >
                 <div>root@snap-ops:~# tail -f /var/log/snap_autopilot.log</div>
-                <div style={{ color: '#65a37a', marginTop: 6 }}>
+                <div className="tk-777b91">
                   [IDLE] Waiting for execution stream. Run &quot;EXEC ./START_PURGE&quot;...
-                  <span className="snap-cmd-cursor" style={{ marginLeft: 6 }} />
+                  <span className="snap-cmd-cursor tk-b4fac1" />
                 </div>
               </div>
             ) : (
               <div
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: 4,
-                  maxHeight: 380,
-                  overflowY: 'auto',
-                  padding: '10px 12px',
-                  borderRadius: 6,
-                  background: '#020503',
-                  border: '1px solid rgba(0, 255, 102, 0.28)',
-                  boxShadow: 'inset 0 0 24px rgba(0, 0, 0, 0.85)',
-                  fontSize: 11.5,
-                  lineHeight: 1.45
-                }}
+                className="tk-2e5234"
               >
                 {(cleanupState.runtime.logs || [])
                   .filter((l) => logFilter === 'all' || l.level === logFilter)
@@ -1940,9 +1805,9 @@ export function SnapchatPage() {
                                 : 'transparent'
                         }}
                       >
-                        <span style={{ color: '#4d7c5c', flexShrink: 0 }}>[{ts}]</span>
+                        <span className="tk-e62c59">[{ts}]</span>
                         <span style={{ color: tagColor, fontWeight: 800, flexShrink: 0 }}>[{tag}]</span>
-                        <span style={{ color: '#d5fbe0', wordBreak: 'break-word', flex: 1 }}>{log.message}</span>
+                        <span className="tk-82610d">{log.message}</span>
                       </div>
                     );
                   })}

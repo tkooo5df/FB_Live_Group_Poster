@@ -514,27 +514,16 @@ export function GroupsDirectoryTab({
         <div className="card-body">
           {/* 1-Click Send Category Quick Bar */}
           <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: 12,
-              padding: '10px 14px',
-              borderRadius: 'var(--radius-md)',
-              background: 'var(--bg-surface-subtle)',
-              border: '1px solid var(--border-subtle)',
-              flexWrap: 'wrap'
-            }}
+            className="tk-f8a89d"
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-              <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--brand-primary)', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+            <div className="tk-96dc8f">
+              <span className="tk-22d516">
                 <Send size={14} />
                 <span>1-Click Category Send (الارسال حسب الفئة بنقرة واحدة):</span>
               </span>
 
               <select
-                className="input input-sm"
-                style={{ minWidth: 160 }}
+                className="input input-sm tk-a0919a"
                 value={instantSendCategory || (categoryList[0] || 'عام')}
                 onChange={(e) => setInstantSendCategory(e.target.value)}
                 disabled={isCampaignRunning || isBusyOther}
@@ -558,7 +547,7 @@ export function GroupsDirectoryTab({
               </button>
             </div>
 
-            <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>
+            <div className="tk-78d2fc">
               Selected category will be targeted exclusively.
             </div>
           </div>
@@ -569,13 +558,13 @@ export function GroupsDirectoryTab({
               <div className="metric-label">Total Groups</div>
             </div>
             <div className="metric-box">
-              <div className="metric-value" style={{ color: 'var(--success-text)' }}>
+              <div className="metric-value tk-e1fdc7">
                 {selectedCount}
               </div>
               <div className="metric-label">Selected for Posting</div>
             </div>
             <div className="metric-box">
-              <div className="metric-value" style={{ color: 'var(--brand-primary)' }}>
+              <div className="metric-value tk-de7050">
                 {selectedReachPotential.toLocaleString()}
               </div>
               <div className="metric-label">Selected Total Reach</div>
@@ -653,18 +642,10 @@ export function GroupsDirectoryTab({
 
         <div className="card-body">
           <div
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              gap: 12,
-              padding: 14,
-              borderRadius: 'var(--radius-md)',
-              border: '1px solid var(--border-subtle)',
-              background: 'var(--bg-surface-subtle)'
-            }}
+            className="tk-84832f"
           >
-            <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
-              <div style={{ display: 'flex', gap: 6 }}>
+            <div className="tk-b0c88e">
+              <div className="tk-6209be">
                 <button
                   type="button"
                   className={`btn btn-sm ${discoverMode === 'keyword' ? 'btn-primary' : ''}`}
@@ -686,7 +667,7 @@ export function GroupsDirectoryTab({
               </div>
 
               {discoverMode === 'keyword' && (
-                <div className="input-wrap" style={{ flex: 1, minWidth: 220 }}>
+                <div className="input-wrap tk-fd0fd4">
                   <Search size={14} className="input-icon" />
                   <input
                     type="text"
@@ -705,14 +686,13 @@ export function GroupsDirectoryTab({
                 </div>
               )}
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <label style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--text-secondary)' }}>
+              <div className="tk-a58096">
+                <label className="tk-5f20c2">
                   Max Groups:
                 </label>
                 <input
                   type="number"
-                  className="input"
-                  style={{ width: 65 }}
+                  className="input tk-a4077e"
                   min={1}
                   max={50}
                   value={discoverMaxGroups}
@@ -721,14 +701,13 @@ export function GroupsDirectoryTab({
                 />
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <label style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--text-secondary)' }}>
+              <div className="tk-a58096">
+                <label className="tk-5f20c2">
                   Delay (s):
                 </label>
                 <input
                   type="number"
-                  className="input"
-                  style={{ width: 60 }}
+                  className="input tk-509f32"
                   min={5}
                   max={60}
                   value={discoverDelay}
@@ -738,13 +717,12 @@ export function GroupsDirectoryTab({
               </div>
 
               {/* Assign discovered groups to category */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <label style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--text-secondary)' }}>
+              <div className="tk-a58096">
+                <label className="tk-5f20c2">
                   Assign to Category (فئة المكتشفة):
                 </label>
                 <select
-                  className="input input-sm"
-                  style={{ minWidth: 120 }}
+                  className="input input-sm tk-74e17c"
                   value={discoverCategory}
                   onChange={(e) => setDiscoverCategory(e.target.value)}
                   disabled={isDiscovering}
@@ -757,7 +735,7 @@ export function GroupsDirectoryTab({
                 </select>
               </div>
 
-              <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12.5, cursor: 'pointer' }}>
+              <label className="tk-d83f43">
                 <input
                   type="checkbox"
                   checked={discoverAutoJoin}
@@ -824,16 +802,15 @@ export function GroupsDirectoryTab({
 
         <div className="card-body">
           {/* Category filter pills & Quick actions */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-              <span style={{ fontSize: 12.5, fontWeight: 700, color: 'var(--text-secondary)' }}>
+          <div className="tk-b43398">
+            <div className="tk-96dc8f">
+              <span className="tk-3864ab">
                 Filter / Actions by Category:
               </span>
 
               <button
                 type="button"
-                className={`btn btn-sm ${selectedCategoryFilter === 'all' ? 'btn-primary' : ''}`}
-                style={{ borderRadius: 'var(--radius-pill)', padding: '4px 12px', fontSize: 12.5 }}
+                className={`tk-767869 ${`btn btn-sm ${selectedCategoryFilter === 'all' ? 'btn-primary' : ''}`}`}
                 onClick={() => setSelectedCategoryFilter('all')}
               >
                 <Layers size={12} />
@@ -891,15 +868,7 @@ export function GroupsDirectoryTab({
                     {/* 1-Click Send Button on Pill */}
                     <button
                       type="button"
-                      style={{
-                        background: 'transparent',
-                        border: 'none',
-                        color: 'var(--brand-primary)',
-                        padding: '4px 6px',
-                        cursor: 'pointer',
-                        display: 'inline-flex',
-                        alignItems: 'center'
-                      }}
+                      className="tk-9180bc"
                       title={`1-Click Send to "${cat}" (ارسال فوري لهذه الفئة بنقرة واحدة)`}
                       onClick={(e) => {
                         e.stopPropagation();
@@ -912,15 +881,7 @@ export function GroupsDirectoryTab({
                     {/* Edit Category Button on Pill */}
                     <button
                       type="button"
-                      style={{
-                        background: 'transparent',
-                        border: 'none',
-                        color: 'var(--text-muted)',
-                        padding: '4px 6px',
-                        cursor: 'pointer',
-                        display: 'inline-flex',
-                        alignItems: 'center'
-                      }}
+                      className="tk-ec6a1c"
                       title={`Edit category "${cat}" & change assigned groups (تعديل الفئة ومجموعاتها)`}
                       onClick={(e) => {
                         e.stopPropagation();
@@ -934,15 +895,7 @@ export function GroupsDirectoryTab({
                     {cat !== 'عام' && onDeleteCategory && (
                       <button
                         type="button"
-                        style={{
-                          background: 'transparent',
-                          border: 'none',
-                          color: 'var(--text-muted)',
-                          padding: '4px 8px 4px 4px',
-                          cursor: 'pointer',
-                          display: 'inline-flex',
-                          alignItems: 'center'
-                        }}
+                        className="tk-4559d0"
                         title={`Delete category "${cat}"`}
                         onClick={(e) => {
                           e.stopPropagation();
@@ -962,18 +915,9 @@ export function GroupsDirectoryTab({
 
             {/* Quick multi-category selector before publishing */}
             <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: 10,
-                flexWrap: 'wrap',
-                padding: '10px 14px',
-                borderRadius: 'var(--radius-sm)',
-                border: '1px dashed var(--border-strong)',
-                background: 'var(--bg-surface-subtle)'
-              }}
+              className="tk-4ec52f"
             >
-              <span style={{ fontSize: 12.5, fontWeight: 700, color: 'var(--text-primary)' }}>
+              <span className="tk-0d83c0">
                 Select by Categories Before Publishing (تحديد حسب الفئات قبل النشر):
               </span>
 
@@ -1000,7 +944,7 @@ export function GroupsDirectoryTab({
                 </>
               )}
 
-              <div style={{ display: 'inline-flex', gap: 6, flexWrap: 'wrap' }}>
+              <div className="tk-fca62d">
                 {categoryList.map((cat) => {
                   const isChecked = selectedCategoriesForPublish.includes(cat);
                   return (
@@ -1077,8 +1021,8 @@ export function GroupsDirectoryTab({
         </div>
 
         <div className="card-body">
-          <div className="toolbar" style={{ gap: 10, flexWrap: 'wrap' }}>
-            <div className="input-wrap" style={{ flex: 1, minWidth: 220 }}>
+          <div className="toolbar tk-11e1fd">
+            <div className="input-wrap tk-fd0fd4">
               <Search size={15} className="input-icon" />
               <input
                 type="text"
@@ -1089,11 +1033,10 @@ export function GroupsDirectoryTab({
               />
             </div>
 
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-              <ArrowDownUp size={14} style={{ color: 'var(--text-muted)' }} />
+            <div className="tk-57e084">
+              <ArrowDownUp size={14} className="tk-a2b316" />
               <select
-                className="input input-sm"
-                style={{ width: 170 }}
+                className="input input-sm tk-b8d055"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as SortOption)}
               >
@@ -1106,25 +1049,15 @@ export function GroupsDirectoryTab({
             {/* Batch actions when groups are selected in the directory */}
             {selectedCount > 0 && (
               <div
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 8,
-                  padding: '4px 10px',
-                  borderRadius: 'var(--radius-sm)',
-                  background: 'var(--brand-soft)',
-                  border: '1px solid var(--brand-border)',
-                  flexWrap: 'wrap'
-                }}
+                className="tk-70bdab"
               >
-                <span style={{ fontSize: 12.5, fontWeight: 700, color: 'var(--brand-primary)' }}>
+                <span className="tk-46bce6">
                   {selectedCount} Selected:
                 </span>
 
                 <button
                   type="button"
-                  className="btn btn-sm btn-primary"
-                  style={{ padding: '3px 9px', fontSize: 12 }}
+                  className="btn btn-sm btn-primary tk-be856c"
                   onClick={() => handleOpenCreateCategoryModal(true)}
                   title="Create a new category and assign these selected groups to it"
                 >
@@ -1133,11 +1066,10 @@ export function GroupsDirectoryTab({
                 </button>
 
                 {onBatchSetCategory && (
-                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-                    <span style={{ fontSize: 12, color: 'var(--text-secondary)' }}>Assign to:</span>
+                  <div className="tk-49c26b">
+                    <span className="tk-c266c2">Assign to:</span>
                     <select
-                      className="input input-sm"
-                      style={{ width: 130, padding: '2px 6px', height: 26, fontSize: 11.5 }}
+                      className="input input-sm tk-1b252e"
                       defaultValue=""
                       onChange={(e) => {
                         const cat = e.target.value;
@@ -1163,8 +1095,7 @@ export function GroupsDirectoryTab({
                 {onBatchRemoveTargets && (
                   <button
                     type="button"
-                    className="btn btn-sm btn-danger"
-                    style={{ padding: '3px 9px', fontSize: 12 }}
+                    className="btn btn-sm btn-danger tk-be856c"
                     onClick={handleBatchDeleteSelected}
                     title="Delete all selected groups from the list"
                   >
@@ -1179,8 +1110,8 @@ export function GroupsDirectoryTab({
           {filteredAndSortedTargets.length === 0 ? (
             <div className="empty-state">
               <Users size={26} />
-              <div style={{ fontSize: 14, fontWeight: 600 }}>No matching groups found</div>
-              <span style={{ fontSize: 12.5 }}>
+              <div className="tk-2efcea">No matching groups found</div>
+              <span className="tk-24d4e8">
                 Try adjusting your search query, choosing &quot;All Groups&quot; filter, or discovering new groups above.
               </span>
             </div>
@@ -1202,8 +1133,7 @@ export function GroupsDirectoryTab({
                     />
 
                     <div
-                      className="group-row-info"
-                      style={{ cursor: 'pointer' }}
+                      className="group-row-info tk-62113f"
                       onClick={() => {
                         if (!isBusyOther && !isCampaignRunning) {
                           onToggleTarget(target.id, !target.selected);
@@ -1219,17 +1149,10 @@ export function GroupsDirectoryTab({
 
                     <div className="directory-meta">
                       {/* Category selector dropdown */}
-                      <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                        <Tag size={12} style={{ color: 'var(--text-muted)' }} />
+                      <div className="tk-0219c5">
+                        <Tag size={12} className="tk-a2b316" />
                         <select
-                          className="input input-sm"
-                          style={{
-                            fontSize: 11.5,
-                            padding: '2px 6px',
-                            height: 26,
-                            borderRadius: 'var(--radius-sm)',
-                            fontWeight: 600
-                          }}
+                          className="input input-sm tk-cdac6e"
                           value={currentCategory}
                           onChange={(e) => {
                             if (onSetTargetCategory) {
@@ -1263,8 +1186,7 @@ export function GroupsDirectoryTab({
                           href={target.value}
                           target="_blank"
                           rel="noreferrer"
-                          className="btn btn-icon"
-                          style={{ width: 28, height: 28 }}
+                          className="btn btn-icon tk-02b282"
                           title="Open group in Facebook"
                         >
                           <ExternalLink size={13} />
@@ -1274,8 +1196,7 @@ export function GroupsDirectoryTab({
                       {onRemoveTarget && (
                         <button
                           type="button"
-                          className="btn btn-icon btn-danger"
-                          style={{ width: 28, height: 28 }}
+                          className="btn btn-icon btn-danger tk-02b282"
                           title="Remove group"
                           disabled={isCampaignRunning}
                           onClick={() => {
@@ -1306,11 +1227,10 @@ export function GroupsDirectoryTab({
           onClick={() => setIsCategoryModalOpen(false)}
         >
           <div
-            className="modal-card"
-            style={{ maxWidth: 680, width: '95%', maxHeight: '90vh', display: 'flex', flexDirection: 'column' }}
+            className="modal-card tk-0de48f"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="card-header" style={{ padding: '16px 20px', borderBottom: '1px solid var(--border-subtle)' }}>
+            <div className="card-header tk-0cde2b">
               <div className="card-title-group">
                 <span className="step-badge">
                   {modalMode === 'edit' ? <Pencil size={15} /> : <FolderPlus size={15} />}
@@ -1339,18 +1259,11 @@ export function GroupsDirectoryTab({
             </div>
 
             <div
-              className="card-body"
-              style={{
-                padding: '18px 20px',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: 14,
-                overflowY: 'auto'
-              }}
+              className="card-body tk-67eb17"
             >
               {/* Category Name Input */}
               <div className="field">
-                <label className="field-label" htmlFor="modal-category-name-input" style={{ fontWeight: 700 }}>
+                <label className="field-label tk-fdec1e" htmlFor="modal-category-name-input">
                   {modalMode === 'edit' ? 'Category Name (اسم التصنيف بعد التعديل):' : 'Category Name (اسم التصنيف الجديد):'}
                 </label>
                 <input
@@ -1366,7 +1279,7 @@ export function GroupsDirectoryTab({
                   autoFocus
                 />
                 {modalError && (
-                  <span className="field-error" style={{ color: 'var(--danger-text)', fontSize: 12, marginTop: 4 }}>
+                  <span className="field-error tk-2f4cf7">
                     {modalError}
                   </span>
                 )}
@@ -1374,38 +1287,28 @@ export function GroupsDirectoryTab({
 
               {/* Group Selection Section Header */}
               <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  borderTop: '1px solid var(--border-subtle)',
-                  paddingTop: 12,
-                  flexWrap: 'wrap',
-                  gap: 8
-                }}
+                className="tk-15c342"
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-primary)' }}>
+                <div className="tk-a58096">
+                  <span className="tk-97a90b">
                     Pick Groups from List (تحديد المجموعات لهذا التصنيف):
                   </span>
-                  <span className="badge badge-pending" style={{ fontWeight: 700 }}>
+                  <span className="badge badge-pending tk-fdec1e">
                     {modalSelectedIds.size} of {targets.length} Selected
                   </span>
                 </div>
 
-                <div style={{ display: 'inline-flex', gap: 6 }}>
+                <div className="tk-e5a783">
                   <button
                     type="button"
-                    className="btn btn-sm"
-                    style={{ padding: '3px 8px', fontSize: 12 }}
+                    className="btn btn-sm tk-ac0a32"
                     onClick={handleModalSelectAllFiltered}
                   >
                     Select Filtered ({modalFilteredTargets.length})
                   </button>
                   <button
                     type="button"
-                    className="btn btn-sm"
-                    style={{ padding: '3px 8px', fontSize: 12 }}
+                    className="btn btn-sm tk-ac0a32"
                     onClick={handleModalDeselectAll}
                     disabled={modalSelectedIds.size === 0}
                   >
@@ -1415,8 +1318,8 @@ export function GroupsDirectoryTab({
               </div>
 
               {/* Search & Filter inside the modal */}
-              <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                <div className="input-wrap" style={{ flex: 1 }}>
+              <div className="tk-a58096">
+                <div className="input-wrap tk-52dcac">
                   <Search size={14} className="input-icon" />
                   <input
                     type="text"
@@ -1428,8 +1331,7 @@ export function GroupsDirectoryTab({
                 </div>
 
                 <select
-                  className="input input-sm"
-                  style={{ width: 140 }}
+                  className="input input-sm tk-b40e4a"
                   value={modalCurrentCatFilter}
                   onChange={(e) => setModalCurrentCatFilter(e.target.value)}
                 >
@@ -1444,16 +1346,10 @@ export function GroupsDirectoryTab({
 
               {/* Scrollable Groups Picker List */}
               <div
-                style={{
-                  border: '1px solid var(--border-subtle)',
-                  borderRadius: 'var(--radius-md)',
-                  maxHeight: 280,
-                  overflowY: 'auto',
-                  background: 'var(--bg-surface-subtle)'
-                }}
+                className="tk-64a12d"
               >
                 {modalFilteredTargets.length === 0 ? (
-                  <div style={{ padding: 20, textAlign: 'center', color: 'var(--text-muted)', fontSize: 13 }}>
+                  <div className="tk-37a510">
                     No groups match the filter.
                   </div>
                 ) : (
@@ -1479,11 +1375,11 @@ export function GroupsDirectoryTab({
                           checked={isChecked}
                           onChange={() => handleToggleModalGroup(target.id)}
                           onClick={(e) => e.stopPropagation()}
-                          style={{ cursor: 'pointer', width: 16, height: 16 }}
+                          className="tk-8e5d65"
                           aria-label={`Select ${target.name || target.value}`}
                         />
 
-                        <div style={{ flex: 1, minWidth: 0 }}>
+                        <div className="tk-50933f">
                           <div
                             style={{
                               fontSize: 13,
@@ -1497,25 +1393,18 @@ export function GroupsDirectoryTab({
                             {target.name || target.value}
                           </div>
                           <div
-                            style={{
-                              fontSize: 11.5,
-                              color: 'var(--text-muted)',
-                              whiteSpace: 'nowrap',
-                              overflow: 'hidden',
-                              textOverflow: 'ellipsis'
-                            }}
+                            className="tk-034632"
                           >
                             {target.value}
                           </div>
                         </div>
 
-                        <span className="badge" style={{ fontSize: 11 }}>
+                        <span className="badge tk-2c42ad">
                           {target.category || 'عام'}
                         </span>
 
                         <span
-                          className={`badge ${typeof target.memberCount === 'number' ? 'badge-approval' : ''}`}
-                          style={{ fontSize: 11 }}
+                          className={`tk-2c42ad ${`badge ${typeof target.memberCount === 'number' ? 'badge-approval' : ''}`}`}
                         >
                           <Users size={11} />
                           <span>
@@ -1533,20 +1422,13 @@ export function GroupsDirectoryTab({
 
             {/* Modal Actions Footer */}
             <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                padding: '14px 20px',
-                borderTop: '1px solid var(--border-subtle)',
-                background: 'var(--bg-surface)'
-              }}
+              className="tk-612521"
             >
-              <span style={{ fontSize: 12.5, color: 'var(--text-secondary)' }}>
+              <span className="tk-ed3c36">
                 {modalSelectedIds.size} group(s) will belong to this category.
               </span>
 
-              <div style={{ display: 'inline-flex', gap: 8 }}>
+              <div className="tk-2c673c">
                 <button
                   type="button"
                   className="btn btn-sm"

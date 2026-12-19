@@ -130,17 +130,17 @@ export function InstagramAutomationPanel({
     const selectedNode = workflowNodes.find((n) => n.id === selectedNodeId) || workflowNodes[0];
 
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }} dir="rtl">
+      <div className="tk-49bce7" dir="rtl">
         {/* Top Bar & Sub-tabs */}
         <section className="card">
-          <div className="card-body" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+          <div className="card-body tk-178421">
             <div>
-              <h2 className="card-title" style={{ margin: 0 }}>أتمتة تعليقات إنستغرام + مصمم n8n</h2>
-              <p className="card-desc" style={{ margin: '2px 0 0' }}>
+              <h2 className="card-title tk-0c1fb0">أتمتة تعليقات إنستغرام + مصمم n8n</h2>
+              <p className="card-desc tk-1e74f1">
                 التعليق التلقائي على الرئيسية، الريلز، الهاشتاغات، الحسابات، والمنشورات المحددة · الإجمالي: {totalSent} تعليق · {totalLikes} إعجاب
               </p>
             </div>
-            <div style={{ display: 'inline-flex', gap: 6 }}>
+            <div className="tk-e5a783">
               <button type="button" className={`btn btn-sm ${subTab === 'studio' ? 'btn-primary' : 'btn-ghost'}`} onClick={() => setSubTab('studio')}>
                 <MessageSquare size={14} /> <span>الإعدادات</span>
               </button>
@@ -161,7 +161,7 @@ export function InstagramAutomationPanel({
                 <span className="step-badge"><GitBranch size={14} /></span>
                 <h3 className="card-title">مصمم مسار تعليقات إنستغرام (n8n)</h3>
               </div>
-              <div style={{ display: 'flex', gap: 8 }}>
+              <div className="tk-ac734d">
                 <button
                   type="button"
                   className="btn btn-secondary btn-sm"
@@ -177,22 +177,13 @@ export function InstagramAutomationPanel({
               </div>
             </div>
             <div className="card-body">
-              <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.7fr) minmax(280px, 1fr)', gap: 14 }}>
+              <div className="tk-d1accb">
                 <div
                   dir="ltr"
-                  style={{
-                    position: 'relative',
-                    minHeight: 300,
-                    overflowX: 'auto',
-                    borderRadius: 14,
-                    backgroundColor: '#0b1120',
-                    backgroundImage: 'radial-gradient(rgba(148,163,184,0.22) 1px, transparent 1px)',
-                    backgroundSize: '18px 18px',
-                    padding: 16
-                  }}
+                  className="tk-e819f0"
                 >
-                  <div style={{ position: 'relative', width: 1160, height: 260 }}>
-                    <svg width={1160} height={260} style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
+                  <div className="tk-e23adb">
+                    <svg width={1160} height={260} className="tk-3920e6">
                       {workflowNodes.slice(0, -1).map((node, i) => {
                         const next = workflowNodes[i + 1];
                         const x1 = node.x + 190;
@@ -230,8 +221,8 @@ export function InstagramAutomationPanel({
                             cursor: 'pointer'
                           }}
                         >
-                          <div style={{ fontSize: 12, fontWeight: 700, marginBottom: 4 }}>{node.title}</div>
-                          <div style={{ fontSize: 11, color: '#cbd5e1' }}>
+                          <div className="tk-15bcce">{node.title}</div>
+                          <div className="tk-d1bcd8">
                             {node.type === 'trigger' && (cSet.scheduleEnabled ? `${cSet.scheduleMode || 'daily'} · ${cSet.scheduleTime}` : 'يدوي')}
                             {node.type === 'source' && cSet.sourceMode}
                             {node.type === 'filter' && (cSet.skipCommentedBefore ? 'منع التكرار' : 'مفتوح')}
@@ -244,9 +235,9 @@ export function InstagramAutomationPanel({
                   </div>
                 </div>
 
-                <div className="card" style={{ margin: 0 }}>
-                  <div className="card-header"><h4 className="card-title" style={{ fontSize: 14 }}>{selectedNode.title}</h4></div>
-                  <div className="card-body" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                <div className="card tk-0c1fb0">
+                  <div className="card-header"><h4 className="card-title tk-92985e">{selectedNode.title}</h4></div>
+                  <div className="card-body tk-b43398">
                     <div className="field-group">
                       <label className="field-label">المصدر</label>
                       <select className="input" value={cSet.sourceMode} onChange={(e) => onUpdateIgComments({ sourceMode: e.target.value as IgCommentSourceMode }, true)}>
@@ -305,14 +296,14 @@ export function InstagramAutomationPanel({
             <div className="col-main">
               <section className="card">
                 <div className="card-header"><span className="step-badge">1</span><h3 className="card-title">مصدر التعليقات على إنستغرام</h3></div>
-                <div className="card-body" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                <div className="card-body tk-20f7f5">
                   <div className="mode-grid mode-grid-2">
                     {IG_COMMENT_SOURCES.map((opt) => {
                       const active = cSet.sourceMode === opt.id;
                       return (
                         <button key={opt.id} type="button" className={`mode-card ${active ? 'is-selected' : ''}`} onClick={() => onUpdateIgComments({ sourceMode: opt.id }, true)}>
-                          <div className="mode-card-title" style={{ justifyContent: 'space-between', width: '100%' }}>
-                            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
+                          <div className="mode-card-title tk-e7b55b">
+                            <span className="tk-6593ae">
                               {opt.id === 'feed' && <ScrollText size={15} />}
                               {opt.id === 'reels' && <Film size={15} />}
                               {opt.id === 'explore' && <Hash size={15} />}
@@ -344,7 +335,7 @@ export function InstagramAutomationPanel({
 
               <section className="card">
                 <div className="card-header"><span className="step-badge">2</span><h3 className="card-title">قوالب التعليقات والجدولة</h3></div>
-                <div className="card-body" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                <div className="card-body tk-20f7f5">
                   <div className="template-list">
                     {cSet.templates.map((tpl, i) => (
                       <div key={i} className="template-item">
@@ -361,7 +352,7 @@ export function InstagramAutomationPanel({
 
                   <label className={`toggle-card ${cSet.scheduleEnabled ? 'is-active' : ''}`}>
                     <input type="checkbox" checked={cSet.scheduleEnabled} onChange={(e) => onUpdateIgComments({ scheduleEnabled: e.target.checked }, true)} />
-                    <span style={{ fontSize: 13, fontWeight: 700 }}><CalendarClock size={14} style={{ display: 'inline', marginLeft: 5 }} /> تفعيل الجدولة التلقائية</span>
+                    <span className="tk-422c89"><CalendarClock size={14} className="tk-531728" /> تفعيل الجدولة التلقائية</span>
                   </label>
                   <div className="friends-settings-grid">
                     <div className="field-group">
@@ -385,7 +376,7 @@ export function InstagramAutomationPanel({
                   </div>
                   <label className={`toggle-card ${cSet.likeBeforeComment ? 'is-active' : ''}`}>
                     <input type="checkbox" checked={cSet.likeBeforeComment} onChange={(e) => onUpdateIgComments({ likeBeforeComment: e.target.checked }, true)} />
-                    <span style={{ fontSize: 13, fontWeight: 700 }}><Heart size={13} style={{ display: 'inline', marginLeft: 5 }} /> إعجاب تلقائي قبل التعليق</span>
+                    <span className="tk-422c89"><Heart size={13} className="tk-531728" /> إعجاب تلقائي قبل التعليق</span>
                   </label>
                 </div>
               </section>
@@ -405,11 +396,11 @@ export function InstagramAutomationPanel({
                       <button type="button" className="btn btn-danger" onClick={onStopIgComments}><Square size={14} /> <span>إيقاف</span></button>
                     )}
                   </div>
-                  <div className="field-hint" style={{ marginTop: 8 }}>
+                  <div className="field-hint tk-15d9cd">
                     التقدم: {run.sent} / {run.target} · {run.currentTarget || 'جاهز'}
                   </div>
                   {(runtime.igCommentsCountdownSeconds ?? 0) > 0 && (
-                    <div className="banner banner-info" style={{ marginTop: 8 }}><Clock size={14} /> <span>الانتظار: {runtime.igCommentsCountdownSeconds}ث</span></div>
+                    <div className="banner banner-info tk-15d9cd"><Clock size={14} /> <span>الانتظار: {runtime.igCommentsCountdownSeconds}ث</span></div>
                   )}
                 </div>
               </section>
@@ -438,16 +429,16 @@ export function InstagramAutomationPanel({
   const oRun = runtime.igOutreachRun || { target: oSet.targetCountPerRun, sent: 0, followed: 0, skipped: 0, failed: 0, currentTarget: '' };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }} dir="rtl">
+    <div className="tk-49bce7" dir="rtl">
       <section className="card">
-        <div className="card-body" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+        <div className="card-body tk-178421">
           <div>
-            <h2 className="card-title" style={{ margin: 0 }}>قسم المراسلة والمتابعة الذكي لإنستغرام (DM & Follow)</h2>
-            <p className="card-desc" style={{ margin: '2px 0 0' }}>
+            <h2 className="card-title tk-0c1fb0">قسم المراسلة والمتابعة الذكي لإنستغرام (DM & Follow)</h2>
+            <p className="card-desc tk-1e74f1">
               استهدف أصحاب المنشورات، المعلقين، المعجبين، أو متابعي أي حساب · الإجمالي: {totalDms} رسالة DM · {totalFollows} متابعة
             </p>
           </div>
-          <div style={{ display: 'inline-flex', gap: 6 }}>
+          <div className="tk-e5a783">
             <button type="button" className={`btn btn-sm ${subTab === 'studio' ? 'btn-primary' : 'btn-ghost'}`} onClick={() => setSubTab('studio')}>
               <Send size={14} /> <span>الإعدادات والتشغيل</span>
             </button>
@@ -494,14 +485,14 @@ export function InstagramAutomationPanel({
           <div className="col-main">
             <section className="card">
               <div className="card-header"><span className="step-badge">1</span><h3 className="card-title">نمط الإجراء ومصدر الاستهداف</h3></div>
-              <div className="card-body" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+              <div className="card-body tk-49bce7">
                 <div className="mode-grid mode-grid-3">
                   {IG_OUTREACH_ACTIONS.map((m) => {
                     const active = oSet.actionMode === m.id;
                     return (
                       <button key={m.id} type="button" className={`mode-card ${active ? 'is-selected' : ''}`} onClick={() => onUpdateIgOutreach({ actionMode: m.id }, true)}>
-                        <div className="mode-card-title" style={{ justifyContent: 'space-between', width: '100%' }}>
-                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
+                        <div className="mode-card-title tk-e7b55b">
+                          <span className="tk-6593ae">
                             {m.id === 'follow_and_dm' && <UserPlus size={15} />}
                             {m.id === 'dm_only' && <MessageCircle size={15} />}
                             {m.id === 'follow_only' && <Users size={15} />}
@@ -520,7 +511,7 @@ export function InstagramAutomationPanel({
                     const active = oSet.sourceMode === opt.id;
                     return (
                       <button key={opt.id} type="button" className={`mode-card ${active ? 'is-selected' : ''}`} onClick={() => onUpdateIgOutreach({ sourceMode: opt.id }, true)}>
-                        <div className="mode-card-title" style={{ justifyContent: 'space-between', width: '100%' }}>
+                        <div className="mode-card-title tk-e7b55b">
                           <span>{opt.title}</span>
                           {active && <CheckCircle2 size={15} />}
                         </div>
@@ -532,17 +523,17 @@ export function InstagramAutomationPanel({
 
                 {oSet.sourceMode !== 'profile_followers' && (
                   <div className="mode-grid mode-grid-3">
-                    <label className={`toggle-card ${oSet.targetRoles?.author ? 'is-active' : ''}`} style={{ minWidth: 0, alignItems: 'center' }}>
+                    <label className={`tk-1e227b ${`toggle-card ${oSet.targetRoles?.author ? 'is-active' : ''}`}`}>
                       <input type="checkbox" checked={oSet.targetRoles?.author !== false} onChange={(e) => onUpdateIgOutreach({ targetRoles: { ...oSet.targetRoles, author: e.target.checked } }, true)} />
-                      <span style={{ fontSize: 13, fontWeight: 700 }}>صاحب المنشور</span>
+                      <span className="tk-422c89">صاحب المنشور</span>
                     </label>
-                    <label className={`toggle-card ${oSet.targetRoles?.commenters ? 'is-active' : ''}`} style={{ minWidth: 0, alignItems: 'center' }}>
+                    <label className={`tk-1e227b ${`toggle-card ${oSet.targetRoles?.commenters ? 'is-active' : ''}`}`}>
                       <input type="checkbox" checked={oSet.targetRoles?.commenters !== false} onChange={(e) => onUpdateIgOutreach({ targetRoles: { ...oSet.targetRoles, commenters: e.target.checked } }, true)} />
-                      <span style={{ fontSize: 13, fontWeight: 700 }}>المعلقون</span>
+                      <span className="tk-422c89">المعلقون</span>
                     </label>
-                    <label className={`toggle-card ${oSet.targetRoles?.reactors ? 'is-active' : ''}`} style={{ minWidth: 0, alignItems: 'center' }}>
+                    <label className={`tk-1e227b ${`toggle-card ${oSet.targetRoles?.reactors ? 'is-active' : ''}`}`}>
                       <input type="checkbox" checked={oSet.targetRoles?.reactors !== false} onChange={(e) => onUpdateIgOutreach({ targetRoles: { ...oSet.targetRoles, reactors: e.target.checked } }, true)} />
-                      <span style={{ fontSize: 13, fontWeight: 700 }}>المعجبون</span>
+                      <span className="tk-422c89">المعجبون</span>
                     </label>
                   </div>
                 )}
@@ -558,7 +549,7 @@ export function InstagramAutomationPanel({
 
             <section className="card">
               <div className="card-header"><span className="step-badge">2</span><h3 className="card-title">قوالب رسائل DM والجدولة</h3></div>
-              <div className="card-body" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              <div className="card-body tk-20f7f5">
                 <div className="template-list">
                   {oSet.templates.map((tpl, i) => (
                     <div key={i} className="template-item">
@@ -600,11 +591,11 @@ export function InstagramAutomationPanel({
                     <button type="button" className="btn btn-danger" onClick={onStopIgOutreach}><Square size={14} /> <span>إيقاف</span></button>
                   )}
                 </div>
-                <div className="field-hint" style={{ marginTop: 8 }}>
+                <div className="field-hint tk-15d9cd">
                   DM: {oRun.sent} · متابعات: {oRun.followed} / {oRun.target} · {oRun.currentTarget || 'جاهز'}
                 </div>
                 {(runtime.igOutreachCountdownSeconds ?? 0) > 0 && (
-                  <div className="banner banner-info" style={{ marginTop: 8 }}><Clock size={14} /> <span>الانتظار: {runtime.igOutreachCountdownSeconds}ث</span></div>
+                  <div className="banner banner-info tk-15d9cd"><Clock size={14} /> <span>الانتظار: {runtime.igOutreachCountdownSeconds}ث</span></div>
                 )}
               </div>
             </section>

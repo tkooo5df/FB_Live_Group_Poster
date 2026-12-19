@@ -127,7 +127,7 @@ export function InstagramPage({
           <div className="stats-row comments-stats-row">
             <div className="stat-box">
               <div className="stat-label">Instagram Account</div>
-              <div className="stat-value" style={{ fontSize: 18 }}>
+              <div className="stat-value tk-9ad26a">
                 {isLoggedIn === true ? 'Connected' : isLoggedIn === false ? 'Login Needed' : 'Not Checked'}
               </div>
               <div className="field-hint">Shared Chrome session</div>
@@ -139,7 +139,7 @@ export function InstagramPage({
             </div>
             <div className="stat-box">
               <div className="stat-label">Publish Format</div>
-              <div className="stat-value" style={{ fontSize: 18 }}>
+              <div className="stat-value tk-9ad26a">
                 {settings.instagramPostType === 'post' ? 'Feed Post' : settings.instagramPostType === 'story' ? 'Story (+ FB)' : 'Reel'}
               </div>
               <div className="field-hint">
@@ -184,46 +184,43 @@ export function InstagramPage({
             </div>
 
             <div className="card-body">
-              <div className="field-group" style={{ marginBottom: 16 }}>
+              <div className="field-group tk-246fef">
                 <div className="field-label">
                   <span>Publication Mode</span>
                   <span className="field-hint">Select how this media will be published to your Instagram profile</span>
                 </div>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 10 }}>
+                <div className="tk-306188">
                   <button
                     type="button"
-                    className={`btn ${settings.instagramPostType !== 'post' && settings.instagramPostType !== 'story' ? 'btn-primary' : 'btn-outline'}`}
+                    className={`tk-f49a45 ${`btn ${settings.instagramPostType !== 'post' && settings.instagramPostType !== 'story' ? 'btn-primary' : 'btn-outline'}`}`}
                     onClick={() => onUpdateSettings({ instagramPostType: 'reel' }, true)}
-                    style={{ padding: '10px 14px', justifyContent: 'flex-start', textAlign: 'left', height: 'auto' }}
                   >
-                    <Film size={16} style={{ flexShrink: 0 }} />
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-                      <span style={{ fontWeight: 600 }}>Reel (Recommended)</span>
-                      <span style={{ fontSize: 11, opacity: 0.85 }}>Full-screen vertical video, Reels tab &amp; audio tools</span>
+                    <Film size={16} className="tk-f8b697" />
+                    <div className="tk-40ae59">
+                      <span className="tk-e0cfe6">Reel (Recommended)</span>
+                      <span className="tk-b26e49">Full-screen vertical video, Reels tab &amp; audio tools</span>
                     </div>
                   </button>
                   <button
                     type="button"
-                    className={`btn ${settings.instagramPostType === 'post' ? 'btn-primary' : 'btn-outline'}`}
+                    className={`tk-f49a45 ${`btn ${settings.instagramPostType === 'post' ? 'btn-primary' : 'btn-outline'}`}`}
                     onClick={() => onUpdateSettings({ instagramPostType: 'post' }, true)}
-                    style={{ padding: '10px 14px', justifyContent: 'flex-start', textAlign: 'left', height: 'auto' }}
                   >
-                    <Instagram size={16} style={{ flexShrink: 0 }} />
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-                      <span style={{ fontWeight: 600 }}>Feed Post</span>
-                      <span style={{ fontSize: 11, opacity: 0.85 }}>Standard feed post for square or landscape media</span>
+                    <Instagram size={16} className="tk-f8b697" />
+                    <div className="tk-40ae59">
+                      <span className="tk-e0cfe6">Feed Post</span>
+                      <span className="tk-b26e49">Standard feed post for square or landscape media</span>
                     </div>
                   </button>
                   <button
                     type="button"
-                    className={`btn ${settings.instagramPostType === 'story' ? 'btn-primary' : 'btn-outline'}`}
+                    className={`tk-f49a45 ${`btn ${settings.instagramPostType === 'story' ? 'btn-primary' : 'btn-outline'}`}`}
                     onClick={() => onUpdateSettings({ instagramPostType: 'story', instagramShareToFacebook: true }, true)}
-                    style={{ padding: '10px 14px', justifyContent: 'flex-start', textAlign: 'left', height: 'auto' }}
                   >
-                    <Instagram size={16} style={{ flexShrink: 0 }} />
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-                      <span style={{ fontWeight: 600 }}>Story (إنستا + فيسبوك)</span>
-                      <span style={{ fontSize: 11, opacity: 0.85 }}>نشر ستوري إنستغرام مع تفعيل زر المشاركة على فيسبوك معاً</span>
+                    <Instagram size={16} className="tk-f8b697" />
+                    <div className="tk-40ae59">
+                      <span className="tk-e0cfe6">Story (إنستا + فيسبوك)</span>
+                      <span className="tk-b26e49">نشر ستوري إنستغرام مع تفعيل زر المشاركة على فيسبوك معاً</span>
                     </div>
                   </button>
                 </div>
@@ -245,7 +242,7 @@ export function InstagramPage({
                   type="file"
                   accept="image/*,video/*"
                   multiple
-                  style={{ display: 'none' }}
+                  className="tk-8251cb"
                   onChange={(e) => {
                     if (e.target.files?.length) onUploadMedia(e.target.files);
                     e.target.value = '';
@@ -346,7 +343,7 @@ export function InstagramPage({
               <div className="friends-settings-grid">
                 <div className="field-group">
                   <label className="field-label" htmlFor="ig-format">
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                    <span className="tk-49c26b">
                       <Instagram size={13} />
                       Post Format
                     </span>
@@ -373,7 +370,7 @@ export function InstagramPage({
 
                 <div className="field-group">
                   <label className="field-label" htmlFor="ig-location">
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                    <span className="tk-49c26b">
                       <MapPin size={13} />
                       Location Tag (optional)
                     </span>
@@ -390,7 +387,7 @@ export function InstagramPage({
 
                 <div className="field-group">
                   <label className="field-label" htmlFor="ig-schedule-time">
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                    <span className="tk-49c26b">
                       <CalendarClock size={13} />
                       Daily Publish Time
                     </span>
@@ -458,26 +455,26 @@ export function InstagramPage({
                 </label>
               </div>
 
-              <div className="card-header" style={{ borderTop: '1px solid var(--border-subtle)', marginTop: 16, paddingTop: 16, paddingLeft: 0, paddingRight: 0 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <div className="card-header tk-9f7296">
+                <div className="tk-a58096">
                   <MessageSquare size={16} />
                   <div>
-                    <h3 className="card-title" style={{ fontSize: 14 }}>First Comment (التعليق الأول)</h3>
+                    <h3 className="card-title tk-92985e">First Comment (التعليق الأول)</h3>
                     <p className="card-desc">Automatically post the first comment immediately after sharing the Reel / Post.</p>
                   </div>
                 </div>
-                <label className="checkbox-row" style={{ margin: 0, cursor: 'pointer' }}>
+                <label className="checkbox-row tk-02aa7d">
                   <input
                     type="checkbox"
                     checked={Boolean(settings.firstCommentEnabled)}
                     onChange={(e) => onUpdateSettings({ firstCommentEnabled: e.target.checked }, true)}
                   />
-                  <span style={{ fontSize: 12.5, fontWeight: 700 }}>Enable</span>
+                  <span className="tk-258fca">Enable</span>
                 </label>
               </div>
 
               {settings.firstCommentEnabled && (
-                <div className="field-group" style={{ marginTop: 10 }}>
+                <div className="field-group tk-66b0f0">
                   <textarea
                     className="textarea"
                     rows={3}

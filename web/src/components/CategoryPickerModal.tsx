@@ -138,58 +138,22 @@ export function CategoryPickerModal({
     <div
       role="dialog"
       aria-modal="true"
-      style={{
-        position: 'fixed',
-        inset: 0,
-        zIndex: 9999,
-        background: 'rgba(0, 0, 0, 0.65)',
-        backdropFilter: 'blur(4px)',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: 16
-      }}
+      className="tk-f48f9a"
       onClick={(e) => {
         if (e.target === e.currentTarget && !saving) onClose();
       }}
     >
       <div
-        className="card"
-        style={{
-          width: '100%',
-          maxWidth: 680,
-          maxHeight: '90vh',
-          display: 'flex',
-          flexDirection: 'column',
-          boxShadow: '0 20px 50px rgba(0, 0, 0, 0.5)',
-          border: '1px solid var(--border-subtle)',
-          borderRadius: 'var(--radius-lg)',
-          overflow: 'hidden'
-        }}
+        className="card tk-e6dbf9"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
         <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            padding: '16px 20px',
-            borderBottom: '1px solid var(--border-subtle)',
-            background: 'var(--bg-surface)'
-          }}
+          className="tk-908484"
         >
           <div>
             <h3
-              style={{
-                margin: 0,
-                fontSize: 16,
-                fontWeight: 700,
-                display: 'flex',
-                alignItems: 'center',
-                gap: 8,
-                color: 'var(--text-primary)'
-              }}
+              className="tk-454442"
             >
               {mode === 'edit' ? (
                 <>
@@ -197,17 +161,13 @@ export function CategoryPickerModal({
                 </>
               ) : (
                 <>
-                  <Plus size={18} style={{ color: 'var(--brand-primary)' }} />
+                  <Plus size={18} className="tk-de7050" />
                   <span>Create Category &amp; Assign Groups (إنشاء تصنيف وتحديد المجموعات)</span>
                 </>
               )}
             </h3>
             <p
-              style={{
-                margin: '4px 0 0',
-                fontSize: 12.5,
-                color: 'var(--text-secondary)'
-              }}
+              className="tk-6c2b65"
             >
               {mode === 'edit'
                 ? 'Rename this category or update which groups are assigned to it directly from the list below.'
@@ -227,19 +187,11 @@ export function CategoryPickerModal({
 
         {/* Body */}
         <div
-          style={{
-            padding: '16px 20px',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 14,
-            overflowY: 'auto',
-            flex: 1
-          }}
+          className="tk-9162b2"
         >
           {error && (
             <div
-              className="banner banner-warn"
-              style={{ padding: '8px 12px', fontSize: 12.5, margin: 0 }}
+              className="banner banner-warn tk-4d2771"
             >
               {error}
             </div>
@@ -248,13 +200,7 @@ export function CategoryPickerModal({
           {/* Category Name Input */}
           <div>
             <label
-              style={{
-                display: 'block',
-                fontSize: 13,
-                fontWeight: 600,
-                marginBottom: 6,
-                color: 'var(--text-primary)'
-              }}
+              className="tk-510285"
             >
               {mode === 'edit'
                 ? 'Category Name (اسم التصنيف بعد التعديل):'
@@ -262,7 +208,7 @@ export function CategoryPickerModal({
             </label>
             <input
               type="text"
-              className="input"
+              className="input tk-9fb53b"
               placeholder="e.g. عقارات، سيارات، تجارة إلكترونية، بيع وشراء..."
               value={catName}
               onChange={(e) => setCatName(e.target.value)}
@@ -270,46 +216,30 @@ export function CategoryPickerModal({
                 if (e.key === 'Enter') void handleSave();
               }}
               disabled={saving}
-              style={{ width: '100%', fontSize: 13.5 }}
               autoFocus
             />
           </div>
 
           {/* Group Picker Section */}
           <div
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              gap: 8,
-              border: '1px solid var(--border-subtle)',
-              borderRadius: 'var(--radius-md)',
-              padding: 12,
-              background: 'var(--bg-surface-subtle)'
-            }}
+            className="tk-54e466"
           >
             <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                flexWrap: 'wrap',
-                gap: 8
-              }}
+              className="tk-fffb6e"
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-primary)' }}>
+              <div className="tk-a58096">
+                <span className="tk-97a90b">
                   Pick Groups from List (تحديد المجموعات لهذا التصنيف):
                 </span>
-                <span className="badge badge-pending" style={{ fontWeight: 700 }}>
+                <span className="badge badge-pending tk-fdec1e">
                   {selectedIds.size} of {targets.length} Selected
                 </span>
               </div>
 
-              <div style={{ display: 'inline-flex', gap: 6 }}>
+              <div className="tk-e5a783">
                 <button
                   type="button"
-                  className="btn btn-sm"
-                  style={{ padding: '3px 8px', fontSize: 12 }}
+                  className="btn btn-sm tk-ac0a32"
                   onClick={handleSelectAllFiltered}
                   disabled={saving}
                 >
@@ -317,8 +247,7 @@ export function CategoryPickerModal({
                 </button>
                 <button
                   type="button"
-                  className="btn btn-sm"
-                  style={{ padding: '3px 8px', fontSize: 12 }}
+                  className="btn btn-sm tk-ac0a32"
                   onClick={handleDeselectAll}
                   disabled={selectedIds.size === 0 || saving}
                 >
@@ -328,26 +257,24 @@ export function CategoryPickerModal({
             </div>
 
             {/* Search & Filter inside the modal */}
-            <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-              <div className="input-wrap" style={{ flex: 1 }}>
+            <div className="tk-a58096">
+              <div className="input-wrap tk-52dcac">
                 <Search size={14} className="input-icon" />
                 <input
                   type="search"
-                  className="input has-icon"
+                  className="input has-icon tk-24d4e8"
                   placeholder="Search groups to filter list..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   disabled={saving}
-                  style={{ fontSize: 12.5 }}
                 />
               </div>
 
               <select
-                className="input"
+                className="input tk-e608ab"
                 value={filterCat}
                 onChange={(e) => setFilterCat(e.target.value)}
                 disabled={saving}
-                style={{ width: 150, fontSize: 12.5, padding: '5px 8px' }}
                 title="Filter by current category"
               >
                 <option value="all">All Existing ({targets.length})</option>
@@ -361,22 +288,11 @@ export function CategoryPickerModal({
 
             {/* Scrollable list of groups */}
             <div
-              style={{
-                maxHeight: 280,
-                overflowY: 'auto',
-                border: '1px solid var(--border-subtle)',
-                borderRadius: 'var(--radius-sm)',
-                background: 'var(--bg-card)'
-              }}
+              className="tk-d7e364"
             >
               {filteredTargets.length === 0 ? (
                 <div
-                  style={{
-                    padding: 24,
-                    textAlign: 'center',
-                    color: 'var(--text-secondary)',
-                    fontSize: 13
-                  }}
+                  className="tk-7c26ad"
                 >
                   No groups match the filter.
                 </div>
@@ -405,11 +321,11 @@ export function CategoryPickerModal({
                         onChange={() => handleToggleGroup(target.id)}
                         onClick={(e) => e.stopPropagation()}
                         disabled={saving}
-                        style={{ cursor: 'pointer', width: 16, height: 16 }}
+                        className="tk-8e5d65"
                         aria-label={`Select ${title}`}
                       />
 
-                      <div style={{ flex: 1, minWidth: 0 }}>
+                      <div className="tk-50933f">
                         <div
                           style={{
                             fontSize: 13,
@@ -423,34 +339,20 @@ export function CategoryPickerModal({
                           {title}
                         </div>
                         <div
-                          style={{
-                            fontSize: 11.5,
-                            color: 'var(--text-secondary)',
-                            whiteSpace: 'nowrap',
-                            overflow: 'hidden',
-                            textOverflow: 'ellipsis'
-                          }}
+                          className="tk-822871"
                         >
                           {target.value}
                         </div>
                       </div>
 
                       <span
-                        className="badge badge-neutral"
-                        style={{ fontSize: 11, padding: '2px 6px' }}
+                        className="badge badge-neutral tk-1c295b"
                       >
                         {target.category || 'عام'}
                       </span>
 
                       <span
-                        className="badge badge-neutral"
-                        style={{
-                          fontSize: 11,
-                          padding: '2px 6px',
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: 4
-                        }}
+                        className="badge badge-neutral tk-a2892c"
                       >
                         <Users size={11} />
                         <span>
@@ -469,20 +371,13 @@ export function CategoryPickerModal({
 
         {/* Footer */}
         <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            padding: '14px 20px',
-            borderTop: '1px solid var(--border-subtle)',
-            background: 'var(--bg-surface)'
-          }}
+          className="tk-612521"
         >
-          <span style={{ fontSize: 12.5, color: 'var(--text-secondary)' }}>
+          <span className="tk-ed3c36">
             {selectedIds.size} group(s) will belong to this category.
           </span>
 
-          <div style={{ display: 'inline-flex', gap: 8 }}>
+          <div className="tk-2c673c">
             <button
               type="button"
               className="btn btn-sm"

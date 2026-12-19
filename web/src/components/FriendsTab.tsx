@@ -247,9 +247,9 @@ export function FriendsTab({
 
           <div className="card-body">
             {editingCount && (
-              <div className="banner banner-info" style={{ gap: 10 }}>
-                <div className="toolbar" style={{ width: '100%', gap: 10 }}>
-                  <div style={{ flex: 1, minWidth: 160 }}>
+              <div className="banner banner-info tk-17caa1">
+                <div className="toolbar tk-90ba39">
+                  <div className="tk-f0f58e">
                     <label className="field-label" htmlFor="manual-friends-count">
                       Current Facebook Friends Count
                     </label>
@@ -264,7 +264,7 @@ export function FriendsTab({
                       onChange={(e) => setManualCountInput(e.target.value)}
                     />
                   </div>
-                  <label className="toggle-chip" style={{ alignSelf: 'flex-end' }}>
+                  <label className="toggle-chip tk-25cd60">
                     <input
                       type="checkbox"
                       checked={resetBaselineOnSave}
@@ -274,8 +274,7 @@ export function FriendsTab({
                   </label>
                   <button
                     type="button"
-                    className="btn btn-sm btn-primary"
-                    style={{ alignSelf: 'flex-end' }}
+                    className="btn btn-sm btn-primary tk-25cd60"
                     onClick={() => void saveManualCount()}
                   >
                     <CheckCircle2 size={14} />
@@ -287,7 +286,7 @@ export function FriendsTab({
 
             <div className="metrics-grid metrics-grid-5">
               <div className="metric-box">
-                <div className="metric-value" style={{ color: 'var(--brand-primary)' }}>
+                <div className="metric-value tk-de7050">
                   {metrics.currentFriendsCount !== null
                     ? metrics.currentFriendsCount.toLocaleString()
                     : 'Not synced'}
@@ -315,13 +314,13 @@ export function FriendsTab({
                 <div className="metric-label">Sent Today ({metrics.todayPctOfLimit}%)</div>
               </div>
               <div className="metric-box">
-                <div className="metric-value" style={{ color: 'var(--success-text)' }}>
+                <div className="metric-value tk-e1fdc7">
                   {metrics.overallAcceptancePct !== null ? `${metrics.overallAcceptancePct}%` : 'N/A'}
                 </div>
                 <div className="metric-label">Acceptance Rate</div>
               </div>
               <div className="metric-box">
-                <div className="metric-value" style={{ fontSize: 15 }}>
+                <div className="metric-value tk-ecd182">
                   {settings.scheduleEnabled ? `Daily ${settings.scheduleTime}` : 'Off'}
                 </div>
                 <div className="metric-label">Auto Schedule</div>
@@ -608,7 +607,7 @@ export function FriendsTab({
               </label>
 
               <div className="schedule-time-pickers">
-                <div className="field" style={{ minWidth: 96 }}>
+                <div className="field tk-a7d796">
                   <label className="field-label" htmlFor="sched-hour">
                     Hour (24h)
                   </label>
@@ -631,7 +630,7 @@ export function FriendsTab({
                   </select>
                 </div>
 
-                <div className="field" style={{ minWidth: 96 }}>
+                <div className="field tk-a7d796">
                   <label className="field-label" htmlFor="sched-minute">
                     Minute
                   </label>
@@ -658,7 +657,7 @@ export function FriendsTab({
 
             {settings.scheduleEnabled && (
               <div className="banner banner-info">
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12.5 }}>
+                <span className="tk-d5317f">
                   <Clock size={14} />
                   <span>
                     Scheduled daily at <strong>{settings.scheduleTime}</strong> ·{' '}
@@ -695,7 +694,7 @@ export function FriendsTab({
                 className={`mode-option ${settings.sourceMode === 'suggestions' ? 'is-active' : ''}`}
                 onClick={() => updateSourceMode('suggestions')}
               >
-                <UserPlus size={18} style={{ flexShrink: 0, marginTop: 2 }} />
+                <UserPlus size={18} className="tk-2c7452" />
                 <div>
                   <div className="mode-option-title">Friend Suggestions</div>
                   <div className="mode-option-desc">People You May Know list on Facebook.</div>
@@ -708,7 +707,7 @@ export function FriendsTab({
                 className={`mode-option ${settings.sourceMode === 'group_members' ? 'is-active' : ''}`}
                 onClick={() => updateSourceMode('group_members')}
               >
-                <Users size={18} style={{ flexShrink: 0, marginTop: 2 }} />
+                <Users size={18} className="tk-2c7452" />
                 <div>
                   <div className="mode-option-title">Group Members</div>
                   <div className="mode-option-desc">Target members inside a joined group.</div>
@@ -721,7 +720,7 @@ export function FriendsTab({
                 className={`mode-option ${settings.sourceMode === 'search' ? 'is-active' : ''}`}
                 onClick={() => updateSourceMode('search')}
               >
-                <Search size={18} style={{ flexShrink: 0, marginTop: 2 }} />
+                <Search size={18} className="tk-2c7452" />
                 <div>
                   <div className="mode-option-title">People Search</div>
                   <div className="mode-option-desc">Search Facebook People by city or interest.</div>
@@ -956,8 +955,8 @@ export function FriendsTab({
             {chartDays.length === 0 ? (
               <div className="empty-state">
                 <TrendingUp size={28} />
-                <div style={{ fontSize: 14, fontWeight: 600 }}>No daily friend analytics recorded yet</div>
-                <span style={{ fontSize: 12.5 }}>
+                <div className="tk-2efcea">No daily friend analytics recorded yet</div>
+                <span className="tk-24d4e8">
                   Sync your current friends count and run Add Friends automation to track daily requests, growth, and rates here.
                 </span>
               </div>
@@ -1073,7 +1072,7 @@ export function FriendsTab({
                 <div className="friends-history-list">
                   {friends.sentHistory.slice(0, 30).map((item) => (
                     <div key={item.id} className="friends-history-row">
-                      <div style={{ minWidth: 0, flex: 1 }}>
+                      <div className="tk-50933f">
                         <div className="group-row-title" dir="auto">
                           {item.name}
                         </div>
@@ -1088,8 +1087,7 @@ export function FriendsTab({
                           href={item.profileUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="btn btn-icon"
-                          style={{ width: 28, height: 28 }}
+                          className="btn btn-icon tk-02b282"
                           title="Open profile"
                         >
                           <ExternalLink size={13} />
@@ -1135,12 +1133,12 @@ export function FriendsTab({
 
             {runtime.safetyAlert && (
               <div className="banner banner-danger">
-                <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, fontWeight: 700 }}>
+                <span className="tk-c896fc">
                   <AlertTriangle size={15} />
                   <span>Auto-Stopped: Facebook Safety Warning</span>
                 </span>
-                <span style={{ fontSize: 12 }}>{runtime.safetyAlert}</span>
-                <span style={{ fontSize: 11.5, opacity: 0.9 }}>
+                <span className="tk-030edf">{runtime.safetyAlert}</span>
+                <span className="tk-289d4c">
                   Give your account a cooldown rest before resuming friend requests.
                 </span>
               </div>
@@ -1148,11 +1146,11 @@ export function FriendsTab({
 
             {effectiveFriendsStatus === 'friends_break' && friendsCountdown > 0 && (
               <div className="banner banner-warn">
-                <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, fontWeight: 600 }}>
+                <span className="tk-bb0618">
                   <Coffee size={15} />
                   <span>Rest break active — resuming in {friendsCountdown}s</span>
                 </span>
-                <span style={{ fontSize: 12 }}>
+                <span className="tk-030edf">
                   Taking a scheduled pause after {settings.breakAfterCount} friend requests.
                 </span>
               </div>
@@ -1160,7 +1158,7 @@ export function FriendsTab({
 
             {(effectiveFriendsStatus === 'adding_friends' || effectiveFriendsStatus === 'friends_wait') && friendsCountdown > 0 && (
               <div className="banner banner-info">
-                <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12.5, fontWeight: 600 }}>
+                <span className="tk-3f67b9">
                   <Clock size={14} />
                   <span>Pacing delay: next request in {friendsCountdown}s</span>
                 </span>
@@ -1168,8 +1166,8 @@ export function FriendsTab({
             )}
 
             <div>
-              <div className="field-label-row" style={{ marginBottom: 6 }}>
-                <span className="field-label" style={{ fontSize: 12 }}>
+              <div className="field-label-row tk-186182">
+                <span className="field-label tk-030edf">
                   {isFriendsRunning
                     ? `Current: ${runtime.currentTargetLabel || runStats.currentCandidate || 'Running…'}`
                     : `Ready: ${settings.targetCountPerRun} requests (${metrics.sentToday}/${settings.dailyLimit} used today)`}
@@ -1185,7 +1183,7 @@ export function FriendsTab({
 
             <div className="metrics-grid">
               <div className="metric-box">
-                <div className="metric-value" style={{ color: 'var(--success-text)' }}>
+                <div className="metric-value tk-e1fdc7">
                   {runStats.sent}
                 </div>
                 <div className="metric-label">Run Sent</div>
@@ -1196,8 +1194,8 @@ export function FriendsTab({
               </div>
             </div>
 
-            <div className="banner banner-info" style={{ fontSize: 12 }}>
-              <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 600 }}>
+            <div className="banner banner-info tk-030edf">
+              <span className="tk-6e34f3">
                 <ShieldCheck size={14} />
                 <span>Safety Guardrails Active</span>
               </span>
@@ -1210,7 +1208,7 @@ export function FriendsTab({
               </span>
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <div className="tk-6597c4">
               {!runtime.browserOpen && !isAdding && (
                 <button
                   type="button"
@@ -1238,12 +1236,11 @@ export function FriendsTab({
                   </span>
                 </button>
               ) : (
-                <div className="toolbar" style={{ gap: 8 }}>
+                <div className="toolbar tk-713f5a">
                   {isPausedFriends ? (
                     <button
                       type="button"
-                      className="btn btn-primary"
-                      style={{ flex: 1 }}
+                      className="btn btn-primary tk-52dcac"
                       onClick={onResume}
                     >
                       <Play size={14} />
@@ -1252,8 +1249,7 @@ export function FriendsTab({
                   ) : (
                     <button
                       type="button"
-                      className="btn"
-                      style={{ flex: 1 }}
+                      className="btn tk-52dcac"
                       onClick={onPause}
                     >
                       <Pause size={14} />
@@ -1262,8 +1258,7 @@ export function FriendsTab({
                   )}
                   <button
                     type="button"
-                    className="btn btn-danger"
-                    style={{ flex: 1 }}
+                    className="btn btn-danger tk-52dcac"
                     onClick={onStop}
                   >
                     <Square size={14} />
@@ -1294,8 +1289,8 @@ export function FriendsTab({
           <div className="card-body">
             <div className="log-feed" aria-live="polite">
               {runtime.logs.length === 0 ? (
-                <div className="empty-state" style={{ padding: '18px 12px' }}>
-                  <span style={{ fontSize: 12.5 }}>No events yet. Sync your friends count or start adding friends.</span>
+                <div className="empty-state tk-459f1b">
+                  <span className="tk-24d4e8">No events yet. Sync your friends count or start adding friends.</span>
                 </div>
               ) : (
                 runtime.logs.slice(0, 40).map((entry) => (

@@ -110,43 +110,27 @@ export function TopBar({
 
   return (
     <header className="topbar">
-      <div className="topbar-inner" style={{ maxWidth: '100%', padding: '8px 20px', flexWrap: 'nowrap', gap: 10, alignItems: 'center', justifyContent: 'space-between' }}>
+      <div className="topbar-inner tk-c295a4">
         {/* Left: Brand Identity & Workspace Switcher */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
+        <div className="tk-46e289">
           <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 8,
-              cursor: 'pointer'
-            }}
+            className="tk-b3bee3"
             onClick={() => onChangeTab('studio')}
             title="Go to Campaign Studio"
           >
             <div
-              style={{
-                width: 34,
-                height: 34,
-                borderRadius: 9,
-                background: 'linear-gradient(135deg, var(--brand-primary) 0%, #1d4ed8 100%)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: '#fff',
-                fontWeight: 800,
-                boxShadow: '0 4px 12px rgba(37, 99, 235, 0.35)'
-              }}
+              className="tk-0e3b47"
             >
               <LayoutGrid size={17} />
             </div>
-            <div style={{ display: 'flex', flexDirection: 'column' }}>
-              <span style={{ fontSize: 14.5, fontWeight: 800, letterSpacing: '-0.02em', color: 'var(--text-primary)', whiteSpace: 'nowrap' }}>
+            <div className="tk-787001">
+              <span className="tk-f917bf">
                 Social Studio
               </span>
             </div>
           </div>
 
-          <div style={{ width: 1, height: 24, background: 'var(--border-subtle)', margin: '0 2px' }} />
+          <div className="tk-a75ccb" />
 
           {/* Workspace Switcher */}
           {workspaces.length > 0 && onSwitchWorkspace && onOpenWorkspaceManager && (
@@ -162,36 +146,14 @@ export function TopBar({
 
         {/* Center: Clean Modern Navigation Tabs */}
         <nav
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 3,
-            background: 'var(--bg-surface-subtle)',
-            padding: 3,
-            borderRadius: 24,
-            border: '1px solid var(--border-subtle)',
-            flexShrink: 1,
-            minWidth: 0,
-            overflowX: 'auto',
-            scrollbarWidth: 'none'
-          }}
+          className="tk-a9f2b9"
           aria-label="Main navigation"
         >
           {/* Facebook */}
           <button
             type="button"
-            className={`top-tab ${isFacebookActive ? 'is-active' : ''}`}
+            className={`tk-68c35a ${`top-tab ${isFacebookActive ? 'is-active' : ''}`}`}
             onClick={() => onChangeTab('studio')}
-            style={{
-              borderRadius: 20,
-              padding: '5px 12px',
-              fontSize: 12,
-              fontWeight: 600,
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 5,
-              whiteSpace: 'nowrap'
-            }}
           >
             <Facebook size={13.5} color={isFacebookActive ? '#fff' : '#1877f2'} />
             <span>Facebook</span>
@@ -213,18 +175,8 @@ export function TopBar({
           {/* Instagram */}
           <button
             type="button"
-            className={`top-tab ${isInstagramActive ? 'is-active' : ''}`}
+            className={`tk-f6656b ${`top-tab ${isInstagramActive ? 'is-active' : ''}`}`}
             onClick={() => onChangeTab('instagram')}
-            style={{
-              borderRadius: 20,
-              padding: '5px 11px',
-              fontSize: 12,
-              fontWeight: 600,
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 5,
-              whiteSpace: 'nowrap'
-            }}
           >
             <Instagram size={13.5} color={isInstagramActive ? '#fff' : '#e1306c'} />
             <span>Instagram</span>
@@ -246,18 +198,8 @@ export function TopBar({
           {/* TikTok */}
           <button
             type="button"
-            className={`top-tab ${activeTab === 'tiktok' ? 'is-active' : ''}`}
+            className={`tk-f6656b ${`top-tab ${activeTab === 'tiktok' ? 'is-active' : ''}`}`}
             onClick={() => onChangeTab('tiktok')}
-            style={{
-              borderRadius: 20,
-              padding: '5px 11px',
-              fontSize: 12,
-              fontWeight: 600,
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 5,
-              whiteSpace: 'nowrap'
-            }}
           >
             <Clapperboard size={13.5} color={activeTab === 'tiktok' ? '#fff' : '#00f2fe'} />
             <span>TikTok</span>
@@ -279,18 +221,8 @@ export function TopBar({
           {/* LinkedIn */}
           <button
             type="button"
-            className={`top-tab ${activeTab === 'linkedin' ? 'is-active' : ''}`}
+            className={`tk-f6656b ${`top-tab ${activeTab === 'linkedin' ? 'is-active' : ''}`}`}
             onClick={() => onChangeTab('linkedin')}
-            style={{
-              borderRadius: 20,
-              padding: '5px 11px',
-              fontSize: 12,
-              fontWeight: 600,
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 5,
-              whiteSpace: 'nowrap'
-            }}
           >
             <Briefcase size={13.5} color={activeTab === 'linkedin' ? '#fff' : '#0a66c2'} />
             <span>LinkedIn</span>
@@ -299,18 +231,8 @@ export function TopBar({
           {/* Snapchat */}
           <button
             type="button"
-            className={`top-tab ${activeTab === 'snapchat' ? 'is-active' : ''}`}
+            className={`tk-f6656b ${`top-tab ${activeTab === 'snapchat' ? 'is-active' : ''}`}`}
             onClick={() => onChangeTab('snapchat')}
-            style={{
-              borderRadius: 20,
-              padding: '5px 11px',
-              fontSize: 12,
-              fontWeight: 600,
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 5,
-              whiteSpace: 'nowrap'
-            }}
           >
             <Ghost size={13.5} color={activeTab === 'snapchat' ? '#fff' : '#eab308'} />
             <span>Snapchat</span>
@@ -319,18 +241,8 @@ export function TopBar({
           {/* WhatsApp */}
           <button
             type="button"
-            className={`top-tab ${activeTab === 'whatsapp' ? 'is-active' : ''}`}
+            className={`tk-f6656b ${`top-tab ${activeTab === 'whatsapp' ? 'is-active' : ''}`}`}
             onClick={() => onChangeTab('whatsapp')}
-            style={{
-              borderRadius: 20,
-              padding: '5px 11px',
-              fontSize: 12,
-              fontWeight: 600,
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 5,
-              whiteSpace: 'nowrap'
-            }}
           >
             <MessageCircle size={13.5} color={activeTab === 'whatsapp' ? '#fff' : '#25D366'} />
             <span>WhatsApp</span>
@@ -339,18 +251,8 @@ export function TopBar({
           {/* External API / Integrations */}
           <button
             type="button"
-            className={`top-tab ${activeTab === 'integrations' ? 'is-active' : ''}`}
+            className={`tk-f6656b ${`top-tab ${activeTab === 'integrations' ? 'is-active' : ''}`}`}
             onClick={() => onChangeTab('integrations')}
-            style={{
-              borderRadius: 20,
-              padding: '5px 11px',
-              fontSize: 12,
-              fontWeight: 600,
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 5,
-              whiteSpace: 'nowrap'
-            }}
           >
             <Webhook size={13.5} color={activeTab === 'integrations' ? '#fff' : '#6366f1'} />
             <span>API / ربط خارجي</span>
@@ -359,18 +261,8 @@ export function TopBar({
           {/* Insta + FB (Multi-Post) */}
           <button
             type="button"
-            className={`top-tab ${isOmniActive ? 'is-active' : ''}`}
+            className={`tk-f6656b ${`top-tab ${isOmniActive ? 'is-active' : ''}`}`}
             onClick={() => onChangeTab('omni')}
-            style={{
-              borderRadius: 20,
-              padding: '5px 11px',
-              fontSize: 12,
-              fontWeight: 600,
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 5,
-              whiteSpace: 'nowrap'
-            }}
           >
             <Share2 size={13.5} />
             <span>Insta + FB</span>
@@ -393,18 +285,8 @@ export function TopBar({
           {/* Analytics */}
           <button
             type="button"
-            className={`top-tab ${activeTab === 'analytics' ? 'is-active' : ''}`}
+            className={`tk-f6656b ${`top-tab ${activeTab === 'analytics' ? 'is-active' : ''}`}`}
             onClick={() => onChangeTab('analytics')}
-            style={{
-              borderRadius: 20,
-              padding: '5px 11px',
-              fontSize: 12,
-              fontWeight: 600,
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 5,
-              whiteSpace: 'nowrap'
-            }}
           >
             <BarChart3 size={13.5} />
             <span>Analytics</span>
@@ -426,18 +308,8 @@ export function TopBar({
           {/* Schedule & Agenda */}
           <button
             type="button"
-            className={`top-tab ${activeTab === 'schedule' ? 'is-active' : ''}`}
+            className={`tk-f6656b ${`top-tab ${activeTab === 'schedule' ? 'is-active' : ''}`}`}
             onClick={() => onChangeTab('schedule')}
-            style={{
-              borderRadius: 20,
-              padding: '5px 11px',
-              fontSize: 12,
-              fontWeight: 600,
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 5,
-              whiteSpace: 'nowrap'
-            }}
           >
             <Calendar size={13.5} />
             <span>الأجندة والمؤقت</span>
@@ -459,18 +331,8 @@ export function TopBar({
           {/* Google Flow AI */}
           <button
             type="button"
-            className={`top-tab ${activeTab === 'flow' ? 'is-active' : ''}`}
+            className={`tk-f6656b ${`top-tab ${activeTab === 'flow' ? 'is-active' : ''}`}`}
             onClick={() => onChangeTab('flow')}
-            style={{
-              borderRadius: 20,
-              padding: '5px 11px',
-              fontSize: 12,
-              fontWeight: 600,
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 5,
-              whiteSpace: 'nowrap'
-            }}
           >
             <Sparkles size={13.5} />
             <span>Flow</span>
@@ -478,7 +340,7 @@ export function TopBar({
         </nav>
 
         {/* Right: Auto-Publisher Widget, Browser Controls, Theme Toggle, Workspace Manager */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
+        <div className="tk-8da1b0">
           {/* Quick Auto-Publish on Due Time Control */}
           <div
             style={{
@@ -504,7 +366,7 @@ export function TopBar({
                 boxShadow: runtime.scheduleEnabled !== false ? '0 0 6px #10b981' : 'none'
               }}
             />
-            <div style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 11.5, fontWeight: 700 }}>
+            <div className="tk-b9a4ef">
               <Timer size={13} color={runtime.scheduleEnabled !== false ? '#10b981' : 'var(--text-secondary)'} />
               <span style={{ color: runtime.scheduleEnabled !== false ? '#10b981' : 'var(--text-secondary)' }}>
                 {runtime.nextScheduledPost ? (
@@ -531,36 +393,33 @@ export function TopBar({
           </div>
 
           {runtime.browserOpen ? (
-            <div style={{ display: 'inline-flex', gap: 4 }}>
+            <div className="tk-18a0ac">
               <button
                 type="button"
-                className="btn btn-sm"
+                className="btn btn-sm tk-95ef1d"
                 onClick={onCheckBrowser}
                 disabled={busyBrowser}
                 title="Refresh browser status"
-                style={{ fontSize: 12, padding: '4px 8px' }}
               >
                 <RefreshCw size={13} />
               </button>
               <button
                 type="button"
-                className="btn btn-sm btn-danger"
+                className="btn btn-sm btn-danger tk-95ef1d"
                 onClick={onCloseBrowser}
                 disabled={busyBrowser}
                 title="Close browser"
-                style={{ fontSize: 12, padding: '4px 8px' }}
               >
                 <Power size={13} />
               </button>
             </div>
           ) : (
-            <div style={{ display: 'inline-flex', gap: 6 }}>
+            <div className="tk-e5a783">
               <button
                 type="button"
-                className="btn btn-sm btn-primary"
+                className="btn btn-sm btn-primary tk-2832cc"
                 onClick={onLaunchBrowser}
                 disabled={busyBrowser}
-                style={{ fontSize: 12, padding: '5px 12px' }}
               >
                 <Globe size={13} />
                 <span>{busyBrowser ? 'Opening…' : 'Open Browser'}</span>
@@ -568,11 +427,10 @@ export function TopBar({
               {onUnlockBrowser && (
                 <button
                   type="button"
-                  className="btn btn-sm btn-ghost"
+                  className="btn btn-sm btn-ghost tk-399819"
                   onClick={onUnlockBrowser}
                   disabled={busyBrowser}
                   title="Unlock browser profile"
-                  style={{ fontSize: 12, padding: '5px 8px' }}
                 >
                   <Unlock size={13} />
                 </button>
@@ -584,18 +442,9 @@ export function TopBar({
           {onTogglePower && (
             <button
               type="button"
-              className={`btn btn-sm ${powerOn ? 'btn-danger' : 'btn-primary'}`}
+              className={`tk-009c32 ${`btn btn-sm ${powerOn ? 'btn-danger' : 'btn-primary'}`}`}
               onClick={onTogglePower}
               title={powerOn ? 'إيقاف تشغيل البرنامج (OFF)' : 'تشغيل البرنامج (ON)'}
-              style={{
-                borderRadius: 20,
-                padding: '5px 12px',
-                fontWeight: 700,
-                fontSize: 12,
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 5
-              }}
             >
               <Power size={13.5} />
               <span>{powerOn ? 'OFF' : 'ON'}</span>
@@ -631,23 +480,12 @@ export function TopBar({
       {/* Sub-navigation for Facebook Tools (Groups, Friends Growth, Auto-Comments) */}
       {isFacebookActive && (
         <div
-          style={{
-            background: 'var(--bg-surface-subtle)',
-            borderTop: '1px solid var(--border-subtle)',
-            padding: '6px 20px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: 10,
-            overflowX: 'auto',
-            scrollbarWidth: 'none'
-          }}
+          className="tk-0ffda8"
         >
           <button
             type="button"
-            className={`btn btn-sm ${activeTab === 'studio' || activeTab === 'groups' ? 'btn-primary' : 'btn-ghost'}`}
+            className={`tk-d34670 ${`btn btn-sm ${activeTab === 'studio' || activeTab === 'groups' ? 'btn-primary' : 'btn-ghost'}`}`}
             onClick={() => onChangeTab('studio')}
-            style={{ fontSize: 12.5, whiteSpace: 'nowrap' }}
           >
             <LayoutGrid size={13} />
             <span>نشر المجموعات (Campaign Studio) ({groupsCount})</span>
@@ -655,9 +493,8 @@ export function TopBar({
 
           <button
             type="button"
-            className={`btn btn-sm ${activeTab === 'marketplace' ? 'btn-primary' : 'btn-ghost'}`}
+            className={`tk-d34670 ${`btn btn-sm ${activeTab === 'marketplace' ? 'btn-primary' : 'btn-ghost'}`}`}
             onClick={() => onChangeTab('marketplace')}
-            style={{ fontSize: 12.5, whiteSpace: 'nowrap' }}
           >
             <Store size={13} />
             <span>ماركتبليس الجزائر (Marketplace 58)</span>
@@ -665,9 +502,8 @@ export function TopBar({
 
           <button
             type="button"
-            className={`btn btn-sm ${activeTab === 'friends' ? 'btn-primary' : 'btn-ghost'}`}
+            className={`tk-d34670 ${`btn btn-sm ${activeTab === 'friends' ? 'btn-primary' : 'btn-ghost'}`}`}
             onClick={() => onChangeTab('friends')}
-            style={{ fontSize: 12.5, whiteSpace: 'nowrap' }}
           >
             <UserPlus size={13} />
             <span>Add Friends Automation (إضافة الأصدقاء) ({friendsBadge})</span>
@@ -675,9 +511,8 @@ export function TopBar({
 
           <button
             type="button"
-            className={`btn btn-sm ${activeTab === 'comments' ? 'btn-primary' : 'btn-ghost'}`}
+            className={`tk-d34670 ${`btn btn-sm ${activeTab === 'comments' ? 'btn-primary' : 'btn-ghost'}`}`}
             onClick={() => onChangeTab('comments')}
-            style={{ fontSize: 12.5, whiteSpace: 'nowrap' }}
           >
             <MessageSquare size={13} />
             <span>Auto Comments Automation (التعليقات التلقائية) ({commentsBadge})</span>
@@ -685,9 +520,8 @@ export function TopBar({
 
           <button
             type="button"
-            className={`btn btn-sm ${activeTab === 'messaging' ? 'btn-primary' : 'btn-ghost'}`}
+            className={`tk-d34670 ${`btn btn-sm ${activeTab === 'messaging' ? 'btn-primary' : 'btn-ghost'}`}`}
             onClick={() => onChangeTab('messaging')}
-            style={{ fontSize: 12.5, whiteSpace: 'nowrap' }}
           >
             <Send size={13} />
             <span>قسم المراسلة وإضافة الأصدقاء</span>
@@ -697,24 +531,12 @@ export function TopBar({
 
       {isInstagramActive && (
         <div
-          className="fb-subnav"
-          style={{
-            background: 'var(--bg-surface-subtle)',
-            borderTop: '1px solid var(--border-subtle)',
-            padding: '6px 20px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: 10,
-            overflowX: 'auto',
-            scrollbarWidth: 'none'
-          }}
+          className="fb-subnav tk-0ffda8"
         >
           <button
             type="button"
-            className={`btn btn-sm ${activeTab === 'instagram' ? 'btn-primary' : 'btn-ghost'}`}
+            className={`tk-d34670 ${`btn btn-sm ${activeTab === 'instagram' ? 'btn-primary' : 'btn-ghost'}`}`}
             onClick={() => onChangeTab('instagram')}
-            style={{ fontSize: 12.5, whiteSpace: 'nowrap' }}
           >
             <Instagram size={13} />
             <span>نشر الريلز والمنشورات (Reels &amp; Posts)</span>
@@ -722,9 +544,8 @@ export function TopBar({
 
           <button
             type="button"
-            className={`btn btn-sm ${activeTab === 'instagram_comments' ? 'btn-primary' : 'btn-ghost'}`}
+            className={`tk-d34670 ${`btn btn-sm ${activeTab === 'instagram_comments' ? 'btn-primary' : 'btn-ghost'}`}`}
             onClick={() => onChangeTab('instagram_comments')}
-            style={{ fontSize: 12.5, whiteSpace: 'nowrap' }}
           >
             <MessageSquare size={13} />
             <span>التعليقات التلقائية + n8n (Auto Comments)</span>
@@ -732,9 +553,8 @@ export function TopBar({
 
           <button
             type="button"
-            className={`btn btn-sm ${activeTab === 'instagram_outreach' ? 'btn-primary' : 'btn-ghost'}`}
+            className={`tk-d34670 ${`btn btn-sm ${activeTab === 'instagram_outreach' ? 'btn-primary' : 'btn-ghost'}`}`}
             onClick={() => onChangeTab('instagram_outreach')}
-            style={{ fontSize: 12.5, whiteSpace: 'nowrap' }}
           >
             <Send size={13} />
             <span>قسم المراسلة والمتابعة (DM &amp; Follow)</span>

@@ -343,7 +343,7 @@ export function GroupManager({
   }, [targets, activeCategoryFilter, tab, search, sortBy]);
 
   return (
-    <section className="card" style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
+    <section className="card tk-de1c05">
       {/* Card Header */}
       <div className="card-header">
         <div className="card-title-group">
@@ -355,14 +355,13 @@ export function GroupManager({
             </p>
           </div>
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+        <div className="tk-96dc8f">
           <span className="badge badge-pending">
             {selectedCount} of {targets.length} selected
           </span>
           {selectedMembersSum > 0 && (
             <span
-              className="badge badge-neutral"
-              style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontWeight: 600 }}
+              className="badge badge-neutral tk-ebee12"
             >
               <Users size={12} />
               <span>{selectedMembersSum.toLocaleString()} total members</span>
@@ -371,60 +370,32 @@ export function GroupManager({
         </div>
       </div>
 
-      <div className="card-body" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+      <div className="card-body tk-31b022">
         {/* 1. UNIFIED SENDING & CAMPAIGN DISPATCH DECK */}
         <div
-          style={{
-            background: 'linear-gradient(135deg, rgba(37, 99, 235, 0.08) 0%, rgba(30, 41, 59, 0.6) 100%)',
-            border: '1px solid rgba(59, 130, 246, 0.35)',
-            borderRadius: 'var(--radius-md)',
-            padding: '14px 16px',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 12
-          }}
+          className="tk-3591a1"
         >
           <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: 12,
-              flexWrap: 'wrap'
-            }}
+            className="tk-178421"
           >
             <div>
               <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 8,
-                  fontSize: 14.5,
-                  fontWeight: 700,
-                  color: 'var(--brand-primary)'
-                }}
+                className="tk-0bca96"
               >
                 <Send size={16} />
                 <span>Campaign Publishing &amp; 1-Click Send (الإرسال والنشر الفوري)</span>
               </div>
-              <p style={{ margin: '3px 0 0', fontSize: 12.5, color: 'var(--text-secondary)' }}>
+              <p className="tk-063901">
                 Send directly to any category in 1 click, or start campaign on your selected groups without leaving this page.
               </p>
             </div>
 
             {/* Main Action Buttons */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+            <div className="tk-96dc8f">
               {isCampaignRunning ? (
                 <>
                   <div
-                    className="badge badge-posted"
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: 6,
-                      padding: '6px 12px',
-                      fontSize: 12.5
-                    }}
+                    className="badge badge-posted tk-65e294"
                   >
                     <RefreshCw size={12} className="spin" />
                     <span>
@@ -434,9 +405,8 @@ export function GroupManager({
                   {onPauseCampaign && (
                     <button
                       type="button"
-                      className="btn btn-sm btn-warn"
+                      className="btn btn-sm btn-warn tk-24d4e8"
                       onClick={onPauseCampaign}
-                      style={{ fontSize: 12.5 }}
                     >
                       Pause Campaign (إيقاف مؤقت)
                     </button>
@@ -444,9 +414,8 @@ export function GroupManager({
                   {onStopCampaign && (
                     <button
                       type="button"
-                      className="btn btn-sm btn-danger"
+                      className="btn btn-sm btn-danger tk-24d4e8"
                       onClick={onStopCampaign}
-                      style={{ fontSize: 12.5 }}
                     >
                       Stop Campaign (إيقاف)
                     </button>
@@ -455,23 +424,15 @@ export function GroupManager({
               ) : isCampaignPaused ? (
                 <>
                   <div
-                    className="badge badge-approval"
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: 6,
-                      padding: '6px 12px',
-                      fontSize: 12.5
-                    }}
+                    className="badge badge-approval tk-65e294"
                   >
                     <span>Campaign Paused</span>
                   </div>
                   {onResumeCampaign && (
                     <button
                       type="button"
-                      className="btn btn-sm btn-primary"
+                      className="btn btn-sm btn-primary tk-24d4e8"
                       onClick={onResumeCampaign}
-                      style={{ fontSize: 12.5 }}
                     >
                       <Play size={13} />
                       <span>Resume Campaign (استئناف)</span>
@@ -480,9 +441,8 @@ export function GroupManager({
                   {onStopCampaign && (
                     <button
                       type="button"
-                      className="btn btn-sm btn-danger"
+                      className="btn btn-sm btn-danger tk-24d4e8"
                       onClick={onStopCampaign}
-                      style={{ fontSize: 12.5 }}
                     >
                       Stop (إيقاف)
                     </button>
@@ -492,25 +452,12 @@ export function GroupManager({
                 onStartCampaign && (
                   <button
                     type="button"
-                    className="btn btn-primary"
+                    className="btn btn-primary tk-1cf078"
                     disabled={selectedCount === 0 || busyCampaign}
                     onClick={onStartCampaign}
-                    style={{
-                      padding: '8px 16px',
-                      fontSize: 13,
-                      fontWeight: 700,
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      gap: 8,
-                      maxWidth: '100%',
-                      whiteSpace: 'normal',
-                      textAlign: 'center',
-                      boxShadow: '0 4px 14px rgba(37, 99, 235, 0.4)'
-                    }}
                     title="بدء نشر الحملة على المجموعات المحددة حالياً مباشرة"
                   >
-                    <Send size={15} style={{ flexShrink: 0 }} />
+                    <Send size={15} className="tk-f8b697" />
                     <span>Start Campaign on Selected ({selectedCount}) (بدء النشر على المحدد)</span>
                   </button>
                 )
@@ -521,35 +468,20 @@ export function GroupManager({
           {/* 1-Click Category Send Strip */}
           {onStartCategoryCampaign && (
             <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: 10,
-                flexWrap: 'wrap',
-                paddingTop: 8,
-                borderTop: '1px solid rgba(255, 255, 255, 0.08)'
-              }}
+              className="tk-5c3a95"
             >
               <label
-                style={{
-                  fontSize: 12.5,
-                  fontWeight: 600,
-                  color: 'var(--text-primary)',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 6
-                }}
+                className="tk-3f18f3"
               >
-                <Tag size={13} style={{ color: 'var(--brand-primary)' }} />
+                <Tag size={13} className="tk-de7050" />
                 <span>1-Click Category Send (الإرسال حسب الفئة بنقرة واحدة):</span>
               </label>
 
               <select
-                className="input"
+                className="input tk-96f5b4"
                 value={effectiveInstantCategory}
                 onChange={(e) => setInstantSendCategory(e.target.value)}
                 disabled={busyCampaign}
-                style={{ minWidth: 190, padding: '5px 10px', fontSize: 13 }}
               >
                 {allCategoriesList.map((cat) => (
                   <option key={cat} value={cat}>
@@ -560,24 +492,12 @@ export function GroupManager({
 
               <button
                 type="button"
-                className="btn btn-sm btn-primary"
+                className="btn btn-sm btn-primary tk-678e97"
                 disabled={busyCampaign || (categoryCounts[effectiveInstantCategory] || 0) === 0}
                 onClick={() => onStartCategoryCampaign(effectiveInstantCategory)}
-                style={{
-                  padding: '6px 14px',
-                  fontSize: 12.5,
-                  fontWeight: 600,
-                  maxWidth: '100%',
-                  whiteSpace: 'normal',
-                  textAlign: 'center',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: 6
-                }}
                 title={`نشر فوري لكافة مجموعات فئة "${effectiveInstantCategory}" بنقرة واحدة دون الحاجة لتحديدها يدوياً`}
               >
-                <Send size={13} style={{ flexShrink: 0 }} />
+                <Send size={13} className="tk-f8b697" />
                 <span>Send to This Category in 1-Click (إرسال فوري لفئة &quot;{effectiveInstantCategory}&quot;)</span>
               </button>
             </div>
@@ -586,42 +506,27 @@ export function GroupManager({
 
         {/* 2. CATEGORIES HUB & SELECT-ALL-IN-CATEGORY FEATURE */}
         <div
-          style={{
-            background: 'var(--bg-surface-subtle)',
-            border: '1px solid var(--border-subtle)',
-            borderRadius: 'var(--radius-md)',
-            padding: '12px 14px',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 10
-          }}
+          className="tk-0b5a7b"
         >
           {/* Header & Add Category Button */}
           <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: 10,
-              flexWrap: 'wrap'
-            }}
+            className="tk-eec59b"
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <Layers size={16} style={{ color: 'var(--brand-primary)' }} />
-              <span style={{ fontWeight: 700, fontSize: 13.5, color: 'var(--text-primary)' }}>
+            <div className="tk-a58096">
+              <Layers size={16} className="tk-de7050" />
+              <span className="tk-f2a650">
                 Group Categories (فئات المجموعات - CATEGORIES)
               </span>
-              <span className="badge badge-neutral" style={{ fontSize: 11.5 }}>
+              <span className="badge badge-neutral tk-792340">
                 {allCategoriesList.length} Categories
               </span>
             </div>
 
             <button
               type="button"
-              className="btn btn-sm btn-primary"
+              className="btn btn-sm btn-primary tk-52e023"
               onClick={handleOpenCreateCategoryModal}
               disabled={busyCampaign}
-              style={{ fontSize: 12.5, padding: '5px 12px' }}
               title="Create a new category and pick groups to assign directly"
             >
               <Plus size={13} />
@@ -630,17 +535,16 @@ export function GroupManager({
           </div>
 
           {/* Category Pills Bar */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-            <span style={{ fontSize: 12, color: 'var(--text-secondary)', fontWeight: 600 }}>
+          <div className="tk-96dc8f">
+            <span className="tk-cd5ae2">
               Filter / Actions:
             </span>
 
             {/* All Groups Pill */}
             <button
               type="button"
-              className={`filter-tab ${activeCategoryFilter === 'all' ? 'is-active' : ''}`}
+              className={`tk-98a896 ${`filter-tab ${activeCategoryFilter === 'all' ? 'is-active' : ''}`}`}
               onClick={() => setActiveCategoryFilter('all')}
-              style={{ borderRadius: 20, padding: '4px 12px', fontSize: 12.5 }}
             >
               All Groups ({targets.length})
             </button>
@@ -754,31 +658,20 @@ export function GroupManager({
           {/* ACTIVE CATEGORY ACTION BAR (SELECT ALL IN CATEGORY & DELETE ALL IN CATEGORY) */}
           {activeCategoryFilter !== 'all' && (
             <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                padding: '8px 12px',
-                background: 'rgba(37, 99, 235, 0.08)',
-                border: '1px solid rgba(59, 130, 246, 0.25)',
-                borderRadius: 'var(--radius-sm)',
-                flexWrap: 'wrap',
-                gap: 8
-              }}
+              className="tk-7717b4"
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-primary)' }}>
+              <div className="tk-a58096">
+                <span className="tk-97a90b">
                   Active Category Filter: &quot;{activeCategoryFilter}&quot; ({categoryCounts[activeCategoryFilter] || 0} groups)
                 </span>
               </div>
 
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+              <div className="tk-140bd6">
                 <button
                   type="button"
-                  className="btn btn-sm btn-primary"
+                  className="btn btn-sm btn-primary tk-435129"
                   onClick={() => handleToggleSelectAllInCategory(activeCategoryFilter, true)}
                   disabled={busyCampaign || (categoryCounts[activeCategoryFilter] || 0) === 0}
-                  style={{ fontSize: 12, padding: '4px 10px' }}
                   title={`تحديد كافة مجموعات فئة "${activeCategoryFilter}"`}
                 >
                   <SquareCheck size={13} />
@@ -787,10 +680,9 @@ export function GroupManager({
 
                 <button
                   type="button"
-                  className="btn btn-sm"
+                  className="btn btn-sm tk-435129"
                   onClick={() => handleToggleSelectAllInCategory(activeCategoryFilter, false)}
                   disabled={busyCampaign || (categoryCounts[activeCategoryFilter] || 0) === 0}
-                  style={{ fontSize: 12, padding: '4px 10px' }}
                   title={`إلغاء تحديد مجموعات فئة "${activeCategoryFilter}"`}
                 >
                   <Square size={13} />
@@ -799,19 +691,17 @@ export function GroupManager({
 
                 {onRemoveCategoryGroups && (categoryCounts[activeCategoryFilter] || 0) > 0 && (
                   confirmDeleteCatGroups ? (
-                    <div style={{ display: 'inline-flex', gap: 4 }}>
+                    <div className="tk-18a0ac">
                       <button
                         type="button"
-                        className="btn btn-sm btn-danger"
-                        style={{ fontSize: 12, padding: '4px 10px' }}
+                        className="btn btn-sm btn-danger tk-435129"
                         onClick={handleDeleteCategoryGroups}
                       >
                         Confirm Delete All
                       </button>
                       <button
                         type="button"
-                        className="btn btn-sm"
-                        style={{ fontSize: 12, padding: '4px 8px' }}
+                        className="btn btn-sm tk-95ef1d"
                         onClick={() => setConfirmDeleteCatGroups(false)}
                       >
                         Cancel
@@ -820,8 +710,7 @@ export function GroupManager({
                   ) : (
                     <button
                       type="button"
-                      className="btn btn-sm btn-danger"
-                      style={{ fontSize: 12, padding: '4px 10px' }}
+                      className="btn btn-sm btn-danger tk-435129"
                       onClick={() => setConfirmDeleteCatGroups(true)}
                     >
                       <Trash2 size={12} />
@@ -835,20 +724,13 @@ export function GroupManager({
 
           {/* MULTI-CATEGORY CHECKBOX SELECTOR: SELECT BY CATEGORIES BEFORE PUBLISHING */}
           <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 12,
-              paddingTop: 8,
-              borderTop: '1px solid var(--border-subtle)',
-              flexWrap: 'wrap'
-            }}
+            className="tk-5b27eb"
           >
-            <span style={{ fontSize: 12.5, fontWeight: 700, color: 'var(--text-primary)' }}>
+            <span className="tk-0d83c0">
               Select by Categories Before Publishing (تحديد المجموعات حسب الفئات):
             </span>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+            <div className="tk-b0c88e">
               {allCategoriesList.map((cat) => {
                 const count = categoryCounts[cat] || 0;
                 const isChecked = selectedCategoriesForPublish.includes(cat);
@@ -871,10 +753,10 @@ export function GroupManager({
                       checked={isChecked}
                       onChange={(e) => void handleCategoryCheckboxChange(cat, e.target.checked)}
                       disabled={busyCampaign}
-                      style={{ cursor: 'pointer', width: 15, height: 15 }}
+                      className="tk-33a964"
                     />
                     <span>{cat}</span>
-                    <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>({count})</span>
+                    <span className="tk-3c3f4f">({count})</span>
                   </label>
                 );
               })}
@@ -885,59 +767,43 @@ export function GroupManager({
         {/* 3. INLINE AUTO-DISCOVER & JOIN PANEL */}
         {onTriggerAutoDiscover && (
           <div
-            style={{
-              background: 'var(--bg-surface-subtle)',
-              border: '1px solid var(--border-subtle)',
-              borderRadius: 'var(--radius-md)',
-              padding: '12px 14px',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: 10
-            }}
+            className="tk-0b5a7b"
           >
             <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: 10,
-                flexWrap: 'wrap'
-              }}
+              className="tk-eec59b"
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <Compass size={16} style={{ color: 'var(--brand-primary)' }} />
-                <span style={{ fontWeight: 600, fontSize: 13.5 }}>
+              <div className="tk-a58096">
+                <Compass size={16} className="tk-de7050" />
+                <span className="tk-fb3997">
                   البحث والاستكشاف التلقائي للمجموعات (Auto-Discover &amp; Join)
                 </span>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+              <div className="tk-013fe7">
                 <button
                   type="button"
-                  className={`btn btn-sm ${inlineMode === 'keyword' ? 'btn-primary' : ''}`}
+                  className={`tk-435129 ${`btn btn-sm ${inlineMode === 'keyword' ? 'btn-primary' : ''}`}`}
                   onClick={() => setInlineMode('keyword')}
                   disabled={busyCampaign || discoveringGroups}
-                  style={{ fontSize: 12, padding: '4px 10px' }}
                 >
                   بحث بالكلمة المفتاحية (Keyword)
                 </button>
                 <button
                   type="button"
-                  className={`btn btn-sm ${inlineMode === 'discover' ? 'btn-primary' : ''}`}
+                  className={`tk-435129 ${`btn btn-sm ${inlineMode === 'discover' ? 'btn-primary' : ''}`}`}
                   onClick={() => setInlineMode('discover')}
                   disabled={busyCampaign || discoveringGroups}
-                  style={{ fontSize: 12, padding: '4px 10px' }}
                 >
                   استكشاف فيسبوك (Discover Feed)
                 </button>
               </div>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+            <div className="tk-9a7484">
               {inlineMode === 'keyword' ? (
-                <div style={{ flex: '1 1 240px', position: 'relative' }}>
+                <div className="tk-65dd87">
                   <input
                     type="text"
-                    className="input"
+                    className="input tk-2bbde9"
                     placeholder="أدخل كلمة البحث (مثل: عقارات، سيارات، تجارة، بيع وشراء…)"
                     value={inlineKeyword}
                     onChange={(e) => setInlineKeyword(e.target.value)}
@@ -945,25 +811,23 @@ export function GroupManager({
                     onKeyDown={(e) => {
                       if (e.key === 'Enter') void handleInlineSubmit();
                     }}
-                    style={{ width: '100%', fontSize: 13 }}
                   />
                 </div>
               ) : (
-                <div style={{ flex: '1 1 240px', fontSize: 12.5, color: 'var(--text-secondary)' }}>
+                <div className="tk-74bc23">
                   سيقوم النظام بالدخول إلى قسم استكشاف المجموعات المقترحة على فيسبوك تلقائياً واستخراجها.
                 </div>
               )}
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                <label style={{ fontSize: 12, color: 'var(--text-secondary)', whiteSpace: 'nowrap' }}>
+              <div className="tk-013fe7">
+                <label className="tk-424504">
                   فئة المكتشفة:
                 </label>
                 <select
-                  className="input"
+                  className="input tk-b887aa"
                   value={inlineCategory}
                   onChange={(e) => setInlineCategory(e.target.value)}
                   disabled={busyCampaign || discoveringGroups}
-                  style={{ width: 110, padding: '4px 8px', fontSize: 12.5 }}
                 >
                   {allCategoriesList.map((cat) => (
                     <option key={cat} value={cat}>
@@ -973,16 +837,15 @@ export function GroupManager({
                 </select>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                <label style={{ fontSize: 12, color: 'var(--text-secondary)', whiteSpace: 'nowrap' }}>
+              <div className="tk-013fe7">
+                <label className="tk-424504">
                   العدد:
                 </label>
                 <select
-                  className="input"
+                  className="input tk-96f100"
                   value={inlineMaxGroups}
                   onChange={(e) => setInlineMaxGroups(Number(e.target.value))}
                   disabled={busyCampaign || discoveringGroups}
-                  style={{ width: 70, padding: '4px 8px', fontSize: 12.5 }}
                 >
                   <option value={5}>5</option>
                   <option value={10}>10</option>
@@ -993,14 +856,7 @@ export function GroupManager({
               </div>
 
               <label
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 6,
-                  fontSize: 12.5,
-                  cursor: 'pointer',
-                  userSelect: 'none'
-                }}
+                className="tk-432def"
               >
                 <input
                   type="checkbox"
@@ -1013,14 +869,13 @@ export function GroupManager({
 
               <button
                 type="button"
-                className="btn btn-primary btn-sm"
+                className="btn btn-primary btn-sm tk-dde153"
                 disabled={
                   busyCampaign ||
                   discoveringGroups ||
                   (inlineMode === 'keyword' && !inlineKeyword.trim())
                 }
                 onClick={() => void handleInlineSubmit()}
-                style={{ whiteSpace: 'nowrap', padding: '6px 14px' }}
               >
                 {discoveringGroups ? (
                   <>
@@ -1039,7 +894,7 @@ export function GroupManager({
         )}
 
         {/* 4. ACTIONS & MANAGEMENT TOOLBAR */}
-        <div className="toolbar" style={{ flexWrap: 'wrap', gap: 8 }}>
+        <div className="toolbar tk-34b303">
           <div className="toolbar-group">
             {onOpenAutoDiscoverModal && (
               <button
@@ -1132,8 +987,8 @@ export function GroupManager({
         </div>
 
         {/* 5. SEARCH, SORT, BATCH CATEGORY ASSIGN & BATCH DELETE */}
-        <div className="toolbar" style={{ flexWrap: 'wrap', gap: 8 }}>
-          <div className="input-wrap" style={{ flex: '1 1 220px' }}>
+        <div className="toolbar tk-34b303">
+          <div className="input-wrap tk-f4841e">
             <Search size={15} className="input-icon" />
             <input
               type="search"
@@ -1145,11 +1000,11 @@ export function GroupManager({
           </div>
 
           {/* Sort selector */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-              <ArrowDownUp size={14} style={{ color: 'var(--text-secondary)' }} />
+          <div className="tk-96dc8f">
+            <div className="tk-57e084">
+              <ArrowDownUp size={14} className="tk-a94124" />
               <select
-                className="input"
+                className="input tk-e6d2c4"
                 value={sortBy}
                 onChange={(e) => {
                   const val = e.target.value as SortOption;
@@ -1160,7 +1015,6 @@ export function GroupManager({
                     onSortTargets('asc');
                   }
                 }}
-                style={{ padding: '6px 10px', fontSize: 12.5 }}
                 title="ترتيب المجموعات (Sort groups)"
               >
                 <option value="members_desc">حسب الأعضاء: من الأكبر للأصغر</option>
@@ -1213,27 +1067,16 @@ export function GroupManager({
         {/* 6. BATCH SELECTION ACTION STRIP (Create Category from Selected, Assign, Bulk Delete) */}
         {selectedCount > 0 && (
           <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              padding: '8px 12px',
-              background: 'rgba(37, 99, 235, 0.08)',
-              border: '1px solid rgba(59, 130, 246, 0.25)',
-              borderRadius: 'var(--radius-sm)',
-              flexWrap: 'wrap',
-              gap: 8
-            }}
+            className="tk-7717b4"
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <span className="badge badge-pending" style={{ fontWeight: 700 }}>
+            <div className="tk-a58096">
+              <span className="badge badge-pending tk-fdec1e">
                 {selectedCount} Selected
               </span>
               <button
                 type="button"
-                className="btn btn-sm btn-primary"
+                className="btn btn-sm btn-primary tk-435129"
                 onClick={handleCreateCategoryFromSelected}
-                style={{ fontSize: 12, padding: '4px 10px' }}
                 title="Create a new category containing these selected groups"
               >
                 <Plus size={12} />
@@ -1241,19 +1084,18 @@ export function GroupManager({
               </button>
             </div>
 
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+            <div className="tk-140bd6">
               {onBatchSetCategory && (
-                <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                  <span style={{ fontSize: 12, color: 'var(--text-secondary)' }}>Assign to:</span>
+                <div className="tk-57e084">
+                  <span className="tk-c266c2">Assign to:</span>
                   <select
-                    className="input"
+                    className="input tk-ac0a32"
                     value={batchAssignTargetCategory}
                     onChange={(e) => {
                       const val = e.target.value;
                       setBatchAssignTargetCategory(val);
                       if (val) void handleBatchAssignCategory(val);
                     }}
-                    style={{ fontSize: 12, padding: '3px 8px' }}
                   >
                     <option value="">Choose category...</option>
                     {allCategoriesList.map((c) => (
@@ -1267,19 +1109,17 @@ export function GroupManager({
 
               {onBatchRemoveTargets && (
                 confirmDeleteBatch ? (
-                  <div style={{ display: 'inline-flex', gap: 4 }}>
+                  <div className="tk-18a0ac">
                     <button
                       type="button"
-                      className="btn btn-sm btn-danger"
-                      style={{ fontSize: 12, padding: '3px 8px' }}
+                      className="btn btn-sm btn-danger tk-ac0a32"
                       onClick={handleBatchDeleteSelected}
                     >
                       Confirm Delete
                     </button>
                     <button
                       type="button"
-                      className="btn btn-sm"
-                      style={{ fontSize: 12, padding: '3px 8px' }}
+                      className="btn btn-sm tk-ac0a32"
                       onClick={() => setConfirmDeleteBatch(false)}
                     >
                       Cancel
@@ -1288,8 +1128,7 @@ export function GroupManager({
                 ) : (
                   <button
                     type="button"
-                    className="btn btn-sm btn-danger"
-                    style={{ fontSize: 12, padding: '3px 8px' }}
+                    className="btn btn-sm btn-danger tk-ac0a32"
                     onClick={() => setConfirmDeleteBatch(true)}
                   >
                     <Trash2 size={12} />
@@ -1305,10 +1144,10 @@ export function GroupManager({
         {processedTargets.length === 0 ? (
           <div className="empty-state">
             <Users size={28} />
-            <div style={{ fontWeight: 600, color: 'var(--text-primary)' }}>
+            <div className="tk-0e8de0">
               {targets.length === 0 ? 'No groups loaded yet' : 'No groups match this filter'}
             </div>
-            <div style={{ fontSize: 12.5, maxWidth: 360 }}>
+            <div className="tk-136092">
               {targets.length === 0
                 ? 'Click "Import Joined Groups" after logging in, or search with Auto-Discover to add groups.'
                 : 'Try clearing the search box or selecting another category filter.'}
@@ -1340,13 +1179,7 @@ export function GroupManager({
                 <div className="group-row" key={target.id}>
                   {/* Row index */}
                   <span
-                    style={{
-                      fontSize: 11,
-                      color: 'var(--text-muted)',
-                      minWidth: 26,
-                      textAlign: 'right',
-                      fontFamily: 'monospace'
-                    }}
+                    className="tk-94e30a"
                   >
                     #{idx + 1}
                   </span>
@@ -1363,9 +1196,8 @@ export function GroupManager({
 
                   {/* Title and details */}
                   <div
-                    className="group-row-info"
+                    className="group-row-info tk-62113f"
                     onClick={() => !busyCampaign && onToggleTarget(target.id, !target.selected)}
-                    style={{ cursor: 'pointer' }}
                   >
                     <div className="group-row-title">{displayTitle(target)}</div>
                     <div className="group-row-sub">
@@ -1380,16 +1212,10 @@ export function GroupManager({
                   {/* Inline Category Dropdown */}
                   {onSetTargetCategory ? (
                     <select
-                      className="input"
+                      className="input tk-80ec9f"
                       value={target.category || 'عام'}
                       onChange={(e) => onSetTargetCategory(target.id, e.target.value)}
                       disabled={busyCampaign}
-                      style={{
-                        padding: '3px 8px',
-                        fontSize: 12,
-                        minWidth: 100,
-                        maxWidth: 130
-                      }}
                       title="تغيير فئة هذه المجموعة"
                       onClick={(e) => e.stopPropagation()}
                     >
@@ -1401,9 +1227,8 @@ export function GroupManager({
                     </select>
                   ) : (
                     <span
-                      className="badge badge-neutral"
+                      className="badge badge-neutral tk-ebee12"
                       title="فئة المجموعة (Category)"
-                      style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontWeight: 600 }}
                     >
                       <Tag size={11} />
                       <span>{target.category || 'عام'}</span>
@@ -1412,9 +1237,8 @@ export function GroupManager({
 
                   {/* Member count badge */}
                   <span
-                    className="badge badge-neutral"
+                    className="badge badge-neutral tk-66e8f5"
                     title="عدد أعضاء المجموعة (Group member count)"
-                    style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontWeight: 600 }}
                   >
                     <Users size={12} />
                     <span>
@@ -1445,11 +1269,10 @@ export function GroupManager({
 
                   {/* Single delete button */}
                   {isConfirmingSingleDelete ? (
-                    <div style={{ display: 'inline-flex', gap: 3 }}>
+                    <div className="tk-8dab29">
                       <button
                         type="button"
-                        className="btn btn-icon btn-ghost"
-                        style={{ color: 'var(--color-danger)' }}
+                        className="btn btn-icon btn-ghost tk-75dd1c"
                         onClick={() => {
                           onRemoveTarget(target.id);
                           setConfirmDeleteTargetId(null);

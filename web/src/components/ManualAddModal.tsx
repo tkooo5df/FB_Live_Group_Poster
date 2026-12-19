@@ -74,8 +74,7 @@ export function ManualAddModal({ open, onClose, onSubmit }: ManualAddModalProps)
             </label>
             <textarea
               id="manual-names-input"
-              className="textarea"
-              style={{ minHeight: 76 }}
+              className="textarea tk-51c7b9"
               placeholder="React Developers Community"
               value={namesText}
               onChange={(e) => setNamesText(e.target.value)}
@@ -84,7 +83,7 @@ export function ManualAddModal({ open, onClose, onSubmit }: ManualAddModalProps)
 
           {error && <span className="field-error">{error}</span>}
 
-          <div className="toolbar" style={{ justifyContent: 'flex-end' }}>
+          <div className="toolbar tk-8cc4b9">
             <button type="button" className="btn" onClick={onClose}>
               Cancel
             </button>

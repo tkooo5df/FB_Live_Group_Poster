@@ -225,7 +225,7 @@ export function ContentComposer({
             onChange={(e) => onChangeMessage(e.target.value)}
           />
           <div className="chip-row">
-            <span className="field-meta" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+            <span className="field-meta tk-0219c5">
               <Hash size={12} /> Quick tags:
             </span>
             {hashtagPresets.map((preset) => (
@@ -241,11 +241,10 @@ export function ContentComposer({
           </div>
 
           {/* Spintax Helper & CTA Buttons */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 10, alignItems: 'center' }}>
+          <div className="tk-cd8421">
             <button
               type="button"
-              className="btn btn-sm btn-ghost"
-              style={{ fontSize: 12, display: 'inline-flex', alignItems: 'center', gap: 5 }}
+              className="btn btn-sm btn-ghost tk-dbf5d3"
               onClick={insertSpintaxSnippet}
               title="أدخل قالب تنويع الكلمات لمنع كشف المحتوى المكرر"
             >
@@ -255,8 +254,7 @@ export function ContentComposer({
             {message.includes('{') && (
               <button
                 type="button"
-                className="btn btn-sm btn-ghost"
-                style={{ fontSize: 12, display: 'inline-flex', alignItems: 'center', gap: 5 }}
+                className="btn btn-sm btn-ghost tk-dbf5d3"
                 onClick={testSpintax}
                 title="توليد نموذج عشوائي لتجربة التباين"
               >
@@ -267,35 +265,34 @@ export function ContentComposer({
           </div>
 
           {spintaxPreview && (
-            <div style={{ background: 'var(--surface-sunken)', border: '1px dashed var(--primary)', borderRadius: 6, padding: '8px 12px', fontSize: 12.5, marginTop: 8 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontWeight: 700, color: 'var(--primary)', marginBottom: 4 }}>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+            <div className="tk-c20ac8">
+              <div className="tk-d96a20">
+                <span className="tk-49c26b">
                   <Shuffle size={13} />
                   <span>نموذج عشوائي لمجموعة معينة (Spintax Sample):</span>
                 </span>
                 <button
                   type="button"
-                  style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)' }}
+                  className="tk-056019"
                   onClick={() => setSpintaxPreview(null)}
                 >
                   <X size={12} />
                 </button>
               </div>
-              <div style={{ whiteSpace: 'pre-wrap', color: 'var(--text-main)' }}>{spintaxPreview}</div>
+              <div className="tk-4247f9">{spintaxPreview}</div>
             </div>
           )}
 
           {/* CTA Presets to boost comments */}
-          <div className="chip-row" style={{ marginTop: 10 }}>
-            <span className="field-meta" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+          <div className="chip-row tk-66b0f0">
+            <span className="field-meta tk-0219c5">
               🔥 أسئلة تفاعلية لزيادة الرواج (CTA):
             </span>
             {CTA_PRESETS.map((cta) => (
               <button
                 key={cta}
                 type="button"
-                className="chip"
-                style={{ fontSize: 11.5 }}
+                className="chip tk-792340"
                 onClick={() => appendCTA(cta)}
               >
                 {cta}
@@ -305,16 +302,16 @@ export function ContentComposer({
         </div>
 
         {/* Auto First Comment Card */}
-        <div className="field" style={{ background: 'var(--surface-sunken)', padding: 14, borderRadius: 8, border: '1px solid var(--border-subtle)', marginTop: 8 }}>
-          <div className="field-label-row" style={{ marginBottom: 6 }}>
-            <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', fontWeight: 700, fontSize: 13.5, color: 'var(--text-strong)' }}>
+        <div className="field tk-70ff31">
+          <div className="field-label-row tk-186182">
+            <label className="tk-fcd717">
               <input
                 type="checkbox"
                 checked={firstCommentEnabled ?? false}
                 onChange={(e) => onChangeFirstCommentEnabled?.(e.target.checked)}
-                style={{ width: 16, height: 16, cursor: 'pointer' }}
+                className="tk-8e5d65"
               />
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+              <span className="tk-57e084">
                 <MessageSquare size={16} color="var(--primary)" />
                 <span>أول تعليق تلقائي (Auto First Comment)</span>
               </span>
@@ -324,20 +321,19 @@ export function ContentComposer({
             </span>
           </div>
 
-          <p style={{ fontSize: 12, color: 'var(--text-muted)', margin: '0 0 8px 0' }}>
+          <p className="tk-31fc50">
             نشر تعليق تلقائي فور إتمام نشر البوست في كل مجموعة. ضع هنا روابط الواتساب، وأرقام الهواتف، والتفاصيل لإبقاء المنشور الرئيسي نظيفاً وتجاوز عقوبات خفض الظهور (Shadowban).
           </p>
 
           {firstCommentEnabled && (
             <div>
               <textarea
-                className="textarea"
-                style={{ minHeight: 65, fontSize: 13 }}
+                className="textarea tk-e63bb2"
                 placeholder="مثال: للحجز أو الاستفسار تواصلوا معنا عبر الواتساب: 0550... أو زر موقعنا: https://... (يدعم أيضاً Spintax: {تواصلوا معنا|للحجز}: 0550...)"
                 value={firstCommentText || ''}
                 onChange={(e) => onChangeFirstCommentText?.(e.target.value)}
               />
-              <div style={{ fontSize: 11.5, color: 'var(--primary)', marginTop: 4 }}>
+              <div className="tk-2baedf">
                 💡 <b>سر الرواج:</b> تعليقك الأول يرفع سرعة التفاعل الأولية (Engagement Velocity) فوراً مما يدفع فيسبوك لعرض المنشور لعدد أكبر من الأعضاء.
               </div>
             </div>
@@ -432,15 +428,15 @@ export function ContentComposer({
             <div className="fb-preview-head">
               <div className="fb-avatar">FB</div>
               <div>
-                <div style={{ fontSize: 13.5, fontWeight: 700 }}>Your Facebook Account</div>
-                <div style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>
+                <div className="tk-a878cc">Your Facebook Account</div>
+                <div className="tk-342fe7">
                   Group Post Preview · Just now
                 </div>
               </div>
             </div>
             <div className="fb-preview-body">
               {combinedPreviewText || (
-                <span style={{ color: 'var(--text-muted)' }}>
+                <span className="tk-a2b316">
                   No text or link entered yet.
                 </span>
               )}

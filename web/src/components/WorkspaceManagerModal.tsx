@@ -120,67 +120,30 @@ export function WorkspaceManagerModal({
     <div
       role="dialog"
       aria-modal="true"
-      style={{
-        position: 'fixed',
-        inset: 0,
-        zIndex: 99999,
-        background: 'rgba(0, 0, 0, 0.7)',
-        backdropFilter: 'blur(5px)',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: 16
-      }}
+      className="tk-951a57"
       onClick={(e) => {
         if (e.target === e.currentTarget && !loading) onClose();
       }}
     >
       <div
-        className="card"
-        style={{
-          width: '100%',
-          maxWidth: 640,
-          maxHeight: '88vh',
-          display: 'flex',
-          flexDirection: 'column',
-          boxShadow: '0 24px 60px rgba(0, 0, 0, 0.6)',
-          border: '1px solid var(--border-subtle)',
-          borderRadius: 'var(--radius-lg)',
-          overflow: 'hidden'
-        }}
+        className="card tk-d73d8e"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
         <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            padding: '16px 20px',
-            borderBottom: '1px solid var(--border-subtle)',
-            background: 'var(--bg-surface)'
-          }}
+          className="tk-908484"
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <div className="tk-15ae1b">
             <div
-              style={{
-                width: 32,
-                height: 32,
-                borderRadius: 'var(--radius-sm)',
-                background: 'rgba(37, 99, 235, 0.15)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: 'var(--brand-primary)'
-              }}
+              className="tk-8a533f"
             >
               <Briefcase size={18} />
             </div>
             <div>
-              <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: 'var(--text-primary)' }}>
+              <h3 className="tk-802d25">
                 Workspaces &amp; Brands (مساحات العمل وحسابات البراند)
               </h3>
-              <p style={{ margin: '2px 0 0', fontSize: 12.5, color: 'var(--text-secondary)' }}>
+              <p className="tk-8f572a">
                 Each workspace has its own isolated Chrome session, login cookies, targets, and campaigns.
               </p>
             </div>
@@ -198,27 +161,19 @@ export function WorkspaceManagerModal({
 
         {/* Tab switch */}
         <div
-          style={{
-            display: 'flex',
-            gap: 4,
-            padding: '8px 20px',
-            borderBottom: '1px solid var(--border-subtle)',
-            background: 'var(--bg-surface-subtle)'
-          }}
+          className="tk-c938af"
         >
           <button
             type="button"
-            className={`btn btn-sm ${tab === 'list' ? 'btn-primary' : ''}`}
+            className={`tk-24d4e8 ${`btn btn-sm ${tab === 'list' ? 'btn-primary' : ''}`}`}
             onClick={() => setTab('list')}
-            style={{ fontSize: 12.5 }}
           >
             Workspaces List ({workspaces.length})
           </button>
           <button
             type="button"
-            className={`btn btn-sm ${tab === 'create' ? 'btn-primary' : ''}`}
+            className={`tk-24d4e8 ${`btn btn-sm ${tab === 'create' ? 'btn-primary' : ''}`}`}
             onClick={() => setTab('create')}
-            style={{ fontSize: 12.5 }}
           >
             <Plus size={13} />
             <span>New Workspace (إنشاء مساحة جديدة)</span>
@@ -227,44 +182,36 @@ export function WorkspaceManagerModal({
 
         {/* Body */}
         <div
-          style={{
-            padding: '16px 20px',
-            overflowY: 'auto',
-            flex: 1,
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 12
-          }}
+          className="tk-8ef7a6"
         >
           {error && (
-            <div className="banner banner-warn" style={{ padding: '8px 12px', fontSize: 12.5, margin: 0 }}>
+            <div className="banner banner-warn tk-4d2771">
               {error}
             </div>
           )}
 
           {tab === 'create' ? (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+            <div className="tk-49bce7">
               <div>
-                <label style={{ display: 'block', fontSize: 13, fontWeight: 600, marginBottom: 6 }}>
+                <label className="tk-4f4d82">
                   Workspace / Brand Name (اسم مساحة العمل أو الحساب):
                 </label>
                 <input
                   type="text"
-                  className="input"
+                  className="input tk-9fb53b"
                   placeholder="e.g. حساب العقارات، سيارات دبي، المتجر الرئيسي..."
                   value={newName}
                   onChange={(e) => setNewName(e.target.value)}
                   disabled={loading}
-                  style={{ width: '100%', fontSize: 13.5 }}
                   autoFocus
                 />
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: 13, fontWeight: 600, marginBottom: 6 }}>
+                <label className="tk-4f4d82">
                   Brand Color (لون التمييز):
                 </label>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                <div className="tk-9a7484">
                   {PRESET_COLORS.map((col) => (
                     <button
                       key={col}
@@ -287,35 +234,26 @@ export function WorkspaceManagerModal({
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: 13, fontWeight: 600, marginBottom: 6 }}>
+                <label className="tk-4f4d82">
                   Description (وصف اختياري):
                 </label>
                 <input
                   type="text"
-                  className="input"
+                  className="input tk-2bbde9"
                   placeholder="ملاحظات حول هذا الحساب أو الجمهور المستهدف..."
                   value={newDesc}
                   onChange={(e) => setNewDesc(e.target.value)}
                   disabled={loading}
-                  style={{ width: '100%', fontSize: 13 }}
                 />
               </div>
 
               <div
-                style={{
-                  padding: '10px 14px',
-                  borderRadius: 'var(--radius-md)',
-                  background: 'var(--bg-surface-subtle)',
-                  border: '1px solid var(--border-subtle)',
-                  fontSize: 12,
-                  color: 'var(--text-secondary)',
-                  lineHeight: 1.5
-                }}
+                className="tk-ce6cdb"
               >
                 تبدأ كل مساحة عمل جديدة مستقلة تماماً بنسبة 100%: قائمة مجموعات جديدة (0 مجموعات)، متصفح كروم مستقل بحساباته الخاصة، ورسائل وإعدادات وتحليلات منفصلة بدون أي تداخل مع باقي المساحات.
               </div>
 
-              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 8 }}>
+              <div className="tk-01e767">
                 <button
                   type="button"
                   className="btn btn-sm"
@@ -336,7 +274,7 @@ export function WorkspaceManagerModal({
               </div>
             </div>
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <div className="tk-6597c4">
               {workspaces.map((ws) => {
                 const isActive = ws.id === activeWorkspaceId;
                 const isEditing = editingId === ws.id;
@@ -345,25 +283,16 @@ export function WorkspaceManagerModal({
                   return (
                     <div
                       key={ws.id}
-                      style={{
-                        padding: 12,
-                        borderRadius: 'var(--radius-md)',
-                        border: '1px solid var(--brand-primary)',
-                        background: 'var(--bg-surface-subtle)',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        gap: 10
-                      }}
+                      className="tk-d89d4b"
                     >
                       <input
                         type="text"
-                        className="input"
+                        className="input tk-9eec06"
                         value={editName}
                         onChange={(e) => setEditName(e.target.value)}
                         placeholder="Workspace name"
-                        style={{ fontSize: 13 }}
                       />
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                      <div className="tk-a58096">
                         {PRESET_COLORS.map((col) => (
                           <button
                             key={col}
@@ -382,13 +311,12 @@ export function WorkspaceManagerModal({
                       </div>
                       <input
                         type="text"
-                        className="input"
+                        className="input tk-24d4e8"
                         value={editDesc}
                         onChange={(e) => setEditDesc(e.target.value)}
                         placeholder="Description (optional)"
-                        style={{ fontSize: 12.5 }}
                       />
-                      <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 6 }}>
+                      <div className="tk-f72157">
                         <button
                           type="button"
                           className="btn btn-sm"
@@ -426,7 +354,7 @@ export function WorkspaceManagerModal({
                       transition: 'all 0.15s ease'
                     }}
                   >
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 10, flex: 1, minWidth: 0 }}>
+                    <div className="tk-e9daf4">
                       <div
                         style={{
                           width: 12,
@@ -436,24 +364,16 @@ export function WorkspaceManagerModal({
                           flexShrink: 0
                         }}
                       />
-                      <div style={{ minWidth: 0 }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                      <div className="tk-330f39">
+                        <div className="tk-013fe7">
                           <span
-                            style={{
-                              fontWeight: 700,
-                              fontSize: 13.5,
-                              color: 'var(--text-primary)',
-                              whiteSpace: 'nowrap',
-                              overflow: 'hidden',
-                              textOverflow: 'ellipsis'
-                            }}
+                            className="tk-bb36de"
                           >
                             {ws.name}
                           </span>
                           {isActive && (
                             <span
-                              className="badge badge-posted"
-                              style={{ fontSize: 11, padding: '2px 6px', fontWeight: 600 }}
+                              className="badge badge-posted tk-5f2069"
                             >
                               Active (النشط)
                             </span>
@@ -461,13 +381,7 @@ export function WorkspaceManagerModal({
                         </div>
                         {ws.description && (
                           <div
-                            style={{
-                              fontSize: 12,
-                              color: 'var(--text-secondary)',
-                              whiteSpace: 'nowrap',
-                              overflow: 'hidden',
-                              textOverflow: 'ellipsis'
-                            }}
+                            className="tk-e869dc"
                           >
                             {ws.description}
                           </div>
@@ -475,17 +389,16 @@ export function WorkspaceManagerModal({
                       </div>
                     </div>
 
-                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                    <div className="tk-57e084">
                       {!isActive && (
                         <button
                           type="button"
-                          className="btn btn-sm btn-primary"
+                          className="btn btn-sm btn-primary tk-435129"
                           onClick={async () => {
                             await onSwitchWorkspace(ws.id);
                             onClose();
                           }}
                           disabled={loading}
-                          style={{ fontSize: 12, padding: '4px 10px' }}
                         >
                           <Check size={13} />
                           <span>Switch to This (تبديل)</span>
@@ -504,11 +417,10 @@ export function WorkspaceManagerModal({
 
                       {ws.id !== 'default' && workspaces.length > 1 && (
                         deleteConfirmId === ws.id ? (
-                          <div style={{ display: 'inline-flex', gap: 4 }}>
+                          <div className="tk-18a0ac">
                             <button
                               type="button"
-                              className="btn btn-sm btn-danger"
-                              style={{ fontSize: 11, padding: '3px 6px' }}
+                              className="btn btn-sm btn-danger tk-c85caa"
                               onClick={() => handleDelete(ws.id)}
                               disabled={loading}
                             >
@@ -516,8 +428,7 @@ export function WorkspaceManagerModal({
                             </button>
                             <button
                               type="button"
-                              className="btn btn-sm"
-                              style={{ fontSize: 11, padding: '3px 6px' }}
+                              className="btn btn-sm tk-c85caa"
                               onClick={() => setDeleteConfirmId(null)}
                               disabled={loading}
                             >
@@ -546,16 +457,9 @@ export function WorkspaceManagerModal({
 
         {/* Footer */}
         <div
-          style={{
-            padding: '12px 20px',
-            borderTop: '1px solid var(--border-subtle)',
-            background: 'var(--bg-surface)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between'
-          }}
+          className="tk-5b2885"
         >
-          <span style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
+          <span className="tk-c266c2">
             Switching workspace automatically reloads its Chrome session and targets.
           </span>
           <button type="button" className="btn btn-sm" onClick={onClose} disabled={loading}>

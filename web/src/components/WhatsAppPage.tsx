@@ -173,13 +173,13 @@ export function WhatsAppPage() {
   };
 
   return (
-    <main className="workspace" style={{ maxWidth: 1380, margin: '0 auto', padding: '20px 24px' }}>
-      <div className="col-main" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+    <main className="workspace tk-91e647">
+      <div className="col-main tk-31b022">
         {/* Header & Browser Login Card */}
         <section className="card">
           <div className="card-header">
             <div className="card-title-group">
-              <span className="step-badge" style={{ background: '#25D366', color: '#fff' }}>
+              <span className="step-badge tk-52a134">
                 <MessageCircle size={15} />
               </span>
               <div>
@@ -194,7 +194,7 @@ export function WhatsAppPage() {
             </span>
           </div>
 
-          <div className="toolbar-group" style={{ flexWrap: 'wrap' }}>
+          <div className="toolbar-group tk-44580d">
             <button
               type="button"
               className="btn btn-primary"
@@ -227,12 +227,12 @@ export function WhatsAppPage() {
           </div>
 
           {errorMsg && (
-            <div className="banner banner-warn" style={{ marginTop: 12 }}>
+            <div className="banner banner-warn tk-171a67">
               <span>{errorMsg}</span>
             </div>
           )}
           {statusMsg && (
-            <div className="banner" style={{ marginTop: 12, borderColor: '#25D366' }}>
+            <div className="banner tk-26defa">
               <CheckCircle2 size={15} color="#25D366" />
               <span>{statusMsg}</span>
             </div>
@@ -254,23 +254,21 @@ export function WhatsAppPage() {
           <div className="field-group">
             <label className="field-label">قائمة الأرقام (مع رمز الدولة بدون + أو مع +)</label>
             <textarea
-              className="input"
+              className="input tk-617e04"
               rows={5}
               placeholder={'213555123456\n213661987654\n+213770112233'}
               value={settings?.numbersText ?? ''}
               disabled={isRunning}
               onChange={(e) => void updateSetting({ numbersText: e.target.value })}
-              style={{ fontFamily: 'monospace', direction: 'ltr' }}
             />
           </div>
 
           <div className="field-group">
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap', marginBottom: 6 }}>
-              <label className="field-label" style={{ margin: 0 }}>نص الرسالة</label>
+            <div className="tk-4ca0a0">
+              <label className="field-label tk-0c1fb0">نص الرسالة</label>
               <button
                 type="button"
-                className="btn btn-ghost"
-                style={{ fontSize: 11.5, padding: '3px 8px' }}
+                className="btn btn-ghost tk-3e0140"
                 disabled={isRunning}
                 onClick={() =>
                   void updateSetting({
@@ -294,15 +292,15 @@ export function WhatsAppPage() {
             </div>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
-            <label className="btn" style={{ cursor: 'pointer' }}>
+          <div className="tk-c73add">
+            <label className="btn tk-62113f">
               <ImagePlus size={14} />
               <span>إرفاق صورة أو فيديو</span>
               <input
                 type="file"
                 accept="image/*,video/*"
                 multiple
-                style={{ display: 'none' }}
+                className="tk-8251cb"
                 onChange={(e) => {
                   if (e.target.files?.length) {
                     void runAction(() => api.uploadWhatsAppMedia(e.target.files!), 'تم رفع الملف بنجاح');
@@ -312,9 +310,9 @@ export function WhatsAppPage() {
               />
             </label>
 
-            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'flex-end' }}>
-              <div className="field-group" style={{ margin: 0, width: 150 }}>
-                <label className="field-label" style={{ fontSize: 11.5 }}>التأخير بين الأرقام (ثانية)</label>
+            <div className="tk-b85d52">
+              <div className="field-group tk-1c44aa">
+                <label className="field-label tk-792340">التأخير بين الأرقام (ثانية)</label>
                 <input
                   type="number"
                   min={2}
@@ -325,8 +323,8 @@ export function WhatsAppPage() {
                   onChange={(e) => void updateSetting({ delaySeconds: Math.max(2, Number(e.target.value) || 5) })}
                 />
               </div>
-              <div className="field-group" style={{ margin: 0, width: 150 }}>
-                <label className="field-label" style={{ fontSize: 11.5 }}>سكون بعد كل (شخص)</label>
+              <div className="field-group tk-1c44aa">
+                <label className="field-label tk-792340">سكون بعد كل (شخص)</label>
                 <input
                   type="number"
                   min={0}
@@ -337,8 +335,8 @@ export function WhatsAppPage() {
                   onChange={(e) => void updateSetting({ restEveryCount: Math.max(0, Math.round(Number(e.target.value) || 0)) })}
                 />
               </div>
-              <div className="field-group" style={{ margin: 0, width: 150 }}>
-                <label className="field-label" style={{ fontSize: 11.5 }}>مدة السكون (دقيقة)</label>
+              <div className="field-group tk-1c44aa">
+                <label className="field-label tk-792340">مدة السكون (دقيقة)</label>
                 <input
                   type="number"
                   min={0}
@@ -353,20 +351,11 @@ export function WhatsAppPage() {
           </div>
 
           {(state?.media?.length || 0) > 0 && (
-            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 10 }}>
+            <div className="tk-dd396f">
               {state!.media.map((m) => (
                 <div
                   key={m.id}
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: 8,
-                    padding: '6px 10px',
-                    borderRadius: 10,
-                    background: 'var(--bg-surface-subtle)',
-                    border: '1px solid var(--border-subtle)',
-                    fontSize: 12
-                  }}
+                  className="tk-ff6490"
                 >
                   <span>{m.originalName || m.filename}</span>
                   <button
@@ -382,12 +371,11 @@ export function WhatsAppPage() {
             </div>
           )}
 
-          <div className="toolbar-group" style={{ marginTop: 14 }}>
+          <div className="toolbar-group tk-cbdb4d">
             {!isRunning ? (
               <button
                 type="button"
-                className="btn btn-primary"
-                style={{ flex: 1, justifyContent: 'center', background: '#25D366', borderColor: '#25D366' }}
+                className="btn btn-primary tk-2e8140"
                 disabled={busy}
                 onClick={() =>
                   void runAction(() =>
@@ -407,8 +395,7 @@ export function WhatsAppPage() {
             ) : (
               <button
                 type="button"
-                className="btn btn-danger"
-                style={{ flex: 1, justifyContent: 'center' }}
+                className="btn btn-danger tk-6f4e36"
                 onClick={() => void runAction(() => api.stopWhatsApp())}
               >
                 <Square size={14} />
@@ -422,7 +409,7 @@ export function WhatsAppPage() {
         <section className="card">
           <div className="card-header">
             <div className="card-title-group">
-              <span className="step-badge" style={{ background: '#0ea5e9', color: '#fff' }}>
+              <span className="step-badge tk-42d62f">
                 <Users size={15} />
               </span>
               <div>
@@ -432,8 +419,8 @@ export function WhatsAppPage() {
             </div>
           </div>
 
-          <div style={{ display: 'flex', gap: 10, alignItems: 'flex-end', flexWrap: 'wrap' }}>
-            <div className="field-group" style={{ flex: 1, margin: 0, minWidth: 220 }}>
+          <div className="tk-b85d52">
+            <div className="field-group tk-f83afd">
               <label className="field-label">اسم المجموعة الجديدة</label>
               <input
                 type="text"
@@ -463,17 +450,9 @@ export function WhatsAppPage() {
           </div>
 
           <div
-            style={{
-              display: 'flex',
-              gap: 10,
-              alignItems: 'flex-end',
-              flexWrap: 'wrap',
-              marginTop: 14,
-              paddingTop: 14,
-              borderTop: '1px solid var(--border-subtle)'
-            }}
+            className="tk-da75f7"
           >
-            <div className="field-group" style={{ flex: 1, margin: 0, minWidth: 220 }}>
+            <div className="field-group tk-f83afd">
               <label className="field-label">أو أضف الأرقام لمجموعة موجودة (رابط دعوة المجموعة)</label>
               <input
                 type="text"
@@ -507,7 +486,7 @@ export function WhatsAppPage() {
         <section className="card">
           <div className="card-header">
             <div className="card-title-group">
-              <span className="step-badge" style={{ background: '#8b5cf6', color: '#fff' }}>
+              <span className="step-badge tk-549ed7">
                 <Contact size={15} />
               </span>
               <div>
@@ -520,8 +499,8 @@ export function WhatsAppPage() {
             <span className="status-badge is-neutral">{parsedContacts.length} رقم جاهز</span>
           </div>
 
-          <div style={{ display: 'flex', gap: 10, alignItems: 'flex-end', flexWrap: 'wrap' }}>
-            <div className="field-group" style={{ flex: 1, margin: 0, minWidth: 200 }}>
+          <div className="tk-b85d52">
+            <div className="field-group tk-71b198">
               <label className="field-label">بادئة اسم جهة الاتصال (مثلاً: عميل)</label>
               <input
                 type="text"
@@ -550,14 +529,14 @@ export function WhatsAppPage() {
               <span>تحميل Google CSV</span>
             </button>
           </div>
-          <div className="field-hint" style={{ marginTop: 8 }}>
+          <div className="field-hint tk-15d9cd">
             افتح ملف <code>.vcf</code> على الهاتف مباشرة، أو ارفع ملف <code>.csv</code> / <code>.vcf</code> على <strong>contacts.google.com</strong> ليتم حفظ جميع الأرقام ومزامنتها مع واتساب ويب.
           </div>
         </section>
       </div>
 
       {/* Side Column: Stats & Live Logs */}
-      <div className="col-side" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+      <div className="col-side tk-31b022">
         <section className="card">
           <div className="card-header">
             <h3 className="card-title">حالة التنفيذ</h3>
@@ -565,32 +544,32 @@ export function WhatsAppPage() {
               {rt?.status || 'idle'}
             </span>
           </div>
-          <div className="stats-row" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }}>
+          <div className="stats-row tk-7f7a71">
             <div className="stat-box">
               <div className="stat-label">الإجمالي</div>
               <div className="stat-value">{rt?.totalCount ?? 0}</div>
             </div>
             <div className="stat-box">
               <div className="stat-label">نجح</div>
-              <div className="stat-value" style={{ color: '#25D366' }}>{rt?.sentCount ?? 0}</div>
+              <div className="stat-value tk-001f8d">{rt?.sentCount ?? 0}</div>
             </div>
             <div className="stat-box">
               <div className="stat-label">فشل/تخطي</div>
-              <div className="stat-value" style={{ color: '#ef4444' }}>{rt?.failedCount ?? 0}</div>
+              <div className="stat-value tk-b1efb0">{rt?.failedCount ?? 0}</div>
             </div>
           </div>
           {rt?.currentTarget && (
-            <div className="field-hint" style={{ marginTop: 8 }}>
+            <div className="field-hint tk-15d9cd">
               الحالي: <strong>{rt.currentTarget}</strong>
             </div>
           )}
         </section>
 
-        <section className="card" style={{ flex: 1 }}>
+        <section className="card tk-52dcac">
           <div className="card-header">
             <h3 className="card-title">سجل عمليات واتساب</h3>
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 6, maxHeight: 420, overflowY: 'auto' }}>
+          <div className="tk-69fa3e">
             {(rt?.logs || []).length === 0 ? (
               <div className="field-hint">لا توجد عمليات بعد. افتح المتصفح وسجّل الدخول للبدء.</div>
             ) : (

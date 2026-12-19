@@ -133,11 +133,11 @@ export function BrowserPreviewCard({
         <div className="card-body">
           <div className="browser-toolbar">
             <div className="browser-url-pill" title={runtime.currentUrl || 'Browser idle'}>
-              <Monitor size={13} style={{ flexShrink: 0 }} />
+              <Monitor size={13} className="tk-f8b697" />
               <span>{runtime.currentUrl || 'about:blank'}</span>
             </div>
             {runtime.browserOpen && (
-              <div className="toolbar-group" style={{ flexShrink: 0 }}>
+              <div className="toolbar-group tk-f8b697">
                 <button
                   type="button"
                   className={`btn btn-sm ${controlMode ? 'btn-primary' : ''}`}
@@ -180,10 +180,10 @@ export function BrowserPreviewCard({
 
           <div className="browser-viewport-box">
             {!runtime.browserOpen ? (
-              <div className="empty-state" style={{ padding: '26px 16px' }}>
+              <div className="empty-state tk-87fa9c">
                 <Monitor size={24} />
-                <div style={{ fontSize: 13, fontWeight: 600 }}>Automation browser is closed</div>
-                <span style={{ fontSize: 12 }}>
+                <div className="tk-4adb1b">Automation browser is closed</div>
+                <span className="tk-030edf">
                   Launch the single persistent Chrome window to watch or control Facebook, TikTok, and Instagram.
                 </span>
                 <button
@@ -204,9 +204,9 @@ export function BrowserPreviewCard({
                 onClick={(e) => void handleViewportClick(e, true)}
               />
             ) : (
-              <div className="empty-state" style={{ padding: '32px 16px' }}>
+              <div className="empty-state tk-c93f0f">
                 <RefreshCw size={20} />
-                <span style={{ fontSize: 12.5 }}>Waiting for first frame from Chrome…</span>
+                <span className="tk-24d4e8">Waiting for first frame from Chrome…</span>
               </div>
             )}
           </div>

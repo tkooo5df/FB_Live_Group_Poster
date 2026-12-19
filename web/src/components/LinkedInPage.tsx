@@ -158,41 +158,28 @@ export function LinkedInPage({
     <div className="tab-page" dir="rtl">
       {/* Header & KPI Bar */}
       <section
-        className="card"
-        style={{
-          background:
-            'linear-gradient(135deg, rgba(10,102,194,0.12) 0%, rgba(15,23,42,0.03) 55%, rgba(14,165,233,0.10) 100%)',
-          borderColor: 'rgba(10,102,194,0.28)'
-        }}
+        className="card tk-1efcbe"
       >
-        <div className="card-body" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+        <div className="card-body tk-49bce7">
+          <div className="tk-178421">
+            <div className="tk-cc7761">
               <div
-                style={{
-                  width: 42,
-                  height: 42,
-                  borderRadius: 12,
-                  background: 'rgba(10,102,194,0.16)',
-                  color: '#0a66c2',
-                  display: 'grid',
-                  placeItems: 'center'
-                }}
+                className="tk-9ad217"
               >
                 <Briefcase size={20} />
               </div>
               <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <h1 style={{ margin: 0, fontSize: 18, fontWeight: 800 }}>استوديو أتمتة LinkedIn (Connects &amp; DM)</h1>
+                <div className="tk-a58096">
+                  <h1 className="tk-d505fd">استوديو أتمتة LinkedIn (Connects &amp; DM)</h1>
                   <span className={`status-badge ${isRunning ? 'is-running' : 'is-neutral'}`}>{effectiveStatus}</span>
                 </div>
-                <p style={{ margin: '2px 0 0', fontSize: 12, opacity: 0.78 }}>
+                <p className="tk-d56457">
                   إرسال طلبات Connect (وحدها أو برسالة) + مراسلة أصحاب المنشورات والمعلقين والمعجبين
                 </p>
               </div>
             </div>
 
-            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            <div className="tk-2af484">
               <button type="button" className="btn btn-secondary btn-sm" onClick={onOpenLogin}>
                 <LogIn size={14} /> <span>فتح LinkedIn في Chrome</span>
               </button>
@@ -208,7 +195,7 @@ export function LinkedInPage({
             </div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(175px, 1fr))', gap: 10 }}>
+          <div className="tk-5c4c2a">
             <div className="stat-box">
               <div className="stat-label">Connects اليوم</div>
               <div className="stat-value">
@@ -230,7 +217,7 @@ export function LinkedInPage({
             </div>
             <div className="stat-box">
               <div className="stat-label">الجدولة</div>
-              <div className="stat-value" style={{ fontSize: 15 }}>
+              <div className="stat-value tk-ecd182">
                 {settings.scheduleEnabled ? settings.scheduleTime : 'يدوي'}
               </div>
               <div className="field-hint">{settings.scheduleEnabled ? `${settings.scheduleMode || 'daily'}` : 'تشغيل عند الطلب'}</div>
@@ -250,14 +237,14 @@ export function LinkedInPage({
                   <p className="card-desc">ارفع صورة أو فيديو، اكتب الوصف، وفعّل أول تعليق تلقائي بعد النشر.</p>
                 </div>
               </div>
-              <div className="card-body" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+              <div className="card-body tk-49bce7">
                 <div>
                   <input
                     ref={mediaInputRef}
                     type="file"
                     multiple
                     accept="image/*,video/*"
-                    style={{ display: 'none' }}
+                    className="tk-8251cb"
                     onChange={(e) => {
                       if (e.target.files?.length) {
                         onUploadMedia(e.target.files);
@@ -265,7 +252,7 @@ export function LinkedInPage({
                       }
                     }}
                   />
-                  <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+                  <div className="tk-96dc8f">
                     <button type="button" className="btn btn-secondary" onClick={() => mediaInputRef.current?.click()}>
                       <UploadCloud size={15} /> <span>رفع صورة أو فيديو ({mediaList.length})</span>
                     </button>
@@ -276,27 +263,18 @@ export function LinkedInPage({
                     )}
                   </div>
                   {mediaList.length > 0 && (
-                    <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 10 }}>
+                    <div className="tk-6cbcc0">
                       {mediaList.map((m) => (
                         <div
                           key={m.id}
-                          style={{
-                            position: 'relative',
-                            border: '1px solid var(--border-subtle)',
-                            borderRadius: 10,
-                            padding: 6,
-                            background: 'var(--bg-surface-subtle)',
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: 8
-                          }}
+                          className="tk-8ae60c"
                         >
                           {m.mimeType?.startsWith('video') ? (
                             <FileVideo size={18} color="#0a66c2" />
                           ) : (
-                            <img src={m.url} alt={m.originalName} style={{ width: 40, height: 40, objectFit: 'cover', borderRadius: 6 }} />
+                            <img src={m.url} alt={m.originalName} className="tk-ba2a95" />
                           )}
-                          <span style={{ fontSize: 12, maxWidth: 140, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                          <span className="tk-22e471">
                             {m.originalName}
                           </span>
                           <button type="button" className="btn btn-ghost btn-sm" onClick={() => onDeleteMedia(m.id)}>
@@ -325,8 +303,8 @@ export function LinkedInPage({
                     checked={Boolean(settings.firstCommentEnabled)}
                     onChange={(e) => onUpdateSettings({ firstCommentEnabled: e.target.checked }, true)}
                   />
-                  <span style={{ fontSize: 13, fontWeight: 700 }}>
-                    <MessageSquare size={14} style={{ display: 'inline', marginLeft: 6 }} />
+                  <span className="tk-422c89">
+                    <MessageSquare size={14} className="tk-71b2a6" />
                     إضافة أول تعليق تلقائي بعد النشر (مثلاً رابط الموقع أو هاشتاغات)
                   </span>
                 </label>
@@ -390,7 +368,7 @@ export function LinkedInPage({
         <section className="card">
           <div className="card-header">
             <h2 className="card-title">سجل طلبات التواصل والرسائل على LinkedIn</h2>
-            <div style={{ display: 'flex', gap: 8 }}>
+            <div className="tk-ac734d">
               <a className="btn btn-secondary btn-sm" href="/api/linkedin/csv" download>
                 <Download size={14} /> <span>تصدير CSV</span>
               </a>
@@ -422,7 +400,7 @@ export function LinkedInPage({
                           <div>{item.role}</div>
                           <div className="field-hint">{item.sourceLabel}</div>
                         </td>
-                        <td style={{ maxWidth: 300, fontSize: 12 }}>{item.messageText}</td>
+                        <td className="tk-b54fd4">{item.messageText}</td>
                         <td>
                           <span className="status-badge is-running">
                             {item.connected ? '+Connect ' : ''}
@@ -454,7 +432,7 @@ export function LinkedInPage({
                   <p className="card-desc">اختر إرسال Connect وحدها أو مع ملاحظة/رسالة، ومكان استخراج الحسابات.</p>
                 </div>
               </div>
-              <div className="card-body" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+              <div className="card-body tk-49bce7">
                 <div className="mode-grid mode-grid-2">
                   {ACTION_MODES.map((m) => {
                     const active = settings.actionMode === m.id;
@@ -472,8 +450,8 @@ export function LinkedInPage({
                           )
                         }
                       >
-                        <div className="mode-card-title" style={{ justifyContent: 'space-between', width: '100%' }}>
-                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
+                        <div className="mode-card-title tk-e7b55b">
+                          <span className="tk-6593ae">
                             {m.id === 'connect_only' && <UserPlus size={15} />}
                             {m.id === 'connect_with_note' && <Users size={15} />}
                             {m.id === 'connect_and_message' && <Zap size={15} />}
@@ -498,8 +476,8 @@ export function LinkedInPage({
                         className={`mode-card ${active ? 'is-selected' : ''}`}
                         onClick={() => onUpdateSettings({ sourceMode: opt.id }, true)}
                       >
-                        <div className="mode-card-title" style={{ justifyContent: 'space-between', width: '100%' }}>
-                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
+                        <div className="mode-card-title tk-e7b55b">
+                          <span className="tk-6593ae">
                             {opt.id === 'feed_posts' && <ScrollText size={15} />}
                             {opt.id === 'post_url' && <Link2 size={15} />}
                             {opt.id === 'profile_posts' && <Globe size={15} />}
@@ -516,31 +494,31 @@ export function LinkedInPage({
 
                 {settings.sourceMode !== 'people_search' && (
                   <div>
-                    <div className="field-label" style={{ marginBottom: 8 }}>من نستهدف من المنشور؟</div>
+                    <div className="field-label tk-e50f28">من نستهدف من المنشور؟</div>
                     <div className="mode-grid mode-grid-3">
-                      <label className={`toggle-card ${settings.targetRoles?.author ? 'is-active' : ''}`} style={{ minWidth: 0, alignItems: 'center' }}>
+                      <label className={`tk-1e227b ${`toggle-card ${settings.targetRoles?.author ? 'is-active' : ''}`}`}>
                         <input
                           type="checkbox"
                           checked={settings.targetRoles?.author !== false}
                           onChange={(e) => onUpdateSettings({ targetRoles: { ...settings.targetRoles, author: e.target.checked } }, true)}
                         />
-                        <span style={{ fontSize: 13, fontWeight: 700 }}>صاحب المنشور</span>
+                        <span className="tk-422c89">صاحب المنشور</span>
                       </label>
-                      <label className={`toggle-card ${settings.targetRoles?.commenters ? 'is-active' : ''}`} style={{ minWidth: 0, alignItems: 'center' }}>
+                      <label className={`tk-1e227b ${`toggle-card ${settings.targetRoles?.commenters ? 'is-active' : ''}`}`}>
                         <input
                           type="checkbox"
                           checked={settings.targetRoles?.commenters !== false}
                           onChange={(e) => onUpdateSettings({ targetRoles: { ...settings.targetRoles, commenters: e.target.checked } }, true)}
                         />
-                        <span style={{ fontSize: 13, fontWeight: 700 }}>المعلقون</span>
+                        <span className="tk-422c89">المعلقون</span>
                       </label>
-                      <label className={`toggle-card ${settings.targetRoles?.reactors ? 'is-active' : ''}`} style={{ minWidth: 0, alignItems: 'center' }}>
+                      <label className={`tk-1e227b ${`toggle-card ${settings.targetRoles?.reactors ? 'is-active' : ''}`}`}>
                         <input
                           type="checkbox"
                           checked={settings.targetRoles?.reactors !== false}
                           onChange={(e) => onUpdateSettings({ targetRoles: { ...settings.targetRoles, reactors: e.target.checked } }, true)}
                         />
-                        <span style={{ fontSize: 13, fontWeight: 700 }}>المعجبون (التفاعلات)</span>
+                        <span className="tk-422c89">المعجبون (التفاعلات)</span>
                       </label>
                     </div>
                   </div>
@@ -570,7 +548,7 @@ export function LinkedInPage({
                   <p className="card-desc">يدعم {'{name}'}, {'{firstName}'}, {'{source}'} و Spintax.</p>
                 </div>
               </div>
-              <div className="card-body" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              <div className="card-body tk-20f7f5">
                 <div className="template-list">
                   {settings.templates.map((tpl, i) => (
                     <div key={i} className="template-item">
@@ -614,8 +592,8 @@ export function LinkedInPage({
                     checked={settings.scheduleEnabled}
                     onChange={(e) => onUpdateSettings({ scheduleEnabled: e.target.checked }, true)}
                   />
-                  <span style={{ fontSize: 13, fontWeight: 700 }}>
-                    <CalendarClock size={14} style={{ display: 'inline', marginLeft: 5 }} /> تفعيل الجدولة التلقائية
+                  <span className="tk-422c89">
+                    <CalendarClock size={14} className="tk-531728" /> تفعيل الجدولة التلقائية
                   </span>
                 </label>
 
@@ -681,11 +659,11 @@ export function LinkedInPage({
                     </button>
                   )}
                 </div>
-                <div className="field-hint" style={{ marginTop: 8 }}>
+                <div className="field-hint tk-15d9cd">
                   Connects: {runState.connected} · رسائل: {runState.sent} / {runState.target}
                 </div>
                 {(runtime.linkedinCountdownSeconds ?? 0) > 0 && (
-                  <div className="banner banner-info" style={{ marginTop: 8 }}>
+                  <div className="banner banner-info tk-15d9cd">
                     <Clock size={14} /> <span>الانتظار التالي: {runtime.linkedinCountdownSeconds}ث</span>
                   </div>
                 )}

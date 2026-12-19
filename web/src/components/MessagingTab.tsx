@@ -234,49 +234,29 @@ export function MessagingTab({
     <div className="tab-page" dir="rtl">
       {/* Header & KPI Bar */}
       <section
-        className="card"
-        style={{
-          background:
-            'linear-gradient(135deg, rgba(16,185,129,0.10) 0%, rgba(15,23,42,0.03) 55%, rgba(59,130,246,0.10) 100%)',
-          borderColor: 'rgba(16,185,129,0.25)'
-        }}
+        className="card tk-bf20f9"
       >
-        <div className="card-body" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+        <div className="card-body tk-49bce7">
+          <div className="tk-178421">
+            <div className="tk-cc7761">
               <div
-                style={{
-                  width: 42,
-                  height: 42,
-                  borderRadius: 12,
-                  background: 'rgba(16,185,129,0.15)',
-                  color: '#10b981',
-                  display: 'grid',
-                  placeItems: 'center'
-                }}
+                className="tk-648283"
               >
                 <Send size={20} />
               </div>
               <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <h1 style={{ margin: 0, fontSize: 18, fontWeight: 800 }}>قسم المراسلة وإضافة الأصدقاء الذكي</h1>
+                <div className="tk-a58096">
+                  <h1 className="tk-d505fd">قسم المراسلة وإضافة الأصدقاء الذكي</h1>
                   <span className={`status-badge ${isRunning ? 'is-running' : 'is-neutral'}`}>{effectiveStatus}</span>
                 </div>
-                <p style={{ margin: '2px 0 0', fontSize: 12, opacity: 0.78 }}>
+                <p className="tk-d56457">
                   استهدف أصحاب المنشورات والمعلقين والمعجبين وأعضاء المجموعات والصفحات مع خيار الإضافة + المراسلة أو المراسلة فقط
                 </p>
               </div>
             </div>
 
             <div
-              style={{
-                display: 'inline-flex',
-                padding: 4,
-                borderRadius: 12,
-                background: 'var(--bg-subtle, rgba(15,23,42,0.06))',
-                border: '1px solid var(--border)',
-                gap: 4
-              }}
+              className="tk-359b4a"
             >
               <button
                 type="button"
@@ -297,7 +277,7 @@ export function MessagingTab({
             </div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(175px, 1fr))', gap: 10 }}>
+          <div className="tk-5c4c2a">
             <div className="stat-box">
               <div className="stat-label">رسائل اليوم</div>
               <div className="stat-value">
@@ -319,7 +299,7 @@ export function MessagingTab({
             </div>
             <div className="stat-box">
               <div className="stat-label">الجدولة التلقائية</div>
-              <div className="stat-value" style={{ fontSize: 15 }}>
+              <div className="stat-value tk-ecd182">
                 {settings.scheduleEnabled ? settings.scheduleTime : 'يدوي'}
               </div>
               <div className="field-hint">
@@ -338,7 +318,7 @@ export function MessagingTab({
       </section>
 
       {subView === 'analytics' ? (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+        <div className="tk-49bce7">
           <section className="card">
             <div className="card-header">
               <div className="card-title-group">
@@ -347,7 +327,7 @@ export function MessagingTab({
                   <h2 className="card-title">نشاط المراسلة والإضافات (آخر 14 يوماً)</h2>
                 </div>
               </div>
-              <div style={{ display: 'flex', gap: 8 }}>
+              <div className="tk-ac734d">
                 <a className="btn btn-secondary btn-sm" href="/api/messaging/csv" download>
                   <Download size={14} />
                   <span>تصدير CSV</span>
@@ -391,7 +371,7 @@ export function MessagingTab({
               )}
 
               {recentHistory.length > 0 && (
-                <div className="table-wrap" style={{ marginTop: 14 }}>
+                <div className="table-wrap tk-cbdb4d">
                   <table className="data-table">
                     <thead>
                       <tr>
@@ -411,7 +391,7 @@ export function MessagingTab({
                             <div>{item.role}</div>
                             <div className="field-hint">{item.sourceLabel}</div>
                           </td>
-                          <td style={{ maxWidth: 300, fontSize: 12 }}>{item.messageText}</td>
+                          <td className="tk-b54fd4">{item.messageText}</td>
                           <td>
                             <span className="status-badge is-running">
                               {item.friendAdded ? '+صديق ' : ''}
@@ -447,9 +427,9 @@ export function MessagingTab({
                   </div>
                 </div>
               </div>
-              <div className="card-body" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+              <div className="card-body tk-49bce7">
                 <div>
-                  <div className="field-label" style={{ marginBottom: 8 }}>نمط الإجراء</div>
+                  <div className="field-label tk-e50f28">نمط الإجراء</div>
                   <div className="mode-grid mode-grid-3">
                     {ACTION_MODES.map((m) => {
                       const active = settings.actionMode === m.id;
@@ -460,8 +440,8 @@ export function MessagingTab({
                           className={`mode-card ${active ? 'is-selected' : ''}`}
                           onClick={() => onUpdateSettings({ actionMode: m.id }, true)}
                         >
-                          <div className="mode-card-title" style={{ justifyContent: 'space-between', width: '100%' }}>
-                            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
+                          <div className="mode-card-title tk-e7b55b">
+                            <span className="tk-6593ae">
                               {m.id === 'add_and_message' && <UserPlus size={15} />}
                               {m.id === 'message_only' && <MessageCircle size={15} />}
                               {m.id === 'add_only' && <Users size={15} />}
@@ -477,7 +457,7 @@ export function MessagingTab({
                 </div>
 
                 <div>
-                  <div className="field-label" style={{ marginBottom: 8 }}>المصدر المستهدف</div>
+                  <div className="field-label tk-e50f28">المصدر المستهدف</div>
                   <div className="mode-grid mode-grid-2">
                     {SOURCE_OPTIONS.map((opt) => {
                       const active = settings.sourceMode === opt.id;
@@ -488,8 +468,8 @@ export function MessagingTab({
                           className={`mode-card ${active ? 'is-selected' : ''}`}
                           onClick={() => onUpdateSettings({ sourceMode: opt.id }, true)}
                         >
-                          <div className="mode-card-title" style={{ justifyContent: 'space-between', width: '100%' }}>
-                            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
+                          <div className="mode-card-title tk-e7b55b">
+                            <span className="tk-6593ae">
                               {opt.id === 'feed_posts' && <ScrollText size={15} />}
                               {opt.id === 'post_url' && <Link2 size={15} />}
                               {opt.id === 'page_posts' && <Globe size={15} />}
@@ -507,9 +487,9 @@ export function MessagingTab({
 
                 {settings.sourceMode !== 'group_members' && (
                   <div>
-                    <div className="field-label" style={{ marginBottom: 8 }}>من نراسل/نضيف من المنشور؟</div>
+                    <div className="field-label tk-e50f28">من نراسل/نضيف من المنشور؟</div>
                     <div className="mode-grid mode-grid-3">
-                      <label className={`toggle-card ${settings.targetRoles?.author ? 'is-active' : ''}`} style={{ minWidth: 0, alignItems: 'center' }}>
+                      <label className={`tk-1e227b ${`toggle-card ${settings.targetRoles?.author ? 'is-active' : ''}`}`}>
                         <input
                           type="checkbox"
                           checked={settings.targetRoles?.author !== false}
@@ -517,9 +497,9 @@ export function MessagingTab({
                             onUpdateSettings({ targetRoles: { ...settings.targetRoles, author: e.target.checked } }, true)
                           }
                         />
-                        <span style={{ fontSize: 13, fontWeight: 700 }}>صاحب المنشور</span>
+                        <span className="tk-422c89">صاحب المنشور</span>
                       </label>
-                      <label className={`toggle-card ${settings.targetRoles?.commenters ? 'is-active' : ''}`} style={{ minWidth: 0, alignItems: 'center' }}>
+                      <label className={`tk-1e227b ${`toggle-card ${settings.targetRoles?.commenters ? 'is-active' : ''}`}`}>
                         <input
                           type="checkbox"
                           checked={settings.targetRoles?.commenters !== false}
@@ -527,9 +507,9 @@ export function MessagingTab({
                             onUpdateSettings({ targetRoles: { ...settings.targetRoles, commenters: e.target.checked } }, true)
                           }
                         />
-                        <span style={{ fontSize: 13, fontWeight: 700 }}>المعلقون</span>
+                        <span className="tk-422c89">المعلقون</span>
                       </label>
-                      <label className={`toggle-card ${settings.targetRoles?.reactors ? 'is-active' : ''}`} style={{ minWidth: 0, alignItems: 'center' }}>
+                      <label className={`tk-1e227b ${`toggle-card ${settings.targetRoles?.reactors ? 'is-active' : ''}`}`}>
                         <input
                           type="checkbox"
                           checked={settings.targetRoles?.reactors !== false}
@@ -537,7 +517,7 @@ export function MessagingTab({
                             onUpdateSettings({ targetRoles: { ...settings.targetRoles, reactors: e.target.checked } }, true)
                           }
                         />
-                        <span style={{ fontSize: 13, fontWeight: 700 }}>المعجبون (التفاعلات)</span>
+                        <span className="tk-422c89">المعجبون (التفاعلات)</span>
                       </label>
                     </div>
                   </div>
@@ -551,7 +531,7 @@ export function MessagingTab({
                       onChange={(e) => onUpdateSettings({ useSelectedGroups: e.target.checked }, true)}
                     />
                     <div>
-                      <div style={{ fontSize: 13, fontWeight: 700 }}>
+                      <div className="tk-422c89">
                         استخدام المجموعات المحددة ({selectedUrlGroups.length} مجموعة)
                       </div>
                       <div className="field-hint">يفتح تبويب الأعضاء في المجموعات المحددة تلقائياً.</div>
@@ -624,7 +604,7 @@ export function MessagingTab({
                           onUpdateSettings({ templates: next });
                         }}
                       />
-                      <div className="field-hint" style={{ marginTop: 4 }}>
+                      <div className="field-hint tk-073259">
                         معاينة: {previewMessage(tpl, settings.messageLink)}
                       </div>
                     </div>
@@ -702,8 +682,8 @@ export function MessagingTab({
                     onChange={(e) => onUpdateSettings({ scheduleEnabled: e.target.checked }, true)}
                   />
                   <div>
-                    <div style={{ fontSize: 13, fontWeight: 700 }}>
-                      <CalendarClock size={14} style={{ display: 'inline', marginLeft: 6 }} />
+                    <div className="tk-422c89">
+                      <CalendarClock size={14} className="tk-71b2a6" />
                       تفعيل الجدولة التلقائية للمراسلة
                     </div>
                   </div>
@@ -807,7 +787,7 @@ export function MessagingTab({
                     checked={settings.skipContactedBefore}
                     onChange={(e) => onUpdateSettings({ skipContactedBefore: e.target.checked }, true)}
                   />
-                  <span style={{ fontSize: 13, fontWeight: 700 }}>منع تكرار مراسلة نفس الشخص مستقبلاً</span>
+                  <span className="tk-422c89">منع تكرار مراسلة نفس الشخص مستقبلاً</span>
                 </label>
               </div>
             </section>
