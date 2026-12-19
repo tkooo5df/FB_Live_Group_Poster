@@ -1,0 +1,37 @@
+{
+  "name": "FB Live Group Poster Studio Icon Set",
+  "grid": "24x24",
+  "strokeWidth": 1.5,
+  "strokeLinecap": "round",
+  "strokeLinejoin": "round",
+  "colorMode": "neutral-monochrome (currentColor)",
+  "variants": ["outline", "filled"],
+  "icons": [
+    "publish",
+    "schedule",
+    "groups",
+    "friends",
+    "comments",
+    "messages",
+    "analytics",
+    "growth",
+    "marketplace",
+    "integrations",
+    "android",
+    "ios",
+    "workspace",
+    "ai-flow",
+    "queue",
+    "success",
+    "error",
+    "warning"
+  ],
+  "platformBadges": {
+    "facebook": "#1877F2",
+    "instagram": "#E1306C",
+    "tiktok": "#111827",
+    "linkedin": "#0A66C2",
+    "snapchat": "#FACC15",
+    "whatsapp": "#25D366"
+  }
+}
