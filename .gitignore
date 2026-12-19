@@ -16,5 +16,7 @@ hs_err_pid*.log
 web/node_modules/
 web/dist/
 web/data/
+tools/ios/*.ipa
+tools/ios/*.zip
 
 
